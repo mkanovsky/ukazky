@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Autoservis Pavel Divi&#353;: Autoservis v Nov&#233;m L&#237;skovci (n&#225;vrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--asph:#1d272d;--asph2:#27343b;--steel:#5b6a72;--conc:#e4e7e2;--paper:#f5f6f3;--line:#d3d8d0;--acc:#2c7be5;--accink:#ffffff}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font:17px/1.6 'Barlow',system-ui,sans-serif;color:var(--asph);background:var(--paper)}
+a{color:inherit}:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:.98;margin:0}
+.concept{background:#fff6cc;color:#5a4a00;font-size:14px;text-align:center;padding:8px 16px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{background:var(--asph);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid #33424a}
+header .wrap{display:flex;align-items:center;gap:22px;height:66px}
+.logo{font:700 25px 'Barlow Condensed';text-decoration:none;white-space:nowrap}
+.logo i{display:inline-block;width:12px;height:12px;background:var(--acc);margin-right:10px;transform:skewX(-15deg)}
+nav{margin-left:auto;display:flex;gap:22px}nav a{text-decoration:none;color:#c8d0d4}nav a:hover{color:#fff}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:#c8d0d4;white-space:nowrap}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:#8a979d}
+.chip.is-open{color:#fff}.chip.is-open::before{background:#3ccf6e;box-shadow:0 0 0 4px rgba(60,207,110,.2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 18px 'Barlow';text-decoration:none;padding:14px 22px;border-radius:4px;border:2px solid transparent;cursor:pointer}
+.btn-acc{background:var(--acc);color:var(--accink)}.btn-acc:hover{filter:brightness(1.08)}
+.btn-line{border-color:currentColor;background:none;color:inherit}
+header .btn{padding:8px 16px;font-size:16px}
+.hero{background:var(--asph);color:#fff;padding:76px 0 0}
+.kicker{font:500 22px 'Barlow Condensed';color:var(--acc);margin:0 0 16px}
+.hero h1{font-size:clamp(52px,8.6vw,112px);font-weight:800;text-transform:uppercase;max-width:12ch;letter-spacing:-.5px}
+.hero p.lead{max-width:56ch;color:#c8d0d4;margin:24px 0 32px;font-size:19px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.rating{display:flex;align-items:baseline;gap:10px;margin:34px 0 56px;color:#c8d0d4}
+.rating b{font:700 34px 'Barlow Condensed';color:#fff}.rating .stars{color:var(--acc);letter-spacing:2px}
+.road{height:18px;background:var(--asph2) repeating-linear-gradient(90deg,var(--acc) 0 64px,transparent 64px 112px) 0 50%/112px 6px repeat-x;animation:drive 1.4s cubic-bezier(.2,.7,.2,1) 1}
+@keyframes drive{from{background-position:-560px 50%}to{background-position:0 50%}}
+.plate{display:grid;grid-template-columns:repeat(3,1fr);background:var(--conc);border-bottom:1px solid var(--line)}
+.plate>div{padding:22px 24px;border-right:1px solid var(--line)}.plate>div:last-child{border:0}
+.plate b{display:block;font:700 20px 'Barlow Condensed'}.plate span{color:var(--steel)}
+.plate .chip{color:var(--steel)}.plate .chip.is-open{color:#16773a}
+section{padding:92px 0}
+h2{font-size:clamp(40px,5vw,62px);font-weight:800;text-transform:uppercase;margin-bottom:14px}
+.intro{color:var(--steel);max-width:60ch;margin:0 0 40px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));column-gap:28px;border-top:3px solid var(--asph)}
+.svc article{padding:24px 0 28px;border-bottom:1px solid var(--line)}
+.svc h3{font-size:30px;font-weight:700;margin-bottom:6px}.svc p{margin:0;color:var(--steel)}
+/* calculator */
+.calc-sec{background:var(--conc)}
+.calc{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend{font:700 22px 'Barlow Condensed';margin-bottom:10px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:block;padding:10px 16px;border:2px solid #b9c0b6;border-radius:4px;background:#fff;font-weight:600;cursor:pointer}
+.seg input:checked+span{border-color:var(--asph);background:var(--asph);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.checks{display:grid;gap:10px}
+.checks label{display:flex;gap:12px;align-items:center;cursor:pointer}
+.checks input{width:22px;height:22px;accent-color:var(--asph)}
+.checks small{color:var(--steel);margin-left:auto;white-space:nowrap}
+.receipt{background:#fff;padding:28px 28px 24px;border-top:8px solid var(--acc);position:sticky;top:90px;box-shadow:0 18px 40px -24px rgba(29,39,45,.45)}
+.receipt h3{font-size:26px;margin-bottom:14px}
+.receipt ul{list-style:none;margin:0;padding:0;font-size:16px}
+.receipt li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.receipt .total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 6px}
+.receipt .total b{font:800 46px 'Barlow Condensed';font-variant-numeric:tabular-nums}
+.receipt p{font-size:14px;color:var(--steel);margin:0 0 18px}
+.receipt .btn{width:100%}
+/* form */
+.book{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form label{display:block;font-weight:600;margin-bottom:16px}
+input[type=text],input[type=tel],select,textarea{display:block;width:100%;margin-top:6px;font:inherit;padding:12px 14px;border:2px solid #c3c9c0;border-radius:4px;background:#fff;color:inherit}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--asph);outline:none}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px}
+.form-note{margin-top:14px;color:var(--steel);font-size:15px}
+.contact{background:var(--asph);color:#fff}
+.contact .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
+.contact h2{color:#fff}.contact .big{font:700 clamp(30px,4vw,44px) 'Barlow Condensed';text-decoration:none;display:block;color:var(--acc);margin:2px 0}
+.contact .meta{color:#c8d0d4;margin:18px 0}
+.hours{border-collapse:collapse;margin-top:8px;min-width:280px}.hours th{text-align:left;font-weight:500;padding:5px 28px 5px 0;color:#c8d0d4}.hours td{font-weight:600}
+.hours tr.today th,.hours tr.today td{color:var(--acc)}
+iframe{width:100%;height:100%;min-height:400px;border:0;border-radius:4px}
+footer{background:#151d21;color:#8a979d;font-size:14px;padding:26px 0}
+.callbar{display:none}
+@media (max-width:860px){nav,header .chip{display:none}header .btn{margin-left:auto}.plate{grid-template-columns:1fr}.plate>div{border-right:0;border-bottom:1px solid var(--line)}
+.calc,.book,.contact .grid{grid-template-columns:1fr}.receipt{position:static}form .row{grid-template-columns:1fr}section{padding:64px 0}
+.callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30}.callbar a{flex:1;text-align:center;padding:16px;font-weight:700;text-decoration:none;background:var(--acc);color:var(--accink)}.callbar a+a{background:var(--asph);color:#fff}body{padding-bottom:56px}}
+</style></head><body>
+<div class="concept">Uk&#225;zkov&#253; n&#225;vrh nov&#233;ho webu od Maty&#225;&#353; Ka&#328;ovsk&#253; (tel. 770 127 840). Nejde o ofici&#225;ln&#237; str&#225;nky firmy.</div>
+<header><div class="wrap"><a class="logo" href="#"><i></i>Pavel Divi&#353;</a>
+<nav><a href="#sluzby">Slu&#382;by</a><a href="#objednavka-sec">Objednat</a><a href="#kontakt">Kontakt</a></nav>
+<span class="chip" data-status></span><a class="btn btn-acc" href="tel:+420775552940">Zavolat</a></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<p class="kicker">Autoservis v Nov&#233;m L&#237;skovci</p><h1>Auto oprav&#237;me, ne jen vym&#283;n&#237;me d&#237;ly.</h1><p class="lead">Autoservis Pavla Divi&#353;e v Nov&#233;m L&#237;skovci. Nejd&#345;&#237;v zjist&#237;me, co autu opravdu je, a pak ho oprav&#237;me. Kdy&#382; sp&#283;ch&#225;te, ud&#283;l&#225;me, co se d&#225;.</p>
+<div class="ctas"><a class="btn btn-acc" href="#objednavka-sec">Objednat auto do servisu</a><a class="btn btn-line" href="tel:+420775552940">Zavolat +420 775 552 940</a></div>
+<div class="rating"><b>4,8</b><span class="stars" aria-hidden="true">&#9733;</span><span>na Googlu z 92 hodnocen&#237;</span></div>
+</div><div class="road" aria-hidden="true"></div></div>
+<div class="plate"><div><b>Kde n&#225;s najdete</b><span>Rybnick&#225; 107, 634 00 Brno-Nov&#253; L&#237;skovec</span></div>
+<div><b>Dnes</b><span class="chip" data-status>Otev&#237;rac&#237; doba</span></div><div><b>Telefon</b><span><a href="tel:+420775552940">+420 775 552 940</a></span></div></div>
+<section id="sluzby"><div class="wrap"><h2>Co pro v&#225;s ud&#283;l&#225;me</h2><p class="intro">P&#345;ije&#271;te s &#269;&#237;mkoli od p&#345;ezut&#237; po v&#283;t&#353;&#237; opravu. Kdy&#382; si nebudete jist&#237;, zavolejte a porad&#237;me v&#225;m.</p>
+<div class="svc"><article><h3>Opravy a servis</h3><p>Opravy osobn&#237;ch aut v&#353;ech zna&#269;ek a pravideln&#253; servis.</p></article><article><h3>Hled&#225;n&#237; z&#225;vad</h3><p>Zjist&#237;me, co autu je, a &#345;ekneme v&#225;m to na rovinu.</p></article><article><h3>Ta&#382;n&#225; za&#345;&#237;zen&#237;</h3><p>Mont&#225;&#382; ta&#382;n&#233;ho za&#345;&#237;zen&#237; na domluven&#253; term&#237;n.</p></article><article><h3>Rychl&#225; pomoc</h3><p>Rozbilo se v&#225;m auto cestou? Zavolejte, pokus&#237;me se pomoct hned.</p></article></div></div></section>
+
+<section id="objednavka-sec"><div class="wrap book"><div>
+<h2>Objednejte se</h2><p class="intro">Vypl&#328;te, co pot&#345;ebujete, a po&#353;lete n&#225;m to. Ozveme se v&#225;m s term&#237;nem. Kdy&#382; sp&#283;ch&#225;te, rovnou zavolejte na <a href="tel:+420775552940">+420 775 552 940</a>.</p></div>
+<form id="objednavka" novalidate>
+<div class="row"><label>Jm&#233;no<input type="text" name="jmeno" required autocomplete="name"></label>
+<label>Telefon<input type="tel" name="tel" required autocomplete="tel"></label></div>
+<div class="row"><label>Slu&#382;ba<select name="sluzba"><option>Opravy a servis</option><option>Hled&#225;n&#237; z&#225;vad</option><option>Ta&#382;n&#225; za&#345;&#237;zen&#237;</option><option>Rychl&#225; pomoc</option><option>N&#283;co jin&#233;ho</option></select></label>
+<label>Auto<input type="text" name="auto" placeholder="nap&#345;. &#352;koda Octavia 2016"></label></div>
+<label>Kdy by se v&#225;m to hodilo<input type="text" name="kdy" placeholder="nap&#345;. tento &#269;tvrtek dopoledne"></label>
+<label>Co autu je, nebo co pot&#345;ebujete<textarea name="pozn"></textarea></label>
+<div class="form-actions"><button class="btn btn-acc" data-send="sms">Poslat SMS</button></div>
+<p class="form-note" hidden>V uk&#225;zce se otev&#345;e va&#353;e aplikace pro e-mail nebo SMS s p&#345;edvypln&#283;nou zpr&#225;vou. Na hotov&#233;m webu m&#367;&#382;e zpr&#225;va chodit rovnou do schr&#225;nky firmy.</p>
+</form></div></section>
+<section class="contact" id="kontakt"><div class="wrap grid"><div><h2>Kontakt</h2><a class="big" href="tel:+420775552940">+420 775 552 940</a>
+<p class="meta">Rybnick&#225; 107, 634 00 Brno-Nov&#253; L&#237;skovec</p><table class="hours"><tr data-day="0"><th>Pond&#283;l&#237;</th><td>8:00&#8211;18:00</td></tr><tr data-day="1"><th>&#218;ter&#253;</th><td>8:00&#8211;18:00</td></tr><tr data-day="2"><th>St&#345;eda</th><td>8:00&#8211;18:00</td></tr><tr data-day="3"><th>&#268;tvrtek</th><td>8:00&#8211;18:00</td></tr><tr data-day="4"><th>P&#225;tek</th><td>8:00&#8211;18:00</td></tr><tr data-day="5"><th>Sobota</th><td>zav&#345;eno</td></tr><tr data-day="6"><th>Ned&#283;le</th><td>zav&#345;eno</td></tr></table></div><iframe title="Mapa" loading="lazy" src="https://maps.google.com/maps?q=Autoservis%20Pavel%20Divi%C5%A1%2C%20Rybnick%C3%A1%20107%2C%20Brno&z=16&output=embed"></iframe></div></section>
+</main>
+<footer><div class="wrap">&#169; Autoservis Pavel Divi&#353; &#183; N&#225;vrh webu: Maty&#225;&#353; Ka&#328;ovsk&#253;</div></footer>
+<div class="callbar"><a href="tel:+420775552940">Zavolat</a><a href="#objednavka-sec">Objednat</a></div>
+<script>const DATA={"hours": [[[480, 1080]], [[480, 1080]], [[480, 1080]], [[480, 1080]], [[480, 1080]], [], []], "email": null, "sms": "+420775552940"};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const kc=n=>n.toLocaleString('cs-CZ').replace(/\s/g,'\u00a0')+'\u00a0K\u010d';
+function nowPrague(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')),m:+g('hour')*60+ +g('minute')}}
+const fm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const DNA=['v pond\u011bl\u00ed','v \u00fater\u00fd','ve st\u0159edu','ve \u010dtvrtek','v p\u00e1tek','v sobotu','v ned\u011bli'];
+function openState(H){if(!H)return null;const{d,m}=nowPrague();const t=H[d];
+ if(t==='obj')return{open:false,text:'Dnes st\u0159\u00edh\u00e1me na objedn\u00e1vku',day:d};
+ for(const[a,b]of t)if(m>=a&&m<b)return{open:true,text:'Te\u010f otev\u0159eno, zav\u00edr\u00e1me v '+fm(b),day:d};
+ for(let i=0;i<8;i++){const dd=(d+i)%7,tt=H[dd];if(!Array.isArray(tt))continue;for(const[a]of tt){if(i===0&&a<=m)continue;const w=i===0?'dnes':i===1?'z\u00edtra':DNA[dd];return{open:false,text:'Te\u010f zav\u0159eno, otev\u00edr\u00e1me '+w+' v '+fm(a),day:d}}}
+ return{open:false,text:'Te\u010f zav\u0159eno',day:d}}
+function initStatus(){const s=openState(DATA.hours);$$('[data-status]').forEach(el=>{if(!s){el.hidden=true;return}el.textContent=s.text;el.classList.toggle('is-open',s.open)});if(s)$$('tr[data-day="'+s.day+'"]').forEach(r=>r.classList.add('today'))}
+function initForm(){const f=$('#objednavka');if(!f)return;
+ const msg=()=>{const v=n=>(f.elements[n]?.value||'').trim();let t='Dobr\u00fd den, cht\u011bl(a) bych se objednat.\n';
+  if(v('sluzba'))t+='Slu\u017eba: '+v('sluzba')+'\n';if(v('auto'))t+='Auto: '+v('auto')+'\n';if(v('kdy'))t+='Kdy by se mi hodilo: '+v('kdy')+'\n';if(v('pozn'))t+='Pozn\u00e1mka: '+v('pozn')+'\n';t+='\n'+v('jmeno')+(v('tel')?', tel. '+v('tel'):'');return t};
+ const ok=()=>{if(!f.reportValidity())return false;return true};
+ $$('[data-send]',f).forEach(b=>b.addEventListener('click',ev=>{ev.preventDefault();if(!ok())return;const body=encodeURIComponent(msg());
+  const href=b.dataset.send==='sms'?'sms:'+DATA.sms+'?&body='+body:'mailto:'+DATA.email+'?subject='+encodeURIComponent('Objedn\u00e1vka z webu')+'&body='+body;
+  location.href=href;const n=$('.form-note',f);n.hidden=false}))}
+
+initStatus();initForm();</script>
+</body></html>

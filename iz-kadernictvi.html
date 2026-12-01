@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>IZ kade&#345;nictv&#237; Ivany Zemanov&#233;: Kade&#345;nictv&#237; na Lesn&#233;, hned vedle kryt&#233;ho baz&#233;nu (n&#225;vrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--ink:#16242e;--acc:#1f6f8b;--acc2:#d3e7ee;--line:color-mix(in srgb,var(--ink) 15%,transparent);--mute:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font:17px/1.65 'Figtree',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-family:'Bodoni Moda',serif;font-weight:500;margin:0;line-height:1.04}
+.concept{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;height:72px;gap:28px}
+.logo{font:500 24px 'Bodoni Moda';text-decoration:none}
+nav{margin-left:auto;display:flex;gap:26px}nav a{text-decoration:none}nav a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:600 16px 'Figtree';padding:13px 24px;border-radius:999px;border:1.5px solid var(--acc);cursor:pointer;background:none;color:var(--acc)}
+.btn-fill{background:var(--acc);color:#fff}.btn-fill:hover{filter:brightness(1.1)}
+.hero{padding:64px 0 88px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:center}
+.card{position:relative}.arch-year{position:absolute;left:0;right:0;top:34px;text-align:center;font:400 64px/1 'Bodoni Moda';color:transparent;-webkit-text-stroke:1.2px var(--acc)}
+.arch-year small{display:block;font:500 13px 'Figtree';-webkit-text-stroke:0;color:var(--acc);margin-top:6px}
+.kicker{color:var(--acc);font-weight:600;margin:0 0 18px}
+.hero h1{font-size:clamp(46px,6.6vw,88px);letter-spacing:-.015em;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.lead{max-width:50ch;margin:22px 0 30px;font-size:18px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.rating{margin-top:28px;color:var(--mute)}.rating b{font:500 28px 'Bodoni Moda';color:var(--ink);margin-right:6px}.rating .st{color:var(--acc);letter-spacing:2px;margin-right:8px}
+.card{background:#fff;border-radius:220px 220px 20px 20px;padding:112px 30px 30px;border:1px solid var(--line)}
+.card h3{font-size:24px;margin-bottom:6px}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;margin:4px 0 14px;font-size:15px;color:var(--mute)}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#a3a3a3}
+.status.is-open{color:#17803d}.status.is-open::before{background:#22a355;box-shadow:0 0 0 4px rgba(34,163,85,.18)}
+.hours{border-collapse:collapse;width:100%;font-size:15px}.hours th{text-align:left;font-weight:400;padding:4px 0}.hours td{text-align:right;font-weight:600}
+.hours tr.today th,.hours tr.today td{color:var(--acc)}
+.small{font-size:14px;color:var(--mute);margin:12px 0 0}
+section{padding:92px 0}
+h2{font-size:clamp(40px,5vw,64px);margin-bottom:16px}
+.sub{max-width:58ch;color:var(--mute);margin:0 0 36px}
+.promises{background:var(--acc2)}
+.promises .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.promises h3{font-size:26px;margin-bottom:8px}.promises p{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.filters button{font:500 15px 'Figtree';padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.menu{columns:2;column-gap:64px}
+.grp{break-inside:avoid;margin-bottom:34px}.grp[hidden]{display:none}
+.grp h3{font-size:28px;color:var(--acc);margin-bottom:6px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.item input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.item .nm{font-weight:500}.item .ds{display:block;font-size:14px;color:var(--mute)}
+.item b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item:has(input:checked){background:linear-gradient(90deg,var(--acc2),transparent)}
+.note{font-size:15px;color:var(--mute)}
+.basket{position:sticky;bottom:16px;z-index:15;margin-top:28px;display:flex;align-items:center;gap:18px;justify-content:space-between;background:var(--ink);color:#fff;border-radius:18px;padding:16px 16px 16px 26px;transform:translateY(12px);opacity:0;pointer-events:none;transition:.25s}
+.basket.show{transform:none;opacity:1;pointer-events:auto}
+.basket b{font:500 26px 'Bodoni Moda'}.basket .btn{border-color:#fff;background:#fff;color:var(--ink)}
+.book{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form label{display:block;font-weight:600;margin-bottom:16px}
+input[type=text],input[type=tel],textarea{display:block;width:100%;margin-top:6px;font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--acc2)}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap}
+.form-note{color:var(--mute);font-size:15px;margin-top:14px}
+.contact .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.contact .big{font:500 clamp(28px,3.4vw,42px) 'Bodoni Moda';display:block;text-decoration:none;margin-bottom:6px}
+.contact .big:hover{color:var(--acc)}
+iframe{width:100%;height:420px;border:0;border-radius:20px}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mute)}
+.callbar{display:none}
+@media (max-width:860px){nav{display:none}header .btn{margin-left:auto}.hero .wrap,.book,.contact .grid,.promises .grid{grid-template-columns:1fr}.menu{columns:1}form .row{grid-template-columns:1fr}
+.card{border-radius:160px 160px 20px 20px;padding-top:84px}section{padding:64px 0}.basket{bottom:76px}
+.callbar{display:flex;position:fixed;bottom:12px;left:12px;right:12px;gap:8px;z-index:30}.callbar a{flex:1;text-align:center;border-radius:999px;padding:14px;text-decoration:none;font-weight:600;background:var(--acc);color:#fff}.callbar a+a{background:#fff;color:var(--ink);border:1px solid var(--line)}body{padding-bottom:80px}}
+</style></head><body>
+<div class="concept">Uk&#225;zkov&#253; n&#225;vrh nov&#233;ho webu od Maty&#225;&#353; Ka&#328;ovsk&#253; (tel. 770 127 840). Nejde o ofici&#225;ln&#237; str&#225;nky firmy.</div>
+<header><div class="wrap"><a class="logo" href="#">IZ kade&#345;nictv&#237;</a>
+<nav><a href="#cenik">Cen&#237;k</a><a href="#objednavka-sec">Objednat</a><a href="#kontakt">Kontakt</a></nav>
+<a class="btn btn-fill" href="tel:+420603412320">Zavolat</a></div></header>
+<main>
+<div class="hero"><div class="wrap"><div>
+<p class="kicker">Kade&#345;nictv&#237; na Lesn&#233;, hned vedle kryt&#233;ho baz&#233;nu</p><h1>Ost&#345;&#237;h&#225;me v&#225;s hned vedle baz&#233;nu na Lesn&#233;.</h1><p class="lead">D&#225;msk&#233;, p&#225;nsk&#233; i d&#283;tsk&#233; kade&#345;nictv&#237; Ivany Zemanov&#233; v are&#225;lu TJ Tesla. Pracujeme s kosmetikou Dusy a Fanola.</p>
+<div class="ctas"><a class="btn btn-fill" href="#cenik">Vybrat slu&#382;by a objednat</a><a class="btn" href="tel:+420603412320">Zavolat +420 603 412 320</a></div>
+<p class="rating"><b>4,0</b><span class="st" aria-hidden="true">&#9733;</span>na Googlu z 67 hodnocen&#237;</p></div>
+<aside class="card"><h3>Kde n&#225;s najdete</h3><p style="margin:6px 0 14px">Halasovo n&#225;m. 826/7, 638 00 Brno-Lesn&#225;</p><p class="small">Term&#237;n si domluvte telefonicky.</p><p style="margin-top:14px"><a class="btn btn-fill" href="tel:+420603412320">+420 603 412 320</a></p></aside></div></div>
+<section class="promises"><div class="wrap grid"><div><h3>Term&#237;n jedn&#237;m telefon&#225;tem</h3><p>Zavolejte a domluv&#237;me term&#237;n, kter&#253; v&#225;m sed&#237;.</p></div><div><h3>Pro celou rodinu</h3><p>St&#345;&#237;h&#225;me d&#225;my, p&#225;ny i d&#283;ti. D&#283;tsk&#253; st&#345;ih je od 150 K&#269;.</p></div><div><h3>Platba QR k&#243;dem</h3><p>Kartou neplat&#237;te, zaplat&#237;te ale pohodln&#283; QR k&#243;dem z mobilu.</p></div></div></section>
+<section id="cenik"><div class="wrap"><h2>Cen&#237;k</h2><p class="sub">Za&#353;krtn&#283;te, o co m&#225;te z&#225;jem. Uvid&#237;te orienta&#269;n&#237; cenu a vybran&#233; slu&#382;by n&#225;m jedn&#237;m klepnut&#237;m po&#353;lete.</p>
+<div class="filters" role="group" aria-label="Filtrovat cen&#237;k"><button aria-pressed="true" data-c="*">V&#353;e</button><button aria-pressed="false" data-c="0">D&#225;my</button><button aria-pressed="false" data-c="1">Barva</button><button aria-pressed="false" data-c="2">P&#225;ni a d&#283;ti</button><button aria-pressed="false" data-c="3">P&#233;&#269;e</button></div>
+<div class="menu"><div class="grp" data-c="0"><h3>D&#225;my</h3><label class="item"><input type="checkbox" data-p="530" data-n="Myt&#237;, st&#345;ih, foukan&#225;"><span><span class="nm">Myt&#237;, st&#345;ih, foukan&#225;</span></span><b>od 530 K&#269;</b></label><label class="item"><input type="checkbox" data-p="660" data-n="Kreativn&#237; st&#345;ih"><span><span class="nm">Kreativn&#237; st&#345;ih</span><span class="ds">myt&#237;, st&#345;ih, foukan&#225;</span></span><b>od 660 K&#269;</b></label><label class="item"><input type="checkbox" data-p="300" data-n="Myt&#237; a foukan&#225;"><span><span class="nm">Myt&#237; a foukan&#225;</span></span><b>od 300 K&#269;</b></label><label class="item"><input type="checkbox" data-p="280" data-n="St&#345;ih na such&#233; vlasy"><span><span class="nm">St&#345;ih na such&#233; vlasy</span><span class="ds">podle d&#233;lky a n&#225;ro&#269;nosti</span></span><b>od 280 K&#269;</b></label><label class="item"><input type="checkbox" data-p="420" data-n="Spole&#269;ensk&#253; a svatebn&#237; &#250;&#269;es"><span><span class="nm">Spole&#269;ensk&#253; a svatebn&#237; &#250;&#269;es</span></span><b>od 420 K&#269;</b></label><label class="item"><input type="checkbox" data-p="220" data-n="&#381;ehlen&#237; vlas&#367;"><span><span class="nm">&#381;ehlen&#237; vlas&#367;</span></span><b>od 220 K&#269;</b></label><label class="item"><input type="checkbox" data-p="320" data-n="Nat&#225;&#269;en&#237;"><span><span class="nm">Nat&#225;&#269;en&#237;</span></span><b>od 320 K&#269;</b></label></div><div class="grp" data-c="1"><h3>Barva</h3><label class="item"><input type="checkbox" data-p="705" data-n="Barven&#237; vlas&#367;"><span><span class="nm">Barven&#237; vlas&#367;</span><span class="ds">barva, myt&#237;, foukan&#225;</span></span><b>od 705 K&#269;</b></label><label class="item"><input type="checkbox" data-p="705" data-n="Barven&#237; bez amoniaku"><span><span class="nm">Barven&#237; bez amoniaku</span><span class="ds">gloss, myt&#237;, foukan&#225;</span></span><b>od 705 K&#269;</b></label><label class="item"><input type="checkbox" data-p="605" data-n="Mel&#237;r do 10 pramen&#367;"><span><span class="nm">Mel&#237;r do 10 pramen&#367;</span><span class="ds">myt&#237;, foukan&#225;</span></span><b>od 605 K&#269;</b></label><label class="item"><input type="checkbox" data-p="855" data-n="Americk&#233; barven&#237;"><span><span class="nm">Americk&#233; barven&#237;</span><span class="ds">barva + mel&#237;r</span></span><b>od 855 K&#269;</b></label><label class="item"><input type="checkbox" data-p="1230" data-n="M&#243;dn&#237; barven&#237;, ombr&#233;"><span><span class="nm">M&#243;dn&#237; barven&#237;, ombr&#233;</span></span><b>od 1&#160;230 K&#269;</b></label></div><div class="grp" data-c="2"><h3>P&#225;ni a d&#283;ti</h3><label class="item"><input type="checkbox" data-p="290" data-n="P&#225;nsk&#253; st&#345;ih na such&#233; vlasy"><span><span class="nm">P&#225;nsk&#253; st&#345;ih na such&#233; vlasy</span></span><b>od 290 K&#269;</b></label><label class="item"><input type="checkbox" data-p="150" data-n="Strojkem, jeden n&#225;stavec"><span><span class="nm">Strojkem, jeden n&#225;stavec</span></span><b>od 150 K&#269;</b></label><label class="item"><input type="checkbox" data-p="200" data-n="Strojkem do &#250;&#269;esu"><span><span class="nm">Strojkem do &#250;&#269;esu</span><span class="ds">v&#237;ce n&#225;stavc&#367;</span></span><b>od 200 K&#269;</b></label><label class="item"><input type="checkbox" data-p="150" data-n="D&#283;ti do 5 let"><span><span class="nm">D&#283;ti do 5 let</span></span><b>od 150 K&#269;</b></label><label class="item"><input type="checkbox" data-p="180" data-n="D&#283;ti do 15 let"><span><span class="nm">D&#283;ti do 15 let</span></span><b>180&#8211;250 K&#269;</b></label></div><div class="grp" data-c="3"><h3>P&#233;&#269;e</h3><label class="item"><input type="checkbox" data-p="925" data-n="Trval&#225; komplet"><span><span class="nm">Trval&#225; komplet</span><span class="ds">trval&#225;, myt&#237;, zast&#345;i&#382;en&#237;, foukan&#225;</span></span><b>od 925 K&#269;</b></label><label class="item"><input type="checkbox" data-p="130" data-n="Mas&#225;&#382; hlavy s vitam&#237;ny"><span><span class="nm">Mas&#225;&#382; hlavy s vitam&#237;ny</span></span><b>od 130 K&#269;</b></label><label class="item"><input type="checkbox" data-p="110" data-n="Regenera&#269;n&#237; k&#250;ra"><span><span class="nm">Regenera&#269;n&#237; k&#250;ra</span><span class="ds">podle d&#233;lky a hustoty</span></span><b>od 110 K&#269;</b></label></div></div><p class="note">Cen&#237;k plat&#237; od 8. 1. 2026. Ceny jsou &#8222;od&#8220;, kone&#269;n&#225; cena z&#225;le&#382;&#237; na d&#233;lce vlas&#367;.</p>
+<div class="basket" aria-live="polite"><div><span id="bk-n"></span><br><b id="bk-s"></b></div><a class="btn" id="bk-go" href="#objednavka-sec">Objednat vybran&#233;</a></div>
+</div></section>
+<section id="objednavka-sec" style="padding-top:0"><div class="wrap book"><div><h2>Objednejte se</h2>
+<p class="sub">Napi&#353;te, co byste cht&#283;li a kdy se v&#225;m to hod&#237;. Ozveme se s term&#237;nem. Nejrychlej&#353;&#237; je zavolat na <a href="tel:+420603412320">+420 603 412 320</a>.</p></div>
+<form id="objednavka" novalidate>
+<div class="row"><label>Jm&#233;no<input type="text" name="jmeno" required autocomplete="name"></label><label>Telefon<input type="tel" name="tel" required autocomplete="tel"></label></div>
+<label>Kdy by se v&#225;m to hodilo<input type="text" name="kdy" placeholder="nap&#345;. p&#345;&#237;&#353;t&#237; &#250;ter&#253; odpoledne"></label>
+<label>Co byste cht&#283;li<textarea name="pozn" placeholder="nap&#345;. d&#225;msk&#253; st&#345;ih a foukan&#225;"></textarea></label>
+<div class="form-actions"><button class="btn btn-fill" data-send="sms">Poslat SMS</button><button class="btn" data-send="mail">Odeslat e-mailem</button></div>
+<p class="form-note" hidden>V uk&#225;zce se otev&#345;e va&#353;e aplikace pro SMS nebo e-mail s p&#345;edvypln&#283;nou zpr&#225;vou. Na hotov&#233;m webu m&#367;&#382;e zpr&#225;va chodit rovnou do salonu.</p>
+</form></div></section>
+<section class="contact" id="kontakt" style="padding-top:0"><div class="wrap grid"><div><h2>Kontakt</h2>
+<a class="big" href="tel:+420603412320">+420 603 412 320</a><a class="big" style="font:500 20px Figtree" href="mailto:ivkazemanova@seznam.cz">ivkazemanova@seznam.cz</a>
+<p>Halasovo n&#225;m. 826/7, 638 00 Brno-Lesn&#225;</p></div><iframe title="Mapa" loading="lazy" src="https://maps.google.com/maps?q=Halasovo%20n%C3%A1m.%20826/7%2C%20638%2000%20Brno-Lesn%C3%A1&z=16&output=embed"></iframe></div></section>
+</main>
+<footer><div class="wrap">&#169; IZ kade&#345;nictv&#237; Ivany Zemanov&#233; &#183; N&#225;vrh webu: Maty&#225;&#353; Ka&#328;ovsk&#253;</div></footer>
+<div class="callbar"><a href="tel:+420603412320">Zavolat</a><a href="#cenik">Cen&#237;k</a></div>
+<script>const DATA={"hours": null, "email": "ivkazemanova@seznam.cz", "sms": "+420603412320"};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const kc=n=>n.toLocaleString('cs-CZ').replace(/\s/g,'\u00a0')+'\u00a0K\u010d';
+function nowPrague(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')),m:+g('hour')*60+ +g('minute')}}
+const fm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const DNA=['v pond\u011bl\u00ed','v \u00fater\u00fd','ve st\u0159edu','ve \u010dtvrtek','v p\u00e1tek','v sobotu','v ned\u011bli'];
+function openState(H){if(!H)return null;const{d,m}=nowPrague();const t=H[d];
+ if(t==='obj')return{open:false,text:'Dnes st\u0159\u00edh\u00e1me na objedn\u00e1vku',day:d};
+ for(const[a,b]of t)if(m>=a&&m<b)return{open:true,text:'Te\u010f otev\u0159eno, zav\u00edr\u00e1me v '+fm(b),day:d};
+ for(let i=0;i<8;i++){const dd=(d+i)%7,tt=H[dd];if(!Array.isArray(tt))continue;for(const[a]of tt){if(i===0&&a<=m)continue;const w=i===0?'dnes':i===1?'z\u00edtra':DNA[dd];return{open:false,text:'Te\u010f zav\u0159eno, otev\u00edr\u00e1me '+w+' v '+fm(a),day:d}}}
+ return{open:false,text:'Te\u010f zav\u0159eno',day:d}}
+function initStatus(){const s=openState(DATA.hours);$$('[data-status]').forEach(el=>{if(!s){el.hidden=true;return}el.textContent=s.text;el.classList.toggle('is-open',s.open)});if(s)$$('tr[data-day="'+s.day+'"]').forEach(r=>r.classList.add('today'))}
+function initForm(){const f=$('#objednavka');if(!f)return;
+ const msg=()=>{const v=n=>(f.elements[n]?.value||'').trim();let t='Dobr\u00fd den, cht\u011bl(a) bych se objednat.\n';
+  if(v('sluzba'))t+='Slu\u017eba: '+v('sluzba')+'\n';if(v('auto'))t+='Auto: '+v('auto')+'\n';if(v('kdy'))t+='Kdy by se mi hodilo: '+v('kdy')+'\n';if(v('pozn'))t+='Pozn\u00e1mka: '+v('pozn')+'\n';t+='\n'+v('jmeno')+(v('tel')?', tel. '+v('tel'):'');return t};
+ const ok=()=>{if(!f.reportValidity())return false;return true};
+ $$('[data-send]',f).forEach(b=>b.addEventListener('click',ev=>{ev.preventDefault();if(!ok())return;const body=encodeURIComponent(msg());
+  const href=b.dataset.send==='sms'?'sms:'+DATA.sms+'?&body='+body:'mailto:'+DATA.email+'?subject='+encodeURIComponent('Objedn\u00e1vka z webu')+'&body='+body;
+  location.href=href;const n=$('.form-note',f);n.hidden=false}))}
+
+function initMenu(){const items=$$('.item input');const bk=$('.basket');
+ const upd=()=>{const sel=items.filter(i=>i.checked);const sum=sel.reduce((a,i)=>a+ +i.dataset.p,0);bk.classList.toggle('show',sel.length>0);
+  $('#bk-n').textContent=sel.length+(sel.length===1?' slu\u017eba':sel.length<5?' slu\u017eby':' slu\u017eeb');$('#bk-s').textContent='od '+kc(sum)};
+ items.forEach(i=>i.addEventListener('change',upd));
+ $$('.filters button').forEach(b=>b.addEventListener('click',()=>{$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.c;$$('.grp').forEach(g=>g.hidden=c!=='*'&&g.dataset.c!==c)}));
+ $('#bk-go').addEventListener('click',()=>{const sel=items.filter(i=>i.checked).map(i=>i.dataset.n);$('#objednavka').pozn.value='Cht\u011bl(a) bych: '+sel.join(', ')});}
+
+initStatus();initForm();initMenu();</script>
+</body></html>
