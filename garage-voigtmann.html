@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Garage Voigtmann AG &#8211; Garage und Wohnmobil-Werkstatt in Winterthur (Entwurf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0}img{display:block;max-width:100%}a{color:inherit}
+.concept{font:13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 16px}
+figure{margin:0}
+.ph{position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,12,12,.94);display:grid;place-items:center;padding:56px}
+.lb img{max-width:min(1400px,92vw);max-height:80vh;object-fit:contain}
+.lb button{position:absolute;background:none;border:0;color:#fff;font:300 56px/1 system-ui;cursor:pointer;padding:12px 18px}
+.lb-x{top:8px;right:12px}.lb-p{left:8px;top:50%;transform:translateY(-50%)}.lb-n{right:8px;top:50%;transform:translateY(-50%)}
+.lb-c{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cfd4d2;font:14px system-ui;margin:0}
+.lb button:focus-visible{outline:2px solid #fff}
+
+:root{--fir:#1d3a32;--fir2:#24473d;--ink:#111a17;--snow:#f3f5f1;--beige:#e7dfce;--sun:#f0b429;--mute:#5b6a64;--line:#d8ddd6}
+body{font:18px/1.6 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);background:var(--snow)}
+.concept{background:var(--beige);color:#4d4637}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.02;margin:0;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;z-index:20;background:var(--fir);color:#fff}
+header .wrap{display:flex;align-items:center;gap:28px;height:70px}
+.logo{font:800 22px 'Bricolage Grotesque';text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--sun);color:var(--fir);font:800 18px/30px 'Bricolage Grotesque';text-align:center;font-style:normal}
+nav{margin-left:auto;display:flex;gap:24px;white-space:nowrap}header .status{white-space:nowrap;font-size:14px}.btn{white-space:nowrap}nav a{text-decoration:none;color:#cfe0d9}nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 17px 'Hanken Grotesk';padding:14px 22px;border-radius:12px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-sun{background:var(--sun);color:var(--ink)}.btn-sun:hover{filter:brightness(1.06)}
+.btn-ghost{border-color:currentColor;color:inherit;background:none}
+header .btn{padding:9px 16px;font-size:15px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:#9aa7a1}
+.status.is-open::before{background:#5ad48a;box-shadow:0 0 0 4px rgba(90,212,138,.25)}
+.hero{display:grid;grid-template-columns:calc(max(28px,(100vw - 1200px)/2 + 28px) + 540px) 1fr;height:clamp(560px,76vh,760px);background:var(--fir);color:#fff}
+.hero-txt{padding:48px 48px 48px max(28px,calc((100vw - 1200px)/2 + 28px));display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(42px,4.4vw,66px);font-weight:800}
+.hero h1 span{display:block;color:var(--sun)}
+.hero p{color:#d5e3dd;max-width:46ch;margin:22px 0 30px;font-size:19px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.rating{display:flex;gap:10px;align-items:baseline;margin-top:34px;color:#cfe0d9}.rating b{font:800 30px 'Bricolage Grotesque';color:#fff}
+.hero .ph{position:relative;background:repeating-linear-gradient(135deg,var(--fir2) 0 22px,var(--fir) 22px 44px)}.hero .ph img{position:absolute;inset:0}
+.hero .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,58,50,.55),transparent 28%);pointer-events:none}
+.hero .ph img{cursor:zoom-in;animation:reveal 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes reveal{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.facts{background:var(--beige)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.facts div{padding:24px 0;border-right:1px solid #cfc5ae;padding-right:20px}.facts div+div{padding-left:24px}.facts div:last-child{border:0}
+.facts b{display:block;font:700 19px 'Bricolage Grotesque'}.facts span{color:#5e5644}
+section{padding:96px 0}
+h2{font-size:clamp(38px,4.6vw,62px);font-weight:800;margin-bottom:14px}
+.lead{color:var(--mute);max-width:60ch;margin:0 0 40px;font-size:19px}
+.check{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.camper{width:100%;height:auto}
+.camper .body{fill:#fff;stroke:var(--ink);stroke-width:3}.camper .roof{fill:var(--beige);stroke:var(--ink);stroke-width:3}
+.camper .win{fill:#cfdcd6;stroke:var(--ink);stroke-width:3}.camper .door{fill:#f7f7f3;stroke:var(--ink);stroke-width:3}
+.camper .spk{stroke:#6d7773;stroke-width:5;stroke-linecap:round}
+.camper .car{transform:translateX(-110%)}.camper.go .car{animation:drive 1.6s cubic-bezier(.15,.75,.25,1) forwards}
+.camper.go .wg{animation:spin 1.6s cubic-bezier(.15,.75,.25,1)}
+@keyframes drive{from{transform:translateX(-110%)}70%{transform:translateX(2%)}to{transform:none}}@keyframes spin{from{transform:rotate(-900deg)}to{transform:none}}
+.camper.go .spot circle{animation:pulse .6s ease 1.6s 2}@keyframes pulse{50%{r:25;fill:var(--sun)}}
+@media (prefers-reduced-motion:reduce){.camper .car{transform:none}}
+.camper .stripe{stroke:var(--fir);stroke-width:10}.camper .wheel{fill:var(--ink)}.camper .hub{fill:#c9cfcc}.camper .ground{stroke:#c6ccc5;stroke-width:3;stroke-dasharray:10 10}
+.spot{cursor:pointer}.spot circle{fill:#fff;stroke:var(--fir);stroke-width:3;transition:.2s}.spot text{font:800 18px 'Bricolage Grotesque';text-anchor:middle;fill:var(--fir)}
+.spot.on circle{fill:var(--sun);stroke:var(--ink);r:23}.spot.on text{fill:var(--ink)}
+.chips{display:grid;gap:10px}
+.chip{display:grid;grid-template-columns:auto auto 1fr;gap:14px;align-items:center;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer}
+.chip input{width:20px;height:20px;accent-color:var(--fir)}
+.chip .n{width:30px;height:30px;border-radius:50%;background:var(--snow);display:grid;place-items:center;font:800 15px 'Bricolage Grotesque'}
+.chip small{display:block;color:var(--mute);font-size:14px}
+.chip:has(input:checked){border-color:var(--fir);background:#f7faf8}.chip:has(input:checked) .n{background:var(--sun)}
+.picked{margin-top:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.picked span{color:var(--mute)}
+.dark{background:var(--ink);color:#fff}.dark .lead{color:#aab8b2}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+.gal .g{background:repeating-linear-gradient(45deg,#1b2622 0 16px,#16201d 16px 32px);border-radius:10px}
+.gal .g:first-child{grid-column:span 2;grid-row:span 2}
+.gal .g img{transition:transform .4s}.gal .g:hover img{transform:scale(1.04)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.values div{padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}
+.values h3{font-size:26px;margin-bottom:6px}.values p{margin:0;color:var(--mute)}
+.team{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tp{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--beige);position:relative;margin-bottom:12px}
+.tp img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}.tp span{position:absolute;inset:0;display:grid;place-items:center;font:800 64px 'Bricolage Grotesque';color:#cdbf9f}
+.team b{font:700 22px 'Bricolage Grotesque'}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+form label{display:block;font-weight:700;margin-bottom:14px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input[type=text],input[type=tel],textarea{display:block;width:100%;margin-top:6px;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:110px}input:focus,textarea:focus{outline:none;border-color:var(--fir)}
+.form-note{color:var(--mute);font-size:15px}
+.hours{border-collapse:collapse;width:100%;margin:10px 0 26px}.hours th{text-align:left;font-weight:400;padding:6px 0;border-bottom:1px solid var(--line)}.hours td{text-align:right;font-weight:700;border-bottom:1px solid var(--line)}
+.hours tr.today th,.hours tr.today td{color:var(--fir);background:#eef3ef}
+.big{display:block;font:800 clamp(30px,3.6vw,44px) 'Bricolage Grotesque';text-decoration:none;color:var(--fir)}
+iframe{width:100%;height:320px;border:0;border-radius:14px;background:var(--beige)}
+footer{background:var(--fir);color:#cfe0d9;font-size:14px;padding:26px 0}
+.callbar{display:none}
+@media (max-width:1250px){header .status{display:none}}
+@media (max-width:900px){nav,header .status{display:none}header .btn{margin-left:auto}.hero{grid-template-columns:1fr;height:auto}.hero .ph{height:300px;order:-1}.hero-txt{padding:40px 24px}
+.facts .wrap,.check,.values,.team,.contact,form .row{grid-template-columns:1fr}.facts div{border:0;padding:14px 0!important}.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}section{padding:64px 0}
+.callbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;gap:8px;z-index:30}.callbar a{flex:1;text-align:center;padding:15px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--sun);color:var(--ink)}.callbar a+a{background:var(--fir);color:#fff}body{padding-bottom:80px}}
+</style></head><body>
+<div class="concept">Unverbindlicher Entwurf von Maty&#225;&#353; Ka&#328;ovsk&#253; (+420 770 127 840) f&#252;r Garage Voigtmann AG. Keine offizielle Website.</div>
+<header><div class="wrap"><a class="logo" href="#"><i>V</i>Garage Voigtmann</a>
+<nav><a href="#check">Saison-Check</a><a href="#werkstatt">Werkstatt</a><a href="#team">Team</a><a href="#kontakt">Kontakt</a></nav>
+<span class="status" data-status></span><a class="btn btn-sun" href="tel:0522420600">052 242 06 00</a></div></header>
+<main>
+<div class="hero"><div class="hero-txt">
+<h1>Garage und Wohnmobil-Werkstatt <span>in Winterthur.</span></h1>
+<p>Familienbetrieb an der Frauenfelderstrasse. Service und Reparaturen f&#252;r alle Automarken und alles rund ums Wohnmobil: Einbauten, Elektrik, Gas, Wasser und Hilfe, wenn es vor der Reise schnell gehen muss.</p>
+<div class="ctas"><a class="btn btn-sun" href="#check">Saison-Check zusammenstellen</a><a class="btn btn-ghost" href="tel:0522420600">Anrufen</a></div>
+<div class="rating"><b>4,8</b><span>&#9733; auf Google &#183; 59 Bewertungen</span></div></div>
+<figure class="ph"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TSjRsLKpO9l9ouWt9ZqQ6EAMR270op_aiqmXIL9YalbQHXXxsKlL3F5GEZ4gb_ESMxA0gjvrdAOVwcgD1SMYEHXY6LLxJ27hmXD-8VwfKiKgP4xuwLZ17QOBGw6OIlLXbsbbGjMNXf4C5v=w1600-h1200-k-no" alt="Wohnmobil vor der Garage Voigtmann" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TSjRsLKpO9l9ouWt9ZqQ6EAMR270op_aiqmXIL9YalbQHXXxsKlL3F5GEZ4gb_ESMxA0gjvrdAOVwcgD1SMYEHXY6LLxJ27hmXD-8VwfKiKgP4xuwLZ17QOBGw6OIlLXbsbbGjMNXf4C5v=w2000-h1400-k-no" onerror="this.remove()"></figure></div>
+<div class="facts"><div class="wrap"><div><b>Wo</b><span>Frauenfelderstrasse 1a, 8404 Winterthur</span></div><div><b>Heute</b><span class="status" data-status></span></div><div><b>Offerte</b><span>kostenlos, telefonisch oder vor Ort</span></div></div></div>
+
+<section id="check"><div class="wrap"><h2>Bereit f&#252;r die n&#228;chste Reise?</h2>
+<p class="lead">W&#228;hlen Sie aus, was wir an Ihrem Wohnmobil anschauen sollen. Wir melden uns mit einem Termin und einer Offerte.</p>
+<div class="check"><div><svg class="camper" viewBox="0 0 760 300" role="img" aria-label="Wohnmobil mit markierten Bereichen">
+<g class="car"><path class="body" d="M60 230 V120 Q60 70 120 64 L560 60 Q600 60 610 90 L640 150 Q700 158 712 190 L716 230 Z"/>
+<path class="roof" d="M240 60 h120 v-18 h-120z"/>
+<rect class="win" x="110" y="96" width="120" height="46" rx="6"/><rect class="win" x="380" y="96" width="90" height="46" rx="6"/>
+<path class="win" d="M612 100 L636 150 L560 150 L560 100 Z"/>
+<rect class="door" x="490" y="96" width="52" height="120" rx="5"/>
+<line class="stripe" x1="60" y1="176" x2="712" y2="176"/>
+<g class="wg" style="transform-origin:170px 236px"><circle class="wheel" cx="170" cy="236" r="34"/><path class="spk" d="M148 236h44M170 214v44"/><circle class="hub" cx="170" cy="236" r="10"/></g><g class="wg" style="transform-origin:600px 236px"><circle class="wheel" cx="600" cy="236" r="34"/><path class="spk" d="M578 236h44M600 214v44"/><circle class="hub" cx="600" cy="236" r="10"/></g><g class="spot" data-k="dach" transform="translate(300 58)"><circle r="19"/><text y="6">1</text></g><g class="spot" data-k="elektrik" transform="translate(420 160)"><circle r="19"/><text y="6">2</text></g><g class="spot" data-k="gas" transform="translate(250 205)"><circle r="19"/><text y="6">3</text></g><g class="spot" data-k="wasser" transform="translate(520 205)"><circle r="19"/><text y="6">4</text></g><g class="spot" data-k="fahrwerk" transform="translate(150 250)"><circle r="19"/><text y="6">5</text></g><g class="spot" data-k="service" transform="translate(640 160)"><circle r="19"/><text y="6">6</text></g></g>
+<line class="ground" x1="20" y1="272" x2="740" y2="272"/></svg></div><div><div class="chips"><label class="chip" data-k="dach"><input type="checkbox" data-pick value="Dachl&#252;fter &amp; Klima"><span class="n">1</span><span><b>Dachl&#252;fter &amp; Klima</b><small>L&#252;fter, Dachklimaanlage, Dachhauben</small></span></label><label class="chip" data-k="elektrik"><input type="checkbox" data-pick value="Elektrik &amp; Batterie"><span class="n">2</span><span><b>Elektrik &amp; Batterie</b><small>Ladeger&#228;t, Bordbatterie, 12/230 V</small></span></label><label class="chip" data-k="gas"><input type="checkbox" data-pick value="Gasanlage"><span class="n">3</span><span><b>Gasanlage</b><small>Leitungen, Regler, Heizung</small></span></label><label class="chip" data-k="wasser"><input type="checkbox" data-pick value="Wasser &amp; Sanit&#228;r"><span class="n">4</span><span><b>Wasser &amp; Sanit&#228;r</b><small>Tank, Pumpe, Toilette</small></span></label><label class="chip" data-k="fahrwerk"><input type="checkbox" data-pick value="Fahrwerk &amp; Bremsen"><span class="n">5</span><span><b>Fahrwerk &amp; Bremsen</b><small>Achsen, Bremsen, Reifen</small></span></label><label class="chip" data-k="service"><input type="checkbox" data-pick value="Service &amp; MFK"><span class="n">6</span><span><b>Service &amp; MFK</b><small>Motor, &#214;l, MFK-Vorbereitung</small></span></label></div>
+<div class="picked"><a class="btn btn-sun" href="#kontakt" id="go">Anfrage vorbereiten</a><span id="cnt">Noch nichts ausgew&#228;hlt</span></div></div></div></div></section>
+
+<section class="dark" id="werkstatt"><div class="wrap"><h2>Aus unserer Werkstatt</h2>
+<p class="lead">Echte Arbeiten an Wohnmobilen von unseren Kundinnen und Kunden. Klicken Sie auf ein Bild, um es gross anzusehen.</p>
+<div class="gal"><figure class="ph g"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q-Gl5NlOmJoAukkW7yIoEahCYKjCqSpZsCGMIxGW5ySdtNfwlYhnTltvAdFe58rLenqb8opvahleKTnkhahcz81y1tL-fduReUsKTVhNwXoks0NvoRQoSt17Ld3zw7r4oWr-otbCVbaFk=w900-h700-k-no" alt="Wohnmobil in der Werkstatt" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q-Gl5NlOmJoAukkW7yIoEahCYKjCqSpZsCGMIxGW5ySdtNfwlYhnTltvAdFe58rLenqb8opvahleKTnkhahcz81y1tL-fduReUsKTVhNwXoks0NvoRQoSt17Ld3zw7r4oWr-otbCVbaFk=w2000-h1400-k-no" onerror="this.remove()"></figure><figure class="ph g"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S84jyfeaj68517FUEhwY_GHGdG3JfIb3jPpehLIQr-74Jt5uqkk4jM1SuPFrsfZJ6lFxjjNengV3aRjiQe_zYmGIjsR9dIHJsgBiTFuU6W9A_rLEjPJHt_OpCaK-DnxIAqORPRMHl26B0=w900-h700-k-no" alt="Elektroinstallation" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S84jyfeaj68517FUEhwY_GHGdG3JfIb3jPpehLIQr-74Jt5uqkk4jM1SuPFrsfZJ6lFxjjNengV3aRjiQe_zYmGIjsR9dIHJsgBiTFuU6W9A_rLEjPJHt_OpCaK-DnxIAqORPRMHl26B0=w2000-h1400-k-no" onerror="this.remove()"></figure><figure class="ph g"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SQKYTpY1PXWXqnJaP107HONxt-F6cL5TUsEpd-M2HBfI-7MnVOd7Y6e3RmqEQTO1mh3I7H9WW6gv8p6_LMCkt_US-YWzrbz3hxewLPizKkzJfNJ0YkvC2TJpRscueUKaR7yqaIuxt92eC8=w900-h700-k-no" alt="Ladeger&#228;t und Steuerung" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SQKYTpY1PXWXqnJaP107HONxt-F6cL5TUsEpd-M2HBfI-7MnVOd7Y6e3RmqEQTO1mh3I7H9WW6gv8p6_LMCkt_US-YWzrbz3hxewLPizKkzJfNJ0YkvC2TJpRscueUKaR7yqaIuxt92eC8=w2000-h1400-k-no" onerror="this.remove()"></figure><figure class="ph g"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S0JNRy1EFw1XJMYydBffhnqNQe9LY4py4cv62p7lGRMCjjHZFvWaG82DtzoJgC5k95U_WHjrenMFdRTFBeMUaK2GpqWKselmx0aK83x50lojNLqvAlv7Uqu89wFd1RM2Bn22_lQdS1B9By=w900-h700-k-no" alt="Gasanlage" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S0JNRy1EFw1XJMYydBffhnqNQe9LY4py4cv62p7lGRMCjjHZFvWaG82DtzoJgC5k95U_WHjrenMFdRTFBeMUaK2GpqWKselmx0aK83x50lojNLqvAlv7Uqu89wFd1RM2Bn22_lQdS1B9By=w2000-h1400-k-no" onerror="this.remove()"></figure><figure class="ph g"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T_BxUb4jQ9foGz2fQMVTNwscbwGGcvbR9Ka9gRweq2jPoEQSsztB5By91KzeFFdCUG1haZV5F24UcPOzQtATP-KnR1TrCFHE8WMdEzaxcHE-_aOJEPY7oryM80xDa0yuHNOjr8OlJR1or7=w900-h700-k-no" alt="Tank-Einbau" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T_BxUb4jQ9foGz2fQMVTNwscbwGGcvbR9Ka9gRweq2jPoEQSsztB5By91KzeFFdCUG1haZV5F24UcPOzQtATP-KnR1TrCFHE8WMdEzaxcHE-_aOJEPY7oryM80xDa0yuHNOjr8OlJR1or7=w2000-h1400-k-no" onerror="this.remove()"></figure><figure class="ph g"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QjxSuwAo3kH_eL3z24k3-nbw7Fb-PiMzzZI5gt8_NpDLbKur0wO6cjm6zSdaIfC9XL_X-hD3qWT8Gd8YAEAcedkJBjfFDZ2NADYzP44bZJZ-26vXcQjYnKCl84OB7L7UJqq8kp_yotQ0ZQ=w900-h700-k-no" alt="Sanit&#228;r" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QjxSuwAo3kH_eL3z24k3-nbw7Fb-PiMzzZI5gt8_NpDLbKur0wO6cjm6zSdaIfC9XL_X-hD3qWT8Gd8YAEAcedkJBjfFDZ2NADYzP44bZJZ-26vXcQjYnKCl84OB7L7UJqq8kp_yotQ0ZQ=w2000-h1400-k-no" onerror="this.remove()"></figure><figure class="ph g"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Ss5VumLrtosyeNGAv4xbor-3zjeyg8u3e02SrisWKIM8o-8TsYSz17_c0O20_RStMDcGy0-s-9W0HWTpZPo-4-mJM9OsY8zJ_rTBQT1VeWVHqLawTbWssQfa0gaeAP3jdL3fNT=w900-h700-k-no" alt="Elektronik" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Ss5VumLrtosyeNGAv4xbor-3zjeyg8u3e02SrisWKIM8o-8TsYSz17_c0O20_RStMDcGy0-s-9W0HWTpZPo-4-mJM9OsY8zJ_rTBQT1VeWVHqLawTbWssQfa0gaeAP3jdL3fNT=w2000-h1400-k-no" onerror="this.remove()"></figure><figure class="ph g"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QsNeIh4F3DYXI0roIv4Fufh8iLLHY6ENg90o-J5aC7pOq1ZGIBV9Cl6o1VfU4GcnDSBEIhG1ocpQyHtrv9mCmURkNsZYBTKBbEO5VzG32GjytFPzDfl5Ze9zsKXOUNu0Nw3X5o=w900-h700-k-no" alt="Unterwegs im Winter" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QsNeIh4F3DYXI0roIv4Fufh8iLLHY6ENg90o-J5aC7pOq1ZGIBV9Cl6o1VfU4GcnDSBEIhG1ocpQyHtrv9mCmURkNsZYBTKBbEO5VzG32GjytFPzDfl5Ze9zsKXOUNu0Nw3X5o=w2000-h1400-k-no" onerror="this.remove()"></figure><figure class="ph g"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S7likejsmA42l9b6jV_AoWPpL_8w-h78plN9C2_dBYHuNEHT9KK2Uzh3Wa-FColmDsWT88We9jc9celIu-veHZDryCYV6vdTiIyulqIeawzBevI0drYdCdxKScfiLNjpSpB_aV=w900-h700-k-no" alt="Unterwegs am See" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S7likejsmA42l9b6jV_AoWPpL_8w-h78plN9C2_dBYHuNEHT9KK2Uzh3Wa-FColmDsWT88We9jc9celIu-veHZDryCYV6vdTiIyulqIeawzBevI0drYdCdxKScfiLNjpSpB_aV=w2000-h1400-k-no" onerror="this.remove()"></figure></div></div></section>
+
+<section><div class="wrap"><h2>So arbeiten wir</h2><p class="lead">Auf Google loben unsere Kunden vor allem kurzfristige Termine im Notfall, saubere Einbauten und faire Preise.</p>
+<div class="values"><div><h3>Transparent</h3><p>Sie erhalten vorher eine klare Offerte vom Profi. Ohne &#220;berraschungen auf der Rechnung.</p></div>
+<div><h3>Kostenoptimiert</h3><p>Wir reparieren, was sich reparieren l&#228;sst, und ersetzen nur, was n&#246;tig ist.</p></div>
+<div><h3>Kundenorientiert</h3><p>Beratung am Telefon oder vor Ort, f&#252;r alle Automarken und Wohnmobile.</p></div>
+<div><h3>Qualit&#228;tsarbeit</h3><p>Sorgf&#228;ltige Arbeit, die gepr&#252;ft und erkl&#228;rt wird.</p></div>
+<div><h3>Umweltfreundlich</h3><p>Fachgerechte Entsorgung und langlebige Reparaturen.</p></div>
+<div><h3>Saison-Checks</h3><p>Winter-, Fr&#252;hlings- und Sommer-Check f&#252;r Auto und Wohnmobil.</p></div></div></div></section>
+
+<section id="team" style="padding-top:0"><div class="wrap"><h2>Unser Team</h2><p class="lead">Ein Familienbetrieb, in dem Sie Ihre Ansprechpartner kennen.</p><ul class="team"><li><div class="tp"><img src="https://voigtmann.ch/images_voigtmann/rene_voigtmann.jpg" alt="Ren&#233; Voigtmann" loading="lazy" onerror="this.remove()"><span>RV</span></div><b>Ren&#233; Voigtmann</b></li><li><div class="tp"><img src="https://voigtmann.ch/images_voigtmann/mevlan_morina.jpg" alt="Mevlan Morina" loading="lazy" onerror="this.remove()"><span>MM</span></div><b>Mevlan Morina</b></li><li><div class="tp"><img src="https://voigtmann.ch/images_voigtmann/kevin_tanner.jpg" alt="Kevin Tanner" loading="lazy" onerror="this.remove()"><span>KT</span></div><b>Kevin Tanner</b></li></ul></div></section>
+
+<section id="kontakt" style="background:#fff"><div class="wrap contact"><div><h2>Termin anfragen</h2>
+<p class="lead">Schreiben Sie uns, was ansteht. Wir melden uns mit einem Terminvorschlag.</p>
+<form id="anfrage" novalidate><div class="row"><label>Name<input type="text" name="name" required autocomplete="name"></label><label>Telefon<input type="tel" name="tel" required autocomplete="tel"></label></div>
+<label>Fahrzeug<input type="text" name="fahrzeug" placeholder="z. B. Fiat Ducato Wohnmobil, 2019"></label>
+<label>Wunschtermin<input type="text" name="wann" placeholder="z. B. Anfang M&#228;rz"></label>
+<label>Was sollen wir wissen?<textarea name="text" id="msg"></textarea></label>
+<button class="btn btn-sun" type="submit">Anfrage per E-Mail senden</button>
+<p class="form-note" hidden>Im Entwurf &#246;ffnet sich Ihr E-Mail-Programm mit vorbereiteter Nachricht. Auf der fertigen Website kann die Anfrage direkt bei der Garage ankommen.</p></form></div>
+<div><a class="big" href="tel:0522420600">052 242 06 00</a><a href="mailto:info@voigtmann.ch">info@voigtmann.ch</a><p>Frauenfelderstrasse 1a, 8404 Winterthur</p>
+<table class="hours"><tr data-day="0"><th>Montag</th><td>07.15&#8211;12.00 / 13.15&#8211;17.30</td></tr><tr data-day="1"><th>Dienstag</th><td>07.15&#8211;12.00 / 13.15&#8211;17.30</td></tr><tr data-day="2"><th>Mittwoch</th><td>07.15&#8211;12.00 / 13.15&#8211;17.30</td></tr><tr data-day="3"><th>Donnerstag</th><td>07.15&#8211;12.00 / 13.15&#8211;17.30</td></tr><tr data-day="4"><th>Freitag</th><td>07.15&#8211;12.00 / 13.15&#8211;17.30</td></tr><tr data-day="5"><th>Samstag</th><td>geschlossen</td></tr><tr data-day="6"><th>Sonntag</th><td>geschlossen</td></tr></table><iframe title="Karte" loading="lazy" src="https://maps.google.com/maps?q=Garage%20Voigtmann%20AG%2C%20Frauenfelderstrasse%201a%2C%208404%20Winterthur&z=16&output=embed"></iframe></div></div></section>
+</main>
+<footer><div class="wrap">Garage Voigtmann AG &#183; Frauenfelderstrasse 1a, 8404 Winterthur &#183; Entwurf: Maty&#225;&#353; Ka&#328;ovsk&#253;</div></footer>
+<div class="callbar"><a href="tel:0522420600">Anrufen</a><a href="#check">Saison-Check</a></div>
+<script>const DATA={"hours": [[[435, 720], [795, 1050]], [[435, 720], [795, 1050]], [[435, 720], [795, 1050]], [[435, 720], [795, 1050]], [[435, 720], [795, 1050]], [], []], "email": "info@voigtmann.ch", "subject": "Anfrage \u00fcber die Website"};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function now(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')),m:+g('hour')*60+ +g('minute')}}
+const f2=m=>String(Math.floor(m/60)).padStart(2,'0')+'.'+String(m%60).padStart(2,'0');
+const WT=['am Montag','am Dienstag','am Mittwoch','am Donnerstag','am Freitag','am Samstag','am Sonntag'];
+function state(H){const{d,m}=now();for(const[a,b]of(Array.isArray(H[d])?H[d]:[]))if(m>=a&&m<b)return{open:true,t:'Jetzt ge\u00f6ffnet \u00b7 bis '+f2(b)+' Uhr',d};
+ for(let i=0;i<8;i++){const dd=(d+i)%7,tt=H[dd];if(!Array.isArray(tt))continue;for(const[a]of tt){if(i===0&&a<=m)continue;return{open:false,t:'Jetzt geschlossen \u00b7 wieder '+(i===0?'heute':i===1?'morgen':WT[dd])+' ab '+f2(a)+' Uhr',d}}}return{open:false,t:'Jetzt geschlossen',d}}
+function initStatus(){if(!DATA.hours)return;const s=state(DATA.hours);$$('[data-status]').forEach(el=>{el.textContent=s.t;el.classList.toggle('is-open',s.open)});$$('tr[data-day="'+s.d+'"]').forEach(r=>r.classList.add('today'))}
+function initLightbox(){const imgs=$$('img[data-full]');if(!imgs.length)return;const lb=document.createElement('div');lb.className='lb';lb.hidden=true;
+ lb.innerHTML='<button class="lb-x" aria-label="Schliessen">\u00d7</button><button class="lb-p" aria-label="Zur\u00fcck">\u2039</button><img alt=""><button class="lb-n" aria-label="Weiter">\u203a</button><p class="lb-c"></p>';document.body.append(lb);
+ let i=0;const list=()=>imgs.filter(x=>x.isConnected);const show=k=>{const L=list();i=(k+L.length)%L.length;$('img',lb).src=L[i].dataset.full;$('.lb-c',lb).textContent=L[i].alt+'  \u00b7  '+(i+1)+' / '+L.length;lb.hidden=false;document.body.style.overflow='hidden'};
+ const close=()=>{lb.hidden=true;document.body.style.overflow=''};
+ imgs.forEach((im,k)=>{im.tabIndex=0;im.addEventListener('click',()=>show(list().indexOf(im)));im.addEventListener('keydown',ev=>{if(ev.key==='Enter')show(list().indexOf(im))})});
+ $('.lb-x',lb).onclick=close;$('.lb-p',lb).onclick=()=>show(i-1);$('.lb-n',lb).onclick=()=>show(i+1);lb.addEventListener('click',ev=>{if(ev.target===lb)close()});
+ addEventListener('keydown',ev=>{if(lb.hidden)return;if(ev.key==='Escape')close();if(ev.key==='ArrowLeft')show(i-1);if(ev.key==='ArrowRight')show(i+1)});
+ let x0=null;lb.addEventListener('touchstart',ev=>x0=ev.touches[0].clientX);lb.addEventListener('touchend',ev=>{if(x0===null)return;const dx=ev.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null})}
+function initForm(){const f=$('#anfrage');if(!f)return;f.addEventListener('submit',ev=>{ev.preventDefault();if(!f.reportValidity())return;
+ const v=n=>(f.elements[n]?.value||'').trim();const extra=$$('[data-pick]:checked').map(c=>c.value);
+ let t='Gr\u00fcezi\n\n';if(extra.length)t+='Ich interessiere mich f\u00fcr: '+extra.join(', ')+'\n';['fahrzeug','wann','text'].forEach(k=>{if(v(k))t+=({fahrzeug:'Fahrzeug: ',wann:'Wunschtermin: ',text:''})[k]+v(k)+'\n'});t+='\n'+v('name')+(v('tel')?', '+v('tel'):'');
+ location.href='mailto:'+DATA.email+'?subject='+encodeURIComponent(DATA.subject)+'&body='+encodeURIComponent(t);$('.form-note',f).hidden=false})}
+
+function initDrive(){const c=$(".camper");if(!("IntersectionObserver" in window)){c.classList.add("go");return}const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){c.classList.add("go");io.disconnect()}},{threshold:.4});io.observe(c)}
+function initCheck(){const boxes=$$('.chip input');const upd=()=>{const on=boxes.filter(b=>b.checked);$$('.spot').forEach(s=>s.classList.toggle('on',on.some(b=>b.closest('.chip').dataset.k===s.dataset.k)));
+ $('#cnt').textContent=on.length?on.length+(on.length===1?' Bereich ausgew\u00e4hlt':' Bereiche ausgew\u00e4hlt'):'Noch nichts ausgew\u00e4hlt'};
+ boxes.forEach(b=>b.addEventListener('change',upd));$$('.spot').forEach(s=>s.addEventListener('click',()=>{const b=$('.chip[data-k="'+s.dataset.k+'"] input');b.checked=!b.checked;upd()}));
+ $('#go').addEventListener('click',()=>{const on=boxes.filter(b=>b.checked).map(b=>b.value);if(on.length)$('#msg').value='Saison-Check: '+on.join(', ')})}
+
+initStatus();initLightbox();initForm();initCheck();initDrive();</script>
+</body></html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Autowerkstatt Winterthur &#8211; Service, MFK und Reifen in Oberwinterthur (Entwurf)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0}img{display:block;max-width:100%}a{color:inherit}
+.concept{font:13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 16px}
+figure{margin:0}
+.ph{position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,12,12,.94);display:grid;place-items:center;padding:56px}
+.lb img{max-width:min(1400px,92vw);max-height:80vh;object-fit:contain}
+.lb button{position:absolute;background:none;border:0;color:#fff;font:300 56px/1 system-ui;cursor:pointer;padding:12px 18px}
+.lb-x{top:8px;right:12px}.lb-p{left:8px;top:50%;transform:translateY(-50%)}.lb-n{right:8px;top:50%;transform:translateY(-50%)}
+.lb-c{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cfd4d2;font:14px system-ui;margin:0}
+.lb button:focus-visible{outline:2px solid #fff}
+
+:root{--coal:#141619;--coal2:#1d2024;--steel:#2a2e33;--amber:#f5a524;--fog:#eceae6;--mute:#8d939a;--line:#2f3439}
+body{font:17px/1.65 'Manrope',system-ui,sans-serif;color:#e9e7e3;background:var(--coal)}
+.concept{background:var(--amber);color:#1a1300}
+h1,h2,h3,legend{font-family:'Big Shoulders Display',sans-serif;line-height:.92;margin:0;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;z-index:20;background:rgba(20,22,25,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:26px;height:70px}
+.logo{font:800 26px 'Big Shoulders Display';text-transform:uppercase;text-decoration:none;letter-spacing:.02em}.logo span{color:var(--amber)}
+nav{margin-left:auto;display:flex;gap:22px}nav a{text-decoration:none;color:#b8bcc1}nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:800 17px 'Manrope';padding:14px 22px;border-radius:6px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-amb{background:var(--amber);color:#1a1300}.btn-amb:hover{filter:brightness(1.07)}
+.btn-line{border-color:#5a6068;color:#fff;background:none}
+header .btn{padding:9px 16px;font-size:15px}
+.status{display:inline-flex;gap:8px;align-items:center;color:#b8bcc1;font-size:15px}.status::before{content:"";width:10px;height:10px;border-radius:50%;background:#5a6068}.status.is-open{color:#fff}.status.is-open::before{background:#57d38c;box-shadow:0 0 0 4px rgba(87,211,140,.2)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .ph{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,#2c3036,#141619 70%)}
+.hero .ph img{filter:grayscale(1) contrast(1.15) brightness(.45);mix-blend-mode:luminosity}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--coal) 18%,rgba(20,22,25,.3) 70%,rgba(245,165,36,.18))}
+.hero .wrap{position:relative;padding-top:120px;padding-bottom:110px}
+.hero h1{font-size:clamp(64px,10.5vw,168px);font-weight:900;max-width:9ch}
+.hero h1 em{font-style:normal;color:var(--amber);display:block}
+.hero p{max-width:50ch;font-size:19px;color:#c8cbcf;margin:24px 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:44px;color:#b8bcc1}.meta b{color:#fff}
+section{padding:100px 0}
+h2{font-size:clamp(48px,6vw,92px);font-weight:900;margin-bottom:16px}
+.lead{color:var(--mute);max-width:60ch;font-size:18px;margin:0 0 42px}
+.cfg{display:grid;grid-template-columns:1.35fr .65fr;gap:44px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 30px}legend{font-size:32px;font-weight:800;color:var(--amber);margin-bottom:12px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt span{display:block;padding:11px 16px;border:1.5px solid #3a4046;border-radius:6px;font-weight:600;cursor:pointer;transition:.15s}
+.opt input:checked+span{background:var(--amber);border-color:var(--amber);color:#1a1300}
+.opt input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.ticket{position:sticky;top:96px;background:var(--fog);color:var(--coal);padding:28px 26px;border-radius:6px;
+  -webkit-mask:radial-gradient(circle 12px at 0 120px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 120px,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket h3{font-size:40px;font-weight:900}
+.ticket .no{font-size:13px;color:#6b6f74;margin:4px 0 24px;border-bottom:2px dashed #c5c1ba;padding-bottom:20px}
+.ticket ol{margin:0 0 18px;padding-left:20px;min-height:60px}.ticket li{padding:3px 0;font-weight:600}
+.ticket li.new{animation:slip .45s cubic-bezier(.2,.9,.3,1.3)}@keyframes slip{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.ticket.punch{animation:punch .35s ease}@keyframes punch{30%{transform:translateY(4px) rotate(-.6deg)}}
+.cnt{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:var(--coal);color:var(--amber);font:800 18px 'Manrope';margin-left:10px;vertical-align:middle;transition:transform .25s}
+.hero h1 span.w{display:inline-block;animation:up .8s cubic-bezier(.2,.8,.2,1) both}@keyframes up{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
+.ticket .empty{color:#6b6f74;margin:0 0 18px}
+.ticket label{display:flex;gap:10px;align-items:center;margin:8px 0 20px;font-weight:600}.ticket input{width:20px;height:20px;accent-color:var(--coal)}
+.ticket .btn{width:100%}
+.pics{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:260px;gap:10px}
+.pics .ph{background:repeating-linear-gradient(45deg,#1d2024 0 14px,#191c1f 14px 28px);border-radius:6px}
+.pics .ph:first-child{grid-row:span 2}
+.pics img{filter:grayscale(.2) contrast(1.05)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+form label{display:block;font-weight:700;margin-bottom:14px}form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input[type=text],input[type=tel],textarea{display:block;width:100%;margin-top:6px;font:inherit;padding:12px 14px;border:1.5px solid #3a4046;border-radius:6px;background:var(--coal2);color:#fff}
+textarea{min-height:110px}input:focus,textarea:focus{outline:none;border-color:var(--amber)}
+.form-note{color:var(--mute);font-size:15px}
+.big{display:block;font:900 clamp(40px,5vw,64px) 'Big Shoulders Display';text-decoration:none;color:var(--amber)}
+.hours{border-collapse:collapse;width:100%;margin:12px 0 24px}.hours th{text-align:left;font-weight:400;padding:7px 0;border-bottom:1px solid var(--line);color:#b8bcc1}.hours td{text-align:right;font-weight:700;border-bottom:1px solid var(--line)}
+.hours tr.today th,.hours tr.today td{color:var(--amber)}
+iframe{width:100%;height:320px;border:0;border-radius:6px;background:var(--coal2);filter:grayscale(.6) invert(.9) hue-rotate(180deg)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:26px 0}
+.callbar{display:none}
+@media (max-width:900px){nav,header .status{display:none}header .btn{margin-left:auto}.hero .wrap{padding-top:70px;padding-bottom:70px}
+.cfg,.contact,form .row{grid-template-columns:1fr}.ticket{position:static}.pics{grid-template-columns:1fr 1fr;grid-auto-rows:150px}section{padding:64px 0}
+.callbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;gap:8px;z-index:30}.callbar a{flex:1;text-align:center;padding:15px;border-radius:6px;font-weight:800;text-decoration:none;background:var(--amber);color:#1a1300}.callbar a+a{background:var(--steel);color:#fff}body{padding-bottom:80px}}
+</style></head><body>
+<div class="concept">Unverbindlicher Entwurf von Maty&#225;&#353; Ka&#328;ovsk&#253; (+420 770 127 840) f&#252;r Autowerkstatt Winterthur GmbH. Keine offizielle Website.</div>
+<header><div class="wrap"><a class="logo" href="#">Autowerkstatt <span>Winterthur</span></a>
+<nav><a href="#auftrag">Auftrag</a><a href="#werkstatt">Werkstatt</a><a href="#kontakt">Kontakt</a></nav>
+<span class="status" data-status></span><a class="btn btn-amb" href="tel:0525510112">052 551 01 12</a></div></header>
+<main>
+<div class="hero"><figure class="ph"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QYRTg21vuGw1pjuw1E8B8pdCNZaXjgdAXhqLGamjlCxTbRfkULa38kCXdZZAu6io-KxSFbZQLvHKYIY0Rbbm1j2LpKCQLoua0G71aoXRR2h7CyzoMLQN1KT2_Je9GZGw4lU1h8=w2000-h1200-k-no" alt="Werkstatt an der St. Gallerstrasse" loading="lazy" onerror="this.remove()"></figure>
+<div class="wrap"><h1>Ihre Werkstatt <em>in Oberwinterthur.</em></h1>
+<p>Service, MFK, Reifen und Carrosserie f&#252;r alle Marken. Bruno und sein Team k&#252;mmern sich schnell und unkompliziert um Ihr Auto.</p>
+<div class="ctas"><a class="btn btn-amb" href="#auftrag">Auftrag zusammenstellen</a><a class="btn btn-line" href="tel:0525510112">Anrufen</a></div>
+<div class="meta"><span><b>&#9733; 4,7</b> auf Google &#183; 40 Bewertungen</span><span>St. Gallerstrasse 182, 8404 Winterthur</span><span class="status" data-status></span></div></div></div>
+
+<section id="auftrag"><div class="wrap"><h2>Was d&#252;rfen wir machen?</h2>
+<p class="lead">Tippen Sie alles an, was Ihr Auto braucht. Rechts entsteht Ihr Auftrag, den Sie uns mit einem Klick senden.</p>
+<div class="cfg"><div><fieldset><legend>Wartung</legend><div class="opts"><label class="opt"><input type="checkbox" data-pick value="Service und Reparaturen aller Marken"><span>Service und Reparaturen aller Marken</span></label><label class="opt"><input type="checkbox" data-pick value="MFK-Vorbereitung und Vorf&#252;hrung"><span>MFK-Vorbereitung und Vorf&#252;hrung</span></label><label class="opt"><input type="checkbox" data-pick value="OBD-Diagnose"><span>OBD-Diagnose</span></label><label class="opt"><input type="checkbox" data-pick value="Klimaservice"><span>Klimaservice</span></label><label class="opt"><input type="checkbox" data-pick value="Automatik- und Getriebeservice"><span>Automatik- und Getriebeservice</span></label></div></fieldset><fieldset><legend>R&#228;der</legend><div class="opts"><label class="opt"><input type="checkbox" data-pick value="Reifenwechsel"><span>Reifenwechsel</span></label><label class="opt"><input type="checkbox" data-pick value="Reifenhotel"><span>Reifenhotel</span></label><label class="opt"><input type="checkbox" data-pick value="Felgen"><span>Felgen</span></label><label class="opt"><input type="checkbox" data-pick value="Achsvermessung"><span>Achsvermessung</span></label></div></fieldset><fieldset><legend>Karosserie</legend><div class="opts"><label class="opt"><input type="checkbox" data-pick value="Carrosserie und Lackiererei"><span>Carrosserie und Lackiererei</span></label><label class="opt"><input type="checkbox" data-pick value="Scheiben und Frontscheibe"><span>Scheiben und Frontscheibe</span></label><label class="opt"><input type="checkbox" data-pick value="Scheinwerfer aufbereiten"><span>Scheinwerfer aufbereiten</span></label><label class="opt"><input type="checkbox" data-pick value="Autopflege und Politur"><span>Autopflege und Politur</span></label></div></fieldset><fieldset><legend>Mehr</legend><div class="opts"><label class="opt"><input type="checkbox" data-pick value="Steuerger&#228;te-Optimierung"><span>Steuerger&#228;te-Optimierung</span></label><label class="opt"><input type="checkbox" data-pick value="Ersatzfahrzeug"><span>Ersatzfahrzeug</span></label><label class="opt"><input type="checkbox" data-pick value="Neu- und Occasionswagen"><span>Neu- und Occasionswagen</span></label></div></fieldset></div>
+<aside class="ticket" aria-live="polite"><h3>Ihr Auftrag<span class="cnt" id="cnt">0</span></h3><p class="no">Autowerkstatt Winterthur &#183; St. Gallerstrasse 182</p>
+<ol id="list"></ol><p class="empty" id="empty">Noch nichts ausgew&#228;hlt.</p>
+<label><input type="checkbox" id="ersatz" data-pick value="Ersatzfahrzeug w&#228;hrend der Reparatur"> Ich brauche ein Ersatzfahrzeug</label>
+<a class="btn btn-amb" href="#kontakt">Weiter zur Anfrage</a></aside></div></div></section>
+
+<section id="werkstatt" style="background:var(--coal2)"><div class="wrap"><h2>Die Werkstatt</h2>
+<p class="lead">Hebeb&#252;hnen, Reifenlager und Platz f&#252;r Ihr Auto. Klicken Sie auf ein Bild, um es gross anzusehen.</p>
+<div class="pics"><figure class="ph"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QzmSAjVG5AQuTxlG1-w9_H6M5TILFqPKnxGsRuDQapV-V49e-DM5iZu7QUWebzkRsQyF6lJ5MMELAL4YQLL6NL8m7HAkXr_c_CG9yNkLWRrD7PjlnhS9Aw9tJ_xo3bmi2BGtfnrg=w1400-h1000-k-no" alt="Werkstatthalle" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QzmSAjVG5AQuTxlG1-w9_H6M5TILFqPKnxGsRuDQapV-V49e-DM5iZu7QUWebzkRsQyF6lJ5MMELAL4YQLL6NL8m7HAkXr_c_CG9yNkLWRrD7PjlnhS9Aw9tJ_xo3bmi2BGtfnrg=w2000-h1400-k-no" onerror="this.remove()"></figure><figure class="ph"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TLJZQikiuO-WSQp3XMzVHnPGtumIYrNxfYL5-qLj-inpd8qFj2e5fFndKUhuUCo-Xwfaod05lqwcf3YJtZddc86EvtD28NuSlWbfhdm_sY16rH1UJDztvRGc5hgC-gaXwHgzXg=w900-h700-k-no" alt="Reifenservice" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TLJZQikiuO-WSQp3XMzVHnPGtumIYrNxfYL5-qLj-inpd8qFj2e5fFndKUhuUCo-Xwfaod05lqwcf3YJtZddc86EvtD28NuSlWbfhdm_sY16rH1UJDztvRGc5hgC-gaXwHgzXg=w2000-h1400-k-no" onerror="this.remove()"></figure><figure class="ph"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QYRTg21vuGw1pjuw1E8B8pdCNZaXjgdAXhqLGamjlCxTbRfkULa38kCXdZZAu6io-KxSFbZQLvHKYIY0Rbbm1j2LpKCQLoua0G71aoXRR2h7CyzoMLQN1KT2_Je9GZGw4lU1h8=w900-h700-k-no" alt="Hebeb&#252;hnen" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QYRTg21vuGw1pjuw1E8B8pdCNZaXjgdAXhqLGamjlCxTbRfkULa38kCXdZZAu6io-KxSFbZQLvHKYIY0Rbbm1j2LpKCQLoua0G71aoXRR2h7CyzoMLQN1KT2_Je9GZGw4lU1h8=w2000-h1400-k-no" onerror="this.remove()"></figure><figure class="ph"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RQpLnnUHU61OafNzWEAWRxllb6XuwT0wIFBu-Y3nFjzxLZaArEhXJbnE6Ms7q7Hky336IYoPWksqIiT3Q0YuNd2VgxbVrK24VwQgbX5inrgWA9aSwJ-zXOxJDqtPIzYDbNapb0=w900-h700-k-no" alt="Parkplatz vor der Werkstatt" loading="lazy" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RQpLnnUHU61OafNzWEAWRxllb6XuwT0wIFBu-Y3nFjzxLZaArEhXJbnE6Ms7q7Hky336IYoPWksqIiT3Q0YuNd2VgxbVrK24VwQgbX5inrgWA9aSwJ-zXOxJDqtPIzYDbNapb0=w2000-h1400-k-no" onerror="this.remove()"></figure></div></div></section>
+
+<section id="kontakt"><div class="wrap contact"><div><h2>Anfrage</h2>
+<p class="lead">Ihre Auswahl aus dem Auftrag wird automatisch mitgeschickt.</p>
+<form id="anfrage" novalidate><div class="row"><label>Name<input type="text" name="name" required autocomplete="name"></label><label>Telefon<input type="tel" name="tel" required autocomplete="tel"></label></div>
+<label>Fahrzeug<input type="text" name="fahrzeug" placeholder="z. B. Audi A4, 2018"></label>
+<label>Wunschtermin<input type="text" name="wann" placeholder="z. B. Donnerstag Vormittag"></label>
+<label>Noch etwas?<textarea name="text"></textarea></label>
+<button class="btn btn-amb" type="submit">Anfrage per E-Mail senden</button>
+<p class="form-note" hidden>Im Entwurf &#246;ffnet sich Ihr E-Mail-Programm mit vorbereiteter Nachricht. Auf der fertigen Website kann die Anfrage direkt bei der Werkstatt ankommen.</p></form></div>
+<div><a class="big" href="tel:0525510112">052 551 01 12</a><a href="mailto:info@aw-winterthur.ch">info@aw-winterthur.ch</a><p>St. Gallerstrasse 182, 8404 Winterthur</p>
+<table class="hours"><tr data-day="0"><th>Montag</th><td>07.30&#8211;12.00 / 13.15&#8211;17.45</td></tr><tr data-day="1"><th>Dienstag</th><td>07.30&#8211;12.00 / 13.15&#8211;17.45</td></tr><tr data-day="2"><th>Mittwoch</th><td>07.30&#8211;12.00 / 13.15&#8211;17.45</td></tr><tr data-day="3"><th>Donnerstag</th><td>07.30&#8211;12.00 / 13.15&#8211;17.45</td></tr><tr data-day="4"><th>Freitag</th><td>07.30&#8211;12.00 / 13.15&#8211;17.45</td></tr><tr data-day="5"><th>Samstag</th><td>09.00&#8211;13.00</td></tr><tr data-day="6"><th>Sonntag</th><td>geschlossen</td></tr></table><iframe title="Karte" loading="lazy" src="https://maps.google.com/maps?q=Autowerkstatt%20Winterthur%2C%20St.%20Gallerstrasse%20182%2C%208404%20Winterthur&z=16&output=embed"></iframe></div></div></section>
+</main>
+<footer><div class="wrap">Autowerkstatt Winterthur GmbH &#183; St. Gallerstrasse 182, 8404 Winterthur &#183; Entwurf: Maty&#225;&#353; Ka&#328;ovsk&#253;</div></footer>
+<div class="callbar"><a href="tel:0525510112">Anrufen</a><a href="#auftrag">Auftrag</a></div>
+<script>const DATA={"hours": [[[450, 720], [795, 1065]], [[450, 720], [795, 1065]], [[450, 720], [795, 1065]], [[450, 720], [795, 1065]], [[450, 720], [795, 1065]], [[540, 780]], []], "email": "info@aw-winterthur.ch", "subject": "Anfrage \u00fcber die Website"};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function now(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')),m:+g('hour')*60+ +g('minute')}}
+const f2=m=>String(Math.floor(m/60)).padStart(2,'0')+'.'+String(m%60).padStart(2,'0');
+const WT=['am Montag','am Dienstag','am Mittwoch','am Donnerstag','am Freitag','am Samstag','am Sonntag'];
+function state(H){const{d,m}=now();for(const[a,b]of(Array.isArray(H[d])?H[d]:[]))if(m>=a&&m<b)return{open:true,t:'Jetzt ge\u00f6ffnet \u00b7 bis '+f2(b)+' Uhr',d};
+ for(let i=0;i<8;i++){const dd=(d+i)%7,tt=H[dd];if(!Array.isArray(tt))continue;for(const[a]of tt){if(i===0&&a<=m)continue;return{open:false,t:'Jetzt geschlossen \u00b7 wieder '+(i===0?'heute':i===1?'morgen':WT[dd])+' ab '+f2(a)+' Uhr',d}}}return{open:false,t:'Jetzt geschlossen',d}}
+function initStatus(){if(!DATA.hours)return;const s=state(DATA.hours);$$('[data-status]').forEach(el=>{el.textContent=s.t;el.classList.toggle('is-open',s.open)});$$('tr[data-day="'+s.d+'"]').forEach(r=>r.classList.add('today'))}
+function initLightbox(){const imgs=$$('img[data-full]');if(!imgs.length)return;const lb=document.createElement('div');lb.className='lb';lb.hidden=true;
+ lb.innerHTML='<button class="lb-x" aria-label="Schliessen">\u00d7</button><button class="lb-p" aria-label="Zur\u00fcck">\u2039</button><img alt=""><button class="lb-n" aria-label="Weiter">\u203a</button><p class="lb-c"></p>';document.body.append(lb);
+ let i=0;const list=()=>imgs.filter(x=>x.isConnected);const show=k=>{const L=list();i=(k+L.length)%L.length;$('img',lb).src=L[i].dataset.full;$('.lb-c',lb).textContent=L[i].alt+'  \u00b7  '+(i+1)+' / '+L.length;lb.hidden=false;document.body.style.overflow='hidden'};
+ const close=()=>{lb.hidden=true;document.body.style.overflow=''};
+ imgs.forEach((im,k)=>{im.tabIndex=0;im.addEventListener('click',()=>show(list().indexOf(im)));im.addEventListener('keydown',ev=>{if(ev.key==='Enter')show(list().indexOf(im))})});
+ $('.lb-x',lb).onclick=close;$('.lb-p',lb).onclick=()=>show(i-1);$('.lb-n',lb).onclick=()=>show(i+1);lb.addEventListener('click',ev=>{if(ev.target===lb)close()});
+ addEventListener('keydown',ev=>{if(lb.hidden)return;if(ev.key==='Escape')close();if(ev.key==='ArrowLeft')show(i-1);if(ev.key==='ArrowRight')show(i+1)});
+ let x0=null;lb.addEventListener('touchstart',ev=>x0=ev.touches[0].clientX);lb.addEventListener('touchend',ev=>{if(x0===null)return;const dx=ev.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null})}
+function initForm(){const f=$('#anfrage');if(!f)return;f.addEventListener('submit',ev=>{ev.preventDefault();if(!f.reportValidity())return;
+ const v=n=>(f.elements[n]?.value||'').trim();const extra=$$('[data-pick]:checked').map(c=>c.value);
+ let t='Gr\u00fcezi\n\n';if(extra.length)t+='Ich interessiere mich f\u00fcr: '+extra.join(', ')+'\n';['fahrzeug','wann','text'].forEach(k=>{if(v(k))t+=({fahrzeug:'Fahrzeug: ',wann:'Wunschtermin: ',text:''})[k]+v(k)+'\n'});t+='\n'+v('name')+(v('tel')?', '+v('tel'):'');
+ location.href='mailto:'+DATA.email+'?subject='+encodeURIComponent(DATA.subject)+'&body='+encodeURIComponent(t);$('.form-note',f).hidden=false})}
+
+function initCfg(){const boxes=$$('.opt input');let prev=[];const upd=(ev)=>{const on=boxes.filter(b=>b.checked).map(b=>b.value);$('#list').innerHTML=on.map(v=>'<li'+(prev.includes(v)?'':' class="new"')+'>'+v+'</li>').join('');$('#empty').hidden=on.length>0;$('#cnt').textContent=on.length;prev=on;
+ if(ev){const t=$('.ticket');t.classList.remove('punch');void t.offsetWidth;t.classList.add('punch')}};boxes.forEach(b=>b.addEventListener('change',upd));upd()}
+function initWords(){const h=$('.hero h1');let i=0;h.querySelectorAll('*').length;const wrap=n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(/^\s+$/.test(w)||!w){f.append(w);return}const s=document.createElement('span');s.className='w';s.style.animationDelay=(i++*90)+'ms';s.textContent=w;f.append(s)});n.replaceWith(f)}else[...n.childNodes].forEach(wrap)};[...h.childNodes].forEach(wrap)}
+
+initStatus();initLightbox();initForm();initWords();initCfg();</script>
+</body></html>
