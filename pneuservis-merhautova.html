@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pneuservis Merhautova &#8211; p&#345;ezut&#237; v Brn&#283;, &#268;ern&#225; Pole</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrol:#0e3640; --deep:#07222a; --signal:#f5b800; --signal-d:#d99f00;
+  --graphite:#2a2d2f; --concrete:#eceae4; --paper:#f7f6f2; --line:#d6d3ca; --muted:#5d6467;
+  --head:'Archivo',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--graphite);background:var(--paper);line-height:1.55;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
+.demo{background:var(--signal);color:var(--deep);font-size:14px;text-align:center;padding:8px 14px;font-weight:500}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0;color:var(--deep)}
+h2{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-.01em}
+
+/* header */
+header.top{background:var(--deep);color:#fff;position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--head);font-weight:900;font-size:19px;letter-spacing:.01em}
+.logo small{display:block;font:500 12px var(--body);color:#9fc0c7;letter-spacing:0}
+.logo svg{flex:none}
+nav.main{display:flex;gap:22px;margin-left:auto}
+nav.main a{text-decoration:none;color:#d4e3e6;font-size:15px}
+nav.main a:hover{color:#fff}
+.tel{background:var(--signal);color:var(--deep);text-decoration:none;font-family:var(--head);font-weight:800;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.tel:hover{background:#ffcc2e}
+
+/* hero */
+.hero{background:var(--petrol);color:#fff;position:relative;overflow:hidden;height:640px}
+.hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;z-index:2}
+.hero h1{color:#fff;font-size:clamp(42px,6.6vw,84px);font-weight:900;max-width:12ch;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--signal)}
+.hero p.lead{max-width:44ch;font-size:19px;color:#cfe0e3;margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-family:var(--head);font-weight:800;font-size:17px;padding:15px 24px;border-radius:10px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.y{background:var(--signal);color:var(--deep)}
+.btn.y:hover{background:#ffcc2e}
+.btn.o{border-color:#7fa6ae;color:#fff;background:transparent}
+.btn.o:hover{border-color:#fff}
+.status{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:7px 14px;border-radius:999px;font-size:15px;margin-bottom:22px;align-self:flex-start}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa}
+.status.open .dot{background:#4cd27a;box-shadow:0 0 0 4px rgba(76,210,122,.25)}
+.status.closed .dot{background:#ff7a59}
+.wheel{position:absolute;right:-120px;top:50%;width:620px;height:620px;margin-top:-310px;z-index:1;opacity:.95}
+.wheel .spin{transform-origin:50% 50%;animation:roll 1.8s cubic-bezier(.2,.7,.2,1) both}
+.wheelmove{animation:arrive 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes roll{from{transform:rotate(-540deg)}to{transform:rotate(0)}}
+@keyframes arrive{from{transform:translateX(900px)}to{transform:translateX(0)}}
+.skid{position:absolute;left:0;right:0;bottom:0;height:34px;z-index:1;
+  background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(0,0,0,.22) 14px 24px)}
+.facts{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap;padding-bottom:20px}
+.facts div{font-size:14px;color:#a9c6cc}
+.facts b{display:block;font-family:var(--head);font-size:30px;color:#fff;font-weight:900}
+
+/* tread divider */
+.tread{height:26px;background:
+  linear-gradient(135deg,var(--graphite) 25%,transparent 25%) -13px 0/26px 26px,
+  linear-gradient(225deg,var(--graphite) 25%,transparent 25%) -13px 0/26px 26px,
+  linear-gradient(315deg,var(--graphite) 25%,transparent 25%) 0 0/26px 26px,
+  linear-gradient(45deg,var(--graphite) 25%,transparent 25%) 0 0/26px 26px;
+  background-color:#3a3e41}
+
+section{padding:88px 0}
+.kicker{font-family:var(--head);font-weight:700;color:var(--petrol);font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:28px;height:4px;background:var(--signal);border-radius:2px}
+
+/* services */
+.svc{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:0;margin-top:44px;border-top:2px solid var(--deep)}
+.svc article{padding:28px 26px 30px 0;border-bottom:1px solid var(--line)}
+.svc article+article{padding-left:26px;border-left:1px solid var(--line)}
+.svc article:nth-child(4){padding-left:0;border-left:0}
+.svc h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.svc .num{font-family:var(--head);font-weight:900;font-size:15px;color:var(--signal-d);margin-bottom:14px}
+.svc p{margin:0;color:var(--muted)}
+.svc .price{margin-top:16px;font-family:var(--head);font-weight:800;color:var(--deep)}
+.svc .tbd{font-style:italic;color:#8a8f91;font-weight:500;font-family:var(--body)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.quote{font-family:var(--head);font-size:clamp(26px,3vw,36px);font-weight:800;color:var(--deep);line-height:1.15}
+.quote span{background:linear-gradient(transparent 62%,rgba(245,184,0,.55) 62%)}
+
+/* calculator */
+.calc-sec{background:var(--concrete)}
+.calc{display:grid;grid-template-columns:1.35fr 1fr;gap:34px;margin-top:40px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.seg{display:flex;background:var(--concrete);border-radius:12px;padding:5px;gap:5px;margin-bottom:24px}
+.seg label{flex:1;text-align:center;padding:12px 8px;border-radius:9px;cursor:pointer;font-weight:600;font-size:15px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked+span{display:block}
+.seg label:has(input:checked){background:var(--deep);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--signal)}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-family:var(--head);font-weight:800;color:var(--deep);margin-bottom:10px;font-size:17px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer}
+.opt:hover{border-color:#a9b4b6}
+.opt:has(input:checked){border-color:var(--petrol);background:#f1f7f8}
+.opt input{width:20px;height:20px;accent-color:var(--petrol);flex:none}
+.opt .t{flex:1}
+.opt .t small{display:block;color:var(--muted);font-size:13.5px}
+.opt .p{font-family:var(--head);font-weight:700;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;line-height:1}
+.qty output{min-width:18px;text-align:center;font-weight:600}
+.sum{position:sticky;top:90px;background:var(--deep);color:#fff;border-radius:16px;padding:28px}
+.sum h3{color:#fff;font-size:20px;margin-bottom:16px}
+.sum ul{list-style:none;padding:0;margin:0 0 18px;font-size:15px;color:#cfe0e3;min-height:40px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.15)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 6px}
+.total b{font-family:var(--head);font-weight:900;font-size:44px;color:var(--signal)}
+.sum .note{font-size:13px;color:#9fbcc2;margin:0 0 20px}
+.sum .btn{width:100%;text-align:center;margin-bottom:10px}
+
+/* hours */
+.hours-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;margin-top:40px}
+table.hours{width:100%;border-collapse:collapse;font-size:17px}
+table.hours td{padding:13px 12px;border-bottom:1px solid var(--line)}
+table.hours td:last-child{text-align:right;font-weight:600}
+table.hours tr.today td{background:var(--deep);color:#fff}
+table.hours tr.today td:first-child{border-radius:8px 0 0 8px}
+table.hours tr.today td:last-child{border-radius:0 8px 8px 0;color:var(--signal)}
+.map{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:360px;background:var(--concrete)}
+.map iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+.contact-lines{margin-top:28px;font-size:17px}
+.contact-lines p{margin:6px 0}
+.contact-lines a{font-weight:600}
+
+/* faq */
+.faq{max-width:820px;margin-top:34px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-family:var(--head);font-weight:800;font-size:20px;color:var(--deep);position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:4px;top:16px;font-size:30px;color:var(--signal-d);transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:0 0 22px;color:var(--muted);max-width:66ch}
+
+footer{background:var(--deep);color:#9fbcc2;padding:40px 0 110px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.callbar{display:none}
+
+@media (max-width:900px){
+  nav.main{display:none}
+  header.top .tel{margin-left:auto}
+  .hero{height:auto;padding:64px 0 90px}
+  .wheel{width:360px;height:360px;right:-150px;top:auto;bottom:-120px;margin-top:0;opacity:.35}
+  .svc{grid-template-columns:1fr}
+  .svc article,.svc article+article{padding:24px 0;border-left:0}
+  .about,.calc,.hours-grid{grid-template-columns:1fr;gap:30px}
+  .sum{position:static}
+  section{padding:64px 0}
+  .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--deep)}
+  .callbar a{flex:1;text-align:center;padding:14px;border-radius:10px;font-family:var(--head);font-weight:800;text-decoration:none}
+  .callbar a:first-child{background:var(--signal);color:var(--deep)}
+  .callbar a:last-child{border:2px solid #4f7780;color:#fff}
+  header.top .tel{padding:8px 12px;font-size:14px}
+  .logo small{display:none}
+}
+@media (max-width:420px){ .wrap{padding:0 18px} .facts{gap:22px} .facts b{font-size:24px} .opt{padding:10px} }
+@media (prefers-reduced-motion:reduce){ .wheel .spin,.wheelmove{animation:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="demo">Uk&#225;zkov&#253; n&#225;vrh nov&#233;ho webu od Maty&#225;&#353;e Ka&#328;ovsk&#233;ho (tel. 770 127 840). Nejde o ofici&#225;ln&#237; str&#225;nky firmy.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Pneuservis Merhautova &#8211; &#250;vod">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#2a2d2f" stroke="#f5b800" stroke-width="3"/><circle cx="20" cy="20" r="8" fill="#0e3640" stroke="#cfd8da" stroke-width="2"/><circle cx="20" cy="20" r="2.5" fill="#f5b800"/></svg>
+      <span>PNEUSERVIS MERHAUTOVA<small>Brno &#8211; &#268;ern&#225; Pole</small></span>
+    </a>
+    <nav class="main" aria-label="Hlavn&#237; menu">
+      <a href="#sluzby">Slu&#382;by</a><a href="#cenik">Cen&#237;k</a><a href="#doba">Otev&#237;rac&#237; doba</a><a href="#faq">&#268;ast&#233; dotazy</a>
+    </nav>
+    <a class="tel" href="tel:+420733678253">733 678 253</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="status" id="status" role="status"><span class="dot"></span><span id="statusText">Otev&#237;rac&#237; doba</span></div>
+    <h1 id="h1">P&#345;ezut&#237; <em>bez p&#345;epl&#225;cen&#237;.</em></h1>
+    <p class="lead">Mal&#253; pneuservis v &#268;ern&#253;ch Pol&#237;ch pro osobn&#237; auta a dod&#225;vky. Majitel s v&#237;ce ne&#382; 30 lety praxe v oboru, poctiv&#225; pr&#225;ce a ceny, kter&#233; zn&#225;te p&#345;edem.</p>
+    <div class="btns">
+      <a class="btn y" href="#cenik">Spo&#269;&#237;tat cenu p&#345;ezut&#237;</a>
+      <a class="btn o" href="tel:+420733678253">Zavolat a objednat se</a>
+    </div>
+    <div class="facts">
+      <div><b>30+ let</b>praxe v oboru</div>
+      <div><b>od 500 K&#269;</b>v&#253;m&#283;na kompletn&#237;ch kol</div>
+      <div><b>Merhautova 240</b>Brno-sever</div>
+    </div>
+  </div>
+  <svg class="wheel" viewBox="0 0 400 400" aria-hidden="true">
+    <g class="wheelmove"><g class="spin">
+      <circle cx="200" cy="200" r="192" fill="#1c1f21"/>
+      <circle cx="200" cy="200" r="192" fill="none" stroke="#2f3336" stroke-width="22" stroke-dasharray="14 10"/>
+      <circle cx="200" cy="200" r="150" fill="#262a2c"/>
+      <circle cx="200" cy="200" r="122" fill="#b9c4c7"/>
+      <circle cx="200" cy="200" r="116" fill="#8e9da1"/>
+      <g fill="#0e3640">
+        <path d="M200 92 L222 168 L178 168 Z"/><path d="M200 92 L222 168 L178 168 Z" transform="rotate(72 200 200)"/>
+        <path d="M200 92 L222 168 L178 168 Z" transform="rotate(144 200 200)"/><path d="M200 92 L222 168 L178 168 Z" transform="rotate(216 200 200)"/>
+        <path d="M200 92 L222 168 L178 168 Z" transform="rotate(288 200 200)"/>
+      </g>
+      <circle cx="200" cy="200" r="38" fill="#c9d3d5" stroke="#0e3640" stroke-width="6"/>
+      <g fill="#2a2d2f"><circle cx="200" cy="178" r="5"/><circle cx="221" cy="193" r="5"/><circle cx="213" cy="218" r="5"/><circle cx="187" cy="218" r="5"/><circle cx="179" cy="193" r="5"/></g>
+      <circle cx="200" cy="200" r="9" fill="#f5b800"/>
+    </g></g>
+  </svg>
+  <div class="skid" aria-hidden="true"></div>
+</section>
+<div class="tread" aria-hidden="true"></div>
+
+<section id="sluzby" aria-labelledby="h-sluzby">
+  <div class="wrap">
+    <div class="about">
+      <div>
+        <div class="kicker">O n&#225;s</div>
+        <h2 id="h-sluzby">Mal&#253; servis pro b&#283;&#382;n&#233; &#345;idi&#269;e.</h2>
+      </div>
+      <p class="quote">Pro v&#353;echny, kdo <span>necht&#283;j&#237; platit p&#345;emr&#353;t&#283;n&#233; ceny</span> za sez&#243;nn&#237; p&#345;ezut&#237; a uskladn&#283;n&#237; kol.</p>
+    </div>
+    <div class="svc">
+      <article><div class="num">01</div><h3>Kompletn&#237; p&#345;ezut&#237;</h3><p>Demont&#225;&#382; a mont&#225;&#382;, p&#345;ezut&#237;, vyv&#225;&#382;en&#237;, dota&#382;en&#237; momentov&#253;m kl&#237;&#269;em a z&#225;va&#382;&#237; v cen&#283;.</p><div class="price">800&#8211;1 000 K&#269;</div></article>
+      <article><div class="num">02</div><h3>V&#253;m&#283;na kompletn&#237;ch kol</h3><p>M&#225;te druhou sadu na disc&#237;ch? Vyv&#225;&#382;&#237;me, nasad&#237;me a dot&#225;hneme momentov&#253;m kl&#237;&#269;em.</p><div class="price">500&#8211;600 K&#269;</div></article>
+      <article><div class="num">03</div><h3>Opravy defekt&#367;</h3><p>Oprava pneu studenou vulkanizac&#237;, opravy du&#353;&#237; a v&#253;m&#283;na ventilk&#367;.</p><div class="price">od 50 K&#269;</div></article>
+      <article><div class="num">04</div><h3>Osobn&#237; auta i dod&#225;vky</h3><p>Disky 13&#8211;16" i 17&#8211;18", dod&#225;vky a SUV. Kola s TPMS &#269;idly zvl&#225;dneme.</p><div class="price">TPMS +15 K&#269; / kolo</div></article>
+      <article><div class="num">05</div><h3>Uskladn&#283;n&#237; kol</h3><p>Sez&#243;nn&#237; sadu u n&#225;s m&#367;&#382;ete nechat do p&#345;&#237;&#353;t&#237; sez&#243;ny.</p><div class="price"><span class="tbd">cenu dopln&#237;me podle v&#225;s</span></div></article>
+      <article><div class="num">06</div><h3>Objedn&#225;n&#237; p&#345;edem</h3><p>Zavolejte nebo n&#225;m napi&#353;te, domluv&#237;me term&#237;n, a&#357; ne&#269;ek&#225;te.</p><div class="price"><a href="tel:+420733678253">733 678 253</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="cenik" class="calc-sec" aria-labelledby="h-cenik">
+  <div class="wrap">
+    <div class="kicker">Cen&#237;k a kalkula&#269;ka</div>
+    <h2 id="h-cenik">Kolik zaplat&#237;te? Spo&#269;&#237;tejte si to.</h2>
+    <div class="calc">
+      <form class="panel" id="calc" onsubmit="return false">
+        <div class="seg" role="radiogroup" aria-label="Velikost kol">
+          <label><input type="radio" name="size" value="s" checked><span>Disky 13&#8211;16"</span></label>
+          <label><input type="radio" name="size" value="l"><span>17&#8211;18" / dod&#225;vka, SUV</span></label>
+        </div>
+        <fieldset>
+          <legend>Hlavn&#237; slu&#382;ba (sada 4 kol)</legend>
+          <label class="opt"><input type="radio" name="main" value="prezuti" checked><span class="t">Kompletn&#237; p&#345;ezut&#237;<small>pneu na stejn&#253;ch disc&#237;ch</small></span><span class="p" data-s="800" data-l="1000"></span></label>
+          <label class="opt"><input type="radio" name="main" value="vymena"><span class="t">V&#253;m&#283;na kompletn&#237;ch kol<small>druh&#225; sada u&#382; na disc&#237;ch</small></span><span class="p" data-s="500" data-l="600"></span></label>
+          <label class="opt"><input type="radio" name="main" value="nic"><span class="t">Nic z toho<small>jen oprava nebo drobnost</small></span><span class="p">0 K&#269;</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Nav&#237;c</legend>
+          <label class="opt"><input type="checkbox" name="tpms"><span class="t">Kola s TPMS &#269;idly<small>15 K&#269; za kolo, 4 kola</small></span><span class="p">60 K&#269;</span></label>
+          <label class="opt"><input type="checkbox" name="ventil"><span class="t">Nov&#233; bezdu&#353;ov&#233; ventilky<small>20 K&#269; za kus, 4 kusy</small></span><span class="p">80 K&#269;</span></label>
+          <div class="opt" style="cursor:default"><span class="t">Oprava defektu<small>studen&#225; vulkanizace, 180 K&#269; za kus</small></span><span class="qty"><button type="button" data-q="def" data-d="-1" aria-label="M&#233;n&#283; oprav defektu">&#8722;</button><output id="q-def">0</output><button type="button" data-q="def" data-d="1" aria-label="V&#237;ce oprav defektu">+</button></span></div>
+          <div class="opt" style="cursor:default"><span class="t">Oprava du&#353;e<small>50 K&#269; za kus</small></span><span class="qty"><button type="button" data-q="duse" data-d="-1" aria-label="M&#233;n&#283; oprav du&#353;e">&#8722;</button><output id="q-duse">0</output><button type="button" data-q="duse" data-d="1" aria-label="V&#237;ce oprav du&#353;e">+</button></span></div>
+        </fieldset>
+        <p style="margin:0;font-size:14px;color:var(--muted)">Ceny podle cen&#237;ku platn&#233;ho od 18. 3. 2025. Kone&#269;nou cenu v&#382;dy potvrd&#237;me na m&#237;st&#283;.</p>
+      </form>
+      <aside class="sum" aria-live="polite">
+        <h3>Va&#353;e objedn&#225;vka</h3>
+        <ul id="lines"></ul>
+        <div class="total"><span>Celkem orienta&#269;n&#283;</span><b id="total">800 K&#269;</b></div>
+        <p class="note">Plat&#237; se a&#382; po pr&#225;ci. Term&#237;n domluv&#237;me telefonicky nebo e-mailem.</p>
+        <a class="btn y" id="mailBtn" href="#">Poslat popt&#225;vku e-mailem</a>
+        <a class="btn o" id="smsBtn" href="#">Poslat SMS</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="doba" aria-labelledby="h-doba">
+  <div class="wrap">
+    <div class="kicker">Kde n&#225;s najdete</div>
+    <h2 id="h-doba">Otev&#237;rac&#237; doba a kontakt</h2>
+    <div class="hours-grid">
+      <div>
+        <table class="hours" id="hours">
+          <tr data-d="1"><td>Pond&#283;l&#237;</td><td>8:00 &#8211; 17:00</td></tr>
+          <tr data-d="2"><td>&#218;ter&#253;</td><td>8:00 &#8211; 17:00</td></tr>
+          <tr data-d="3"><td>St&#345;eda</td><td>8:00 &#8211; 17:00</td></tr>
+          <tr data-d="4"><td>&#268;tvrtek</td><td>8:00 &#8211; 17:00</td></tr>
+          <tr data-d="5"><td>P&#225;tek</td><td>8:00 &#8211; 15:00</td></tr>
+          <tr data-d="6"><td>Sobota</td><td>zav&#345;eno</td></tr>
+          <tr data-d="0"><td>Ned&#283;le</td><td>zav&#345;eno</td></tr>
+        </table>
+        <div class="contact-lines">
+          <p><strong>Pneuservis Merhautova</strong> &#8211; Pavel Havl&#237;&#269;ek</p>
+          <p>Merhautova 1076/240, 613 00 Brno-&#268;ern&#225; Pole</p>
+          <p>Telefon: <a href="tel:+420733678253">733 678 253</a></p>
+          <p>E-mail: <a href="mailto:pneumerhautka@seznam.cz">pneumerhautka@seznam.cz</a></p>
+        </div>
+      </div>
+      <div class="map"><iframe title="Mapa &#8211; Merhautova 240, Brno" loading="lazy" src="https://maps.google.com/maps?q=Merhautova%201076%2F240%2C%20Brno&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="calc-sec" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="kicker">&#268;ast&#233; dotazy</div>
+    <h2 id="h-faq">Ne&#382; p&#345;ijedete</h2>
+    <div class="faq">
+      <details><summary>Co v&#353;echno obsahuje kompletn&#237; p&#345;ezut&#237;?</summary><p>Demont&#225;&#382; a mont&#225;&#382; kol na auto, p&#345;ezut&#237; pneumatik na disky, vyv&#225;&#382;en&#237;, dota&#382;en&#237; momentov&#253;m kl&#237;&#269;em a vyva&#382;ovac&#237; z&#225;va&#382;&#237;. Nic dal&#353;&#237;ho se nedopl&#225;c&#237;, pokud nem&#225;te TPMS &#269;idla.</p></details>
+      <details><summary>Jak&#253; je rozd&#237;l mezi p&#345;ezut&#237;m a v&#253;m&#283;nou kol?</summary><p>Kdy&#382; m&#225;te letn&#237; i zimn&#237; pneu ka&#382;d&#233; na vlastn&#237;ch disc&#237;ch, sta&#269;&#237; v&#253;m&#283;na kompletn&#237;ch kol, kter&#225; je levn&#283;j&#353;&#237;. P&#345;ezut&#237; je pot&#345;eba, kdy&#382; m&#225;te jednu sadu disk&#367;.</p></details>
+      <details><summary>Mus&#237;m se objednat?</summary><p>Hlavn&#283; v sez&#243;n&#283; doporu&#269;ujeme. Zavolejte na 733 678 253 nebo po&#353;lete popt&#225;vku z kalkula&#269;ky v&#253;&#353;e a ozveme se co nejd&#345;&#237;v.</p></details>
+      <details><summary>Oprav&#237;te i p&#237;chlou pneumatiku?</summary><p>Ano. Defekty opravujeme studenou vulkanizac&#237; za 180 K&#269;, oprav&#237;me i du&#353;i (50 K&#269;).</p></details>
+      <details><summary>Berete i dod&#225;vky a SUV?</summary><p>Ano, pro dod&#225;vky, SUV a disky 17&#8211;18" plat&#237; druh&#253; sloupec cen&#237;ku.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Pneuservis Merhautova &#183; Merhautova 1076/240, Brno &#183; 733 678 253</div>
+    <div>Uk&#225;zkov&#253; n&#225;vrh &#8211; Maty&#225;&#353; Ka&#328;ovsk&#253;, 770 127 840</div>
+  </div>
+</footer>
+
+<div class="callbar"><a href="tel:+420733678253">Zavolat</a><a href="#cenik">Cen&#237;k</a></div>
+
+<script>
+(function(){
+  // otev\u0159eno / zav\u0159eno podle \u010dasu v Brn\u011b
+  var H={1:[8,17],2:[8,17],3:[8,17],4:[8,17],5:[8,15]};
+  var names=['ned\u011ble','pond\u011bl\u00ed','\u00fater\u00fd','st\u0159eda','\u010dtvrtek','p\u00e1tek','sobota'];
+  function pragueNow(){
+    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var o={};p.forEach(function(x){o[x.type]=x.value});
+    var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];
+    return {d:wd,m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)};
+  }
+  function nextOpen(d,m){
+    for(var i=0;i<8;i++){var dd=(d+i)%7;var h=H[dd];if(!h)continue;if(i===0&&m>=h[0]*60)continue;
+      return (i===0?'dnes':i===1?'z\u00edtra':'v '+names[dd])+' v '+h[0]+':00';}
+    return '';
+  }
+  var n=pragueNow(),h=H[n.d],st=document.getElementById('status'),tx=document.getElementById('statusText');
+  if(h&&n.m>=h[0]*60&&n.m<h[1]*60){st.className='status open';tx.textContent='Te\u010f otev\u0159eno \u00b7 do '+h[1]+':00';}
+  else{st.className='status closed';tx.textContent='Te\u010f zav\u0159eno \u00b7 otev\u00edr\u00e1me '+nextOpen(n.d,n.m);}
+  var row=document.querySelector('#hours tr[data-d="'+n.d+'"]');if(row){row.className='today';row.cells[0].textContent+=' (dnes)';}
+
+  // kalkula\u010dka
+  var f=document.getElementById('calc'),q={def:0,duse:0};
+  var MAIN={prezuti:{n:'Kompletn\u00ed p\u0159ezut\u00ed',s:800,l:1000},vymena:{n:'V\u00fdm\u011bna kompletn\u00edch kol',s:500,l:600}};
+  function kc(v){return v.toLocaleString('cs-CZ')+' K\u010d'}
+  function calc(){
+    var size=f.size.value,main=f.main.value,lines=[],t=0;
+    document.querySelectorAll('.p[data-s]').forEach(function(e){e.textContent=kc(+e.dataset[size])});
+    if(MAIN[main]){var v=MAIN[main][size];lines.push([MAIN[main].n+(size==='l'?' (17\u201318" / SUV)':' (13\u201316")'),v]);t+=v;}
+    if(f.tpms.checked){lines.push(['P\u0159\u00edplatek TPMS (4 kola)',60]);t+=60;}
+    if(f.ventil.checked){lines.push(['Bezdu\u0161ov\u00e9 ventilky (4 ks)',80]);t+=80;}
+    if(q.def){lines.push(['Oprava defektu \u00d7 '+q.def,180*q.def]);t+=180*q.def;}
+    if(q.duse){lines.push(['Oprava du\u0161e \u00d7 '+q.duse,50*q.duse]);t+=50*q.duse;}
+    var ul=document.getElementById('lines');ul.innerHTML='';
+    if(!lines.length){var li=document.createElement('li');li.textContent='Zat\u00edm nic nevybr\u00e1no';ul.appendChild(li);}
+    lines.forEach(function(l){var li=document.createElement('li');var a=document.createElement('span');a.textContent=l[0];var b=document.createElement('span');b.textContent=kc(l[1]);li.appendChild(a);li.appendChild(b);ul.appendChild(li);});
+    document.getElementById('total').textContent=kc(t);
+    var txt='Dobr\u00fd den, m\u00e1m z\u00e1jem o: '+lines.map(function(l){return l[0]}).join(', ')+'. Orienta\u010dn\u011b '+kc(t)+'. Kdy by se to dalo stihnout? D\u011bkuji.';
+    document.getElementById('mailBtn').href='mailto:pneumerhautka@seznam.cz?subject='+encodeURIComponent('Objedn\u00e1vka \u2013 pneuservis')+'&body='+encodeURIComponent(txt);
+    document.getElementById('smsBtn').href='sms:+420733678253?body='+encodeURIComponent(txt);
+  }
+  f.addEventListener('change',calc);
+  document.querySelectorAll('.qty button').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.dataset.q;q[k]=Math.max(0,Math.min(8,q[k]+(+b.dataset.d)));document.getElementById('q-'+k).textContent=q[k];calc();});});
+  calc();
+})();
+</script>
+</body>
+</html>
