@@ -37,6 +37,31 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+/* preloader */
+.pre{position:fixed;inset:0;z-index:200;background:var(--ink);display:grid;place-items:center;transition:transform 900ms var(--ease) 80ms}
+.pre.done{transform:translateY(-100%)}
+.pre-in{text-align:center}
+.pre-w{font-family:var(--head);font-stretch:125%;font-weight:900;font-size:clamp(48px,10vw,120px);letter-spacing:-.02em;line-height:1;display:flex;overflow:hidden}
+.pre-w span{display:block;transform:translateY(110%);animation:up 700ms var(--ease) forwards}
+.pre-c{margin-top:16px;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.pre-bar{width:160px;height:2px;background:var(--line);margin:12px auto 0;overflow:hidden;border-radius:2px}
+.pre-bar i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+@keyframes up{to{transform:none}}
+.js-pre .hero .mask>span{transition-delay:700ms}
+
+/* marquee */
+.marq{border-bottom:1px solid var(--line);overflow:hidden;padding:26px 0;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq-t{display:inline-flex;gap:38px;animation:mq 38s linear infinite;font-family:var(--head);font-stretch:118%;font-weight:800;font-size:clamp(26px,3.2vw,44px);letter-spacing:-.01em}
+.marq-t span{color:transparent;-webkit-text-stroke:1.2px rgba(241,235,225,.45)}
+.marq-t span.f{color:var(--bone);-webkit-text-stroke:0}
+.marq-t i{font-style:normal;color:var(--gold)}
+.marq:hover .marq-t{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* tilt */
+.stack,.glass{transform-style:preserve-3d;will-change:transform;transition:transform 600ms var(--ease)}
+.stack figure,.stack .tag{transition:translate 600ms var(--ease)}
+
 /* demo strip */
 .demo{background:var(--gold);color:#1a1206;font-size:13.5px;font-weight:600;text-align:center;padding:7px 14px;line-height:1.35}
 .demo a{font-weight:700}
@@ -166,13 +191,13 @@ h2{font-family:var(--head);font-stretch:112%;font-weight:830;font-size:clamp(36p
 .day h3 small{font-family:var(--body);font-weight:600;font-size:13px;color:var(--mute)}
 .day .soup{font-size:14px;color:var(--mute);margin:0 0 14px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
 .day ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.day li{display:grid;grid-template-columns:1fr auto;gap:10px;font-size:15px;line-height:1.35}
-.day li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.day li{display:block;padding-left:16px;position:relative;font-size:15px;line-height:1.35}
+.day li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .day.today{background:linear-gradient(180deg,rgba(232,171,47,.14),rgba(232,171,47,.03));border-color:rgba(232,171,47,.6)}
 .day .now{display:none;font-family:var(--body);font-size:12px;font-weight:700;background:var(--gold);color:#1a1206;border-radius:999px;padding:2px 9px}
 .day.today .now{display:inline-block}
 .always{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.always div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.always div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px}.always div::before{content:"Ka\017E d\00FD  den";color:var(--gold);font-weight:700;font-size:12.5px;display:block;margin-bottom:2px}
 .always b{white-space:nowrap}
 .fine{font-size:13.5px;color:var(--mute);margin-top:16px}
 @media(max-width:1100px){.days{grid-template-columns:repeat(2,1fr)}.always{grid-template-columns:1fr}}
@@ -200,7 +225,7 @@ h2{font-family:var(--head);font-stretch:112%;font-weight:830;font-size:clamp(36p
 .entry.open .entry-inner{opacity:1}
 .entry-inner p{margin:0;color:#cfc5b8}
 .items{list-style:none;margin:0;padding:0}
-.items li{display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15.5px;line-height:1.4}
+.items li{display:block;gap:6px 18px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15.5px;line-height:1.4}
 .items li:last-child{border-bottom:0}
 .items small{color:var(--mute);display:block;font-size:13px}
 .items b{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -222,7 +247,7 @@ h2{font-family:var(--head);font-stretch:112%;font-weight:830;font-size:clamp(36p
 .tapbtn .sw{width:14px;height:34px;border-radius:4px}
 .tapbtn b{font-family:var(--head);font-stretch:110%;font-size:19px;display:block;line-height:1.15}
 .tapbtn small{color:var(--mute);font-size:13.5px}
-.tapbtn .pr{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);text-align:right;line-height:1.3;white-space:nowrap}.tapbtn .pr b{display:block;color:var(--bone);font-size:18px}
+.tapbtn .pr{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);text-align:right;line-height:1.3;white-space:nowrap}.tapbtn .pr b{display:grid;place-items:center;min-width:52px;height:36px;border-radius:999px;border:1px solid var(--line);color:var(--bone);font-family:var(--head);font-stretch:110%;font-size:15px}.tapbtn[aria-pressed="true"] .pr b{background:var(--gold);color:#1a1206;border-color:var(--gold)}
 .tapbtn .pr small{display:block}
 .glass-wrap{position:relative;display:grid;place-items:center;min-height:520px}
 .glass-wrap::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(232,171,47,.22),transparent 65%);filter:blur(10px)}
@@ -347,6 +372,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<div class="pre" id="pre" aria-hidden="true"><div class="pre-in"><div class="pre-w"><span>K</span><span style="animation-delay:50ms">A</span><span style="animation-delay:100ms">V</span><span style="animation-delay:150ms">K</span><span style="animation-delay:200ms">A</span><span style="animation-delay:250ms">Z</span></div><div class="pre-bar"><i id="preI"></i></div><div class="pre-c" id="preC">000</div></div></div>
 
 <div class="demo" role="note">Uk&#225;zkov&#253; n&#225;vrh nov&#233;ho webu od Maty&#225;&#353;e Ka&#328;ovsk&#233;ho (tel. <a href="tel:+420770127840">770 127 840</a>). Nejde o ofici&#225;ln&#237; str&#225;nky firmy.</div>
 
@@ -379,7 +405,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <span class="mask"><span>ocel. A k tomu</span></span>
         <span class="mask"><span><em>poctiv&#253; tal&#237;&#345;.</em></span></span>
       </h1>
-      <p class="lead rv d1">Burgery, steaky, &#382;ebra a prkna pro celou partu. P&#283;t piv na &#269;epu, dom&#225;c&#237; limon&#225;dy a ka&#382;d&#253; v&#353;edn&#237; den poledn&#237; menu od 149 K&#269;.</p>
+      <p class="lead rv d1">Burgery, steaky, &#382;ebra a prkna pro celou partu. P&#283;t piv na &#269;epu, dom&#225;c&#237; limon&#225;dy a ka&#382;d&#253; v&#353;edn&#237; den dv&#283; poledn&#237; j&#237;dla s pol&#233;vkou.</p>
       <div class="ctas rv d2">
         <a class="btn btn-gold" href="#menu">Dne&#353;n&#237; menu <span class="ar">&#8594;</span></a>
         <a class="btn btn-ghost" href="tel:+420727881158">727 881 158</a>
@@ -407,6 +433,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
+<div class="marq" aria-hidden="true"><div class="marq-t" id="marq"></div></div>
+
 <section class="sec" id="menu" aria-labelledby="menuH">
   <div class="wrap">
     <div class="sec-head" data-io>
@@ -426,18 +454,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="panel" id="p-lunch" role="tabpanel" aria-labelledby="tab-lunch">
       <div class="lunch-top"><span>T&#253;den <b>30. 11. &#8211; 4. 12.</b> &#183; v&#253;dej <b>Po&#8211;P&#225; 11:00&#8211;15:00</b></span><span>Pol&#233;vka 0,2 l v cen&#283; menu</span></div>
       <div class="days" id="days">
-        <article class="day" data-d="1"><h3>Pond&#283;l&#237; <span class="now">dnes</span></h3><p class="soup">Hov&#283;z&#237; v&#253;var s nudlemi a zeleninou</p><ul><li>&#268;o&#269;ka na kyselo, s&#225;zen&#233; vejce<b>149 K&#269;</b></li><li>Steak z vep&#345;ov&#233; krkovice<b>159 K&#269;</b></li></ul></article>
-        <article class="day" data-d="2"><h3>&#218;ter&#253; <span class="now">dnes</span></h3><p class="soup">Zel&#328;a&#269;ka s klob&#225;sou</p><ul><li>&#352;pen&#225;tov&#233; lasagne<b>149 K&#269;</b></li><li>Kr&#367;t&#237; steak, kuku&#345;i&#269;n&#225; polenta<b>159 K&#269;</b></li></ul></article>
-        <article class="day" data-d="3"><h3>St&#345;eda <span class="now">dnes</span></h3><p class="soup">&#268;o&#269;kov&#225;</p><ul><li>Ku&#345;ec&#237; j&#225;tra na cibulce, du&#353;en&#225; r&#253;&#382;e<b>149 K&#269;</b></li><li>Sma&#382;en&#253; cheddar<b>159 K&#269;</b></li></ul></article>
-        <article class="day" data-d="4"><h3>&#268;tvrtek <span class="now">dnes</span></h3><p class="soup">&#268;o&#269;kov&#225;</p><ul><li>Seged&#237;nsk&#253; gul&#225;&#353;, houskov&#253; knedl&#237;k<b>149 K&#269;</b></li><li>B&#367;&#269;ek teriyaki, wasabi ka&#353;e<b>159 K&#269;</b></li></ul></article>
-        <article class="day" data-d="5"><h3>P&#225;tek <span class="now">dnes</span></h3><p class="soup">Cibula&#269;ka</p><ul><li>Bor&#367;vkov&#233; knedl&#237;ky<b>149 K&#269;</b></li><li>Kat&#367;v &#353;leh<b>159 K&#269;</b></li></ul></article>
+        <article class="day" data-d="1"><h3>Pond&#283;l&#237; <span class="now">dnes</span></h3><p class="soup">Hov&#283;z&#237; v&#253;var s nudlemi a zeleninou</p><ul><li>&#268;o&#269;ka na kyselo, s&#225;zen&#233; vejce</li><li>Steak z vep&#345;ov&#233; krkovice</li></ul></article>
+        <article class="day" data-d="2"><h3>&#218;ter&#253; <span class="now">dnes</span></h3><p class="soup">Zel&#328;a&#269;ka s klob&#225;sou</p><ul><li>&#352;pen&#225;tov&#233; lasagne</li><li>Kr&#367;t&#237; steak, kuku&#345;i&#269;n&#225; polenta</li></ul></article>
+        <article class="day" data-d="3"><h3>St&#345;eda <span class="now">dnes</span></h3><p class="soup">&#268;o&#269;kov&#225;</p><ul><li>Ku&#345;ec&#237; j&#225;tra na cibulce, du&#353;en&#225; r&#253;&#382;e</li><li>Sma&#382;en&#253; cheddar</li></ul></article>
+        <article class="day" data-d="4"><h3>&#268;tvrtek <span class="now">dnes</span></h3><p class="soup">&#268;o&#269;kov&#225;</p><ul><li>Seged&#237;nsk&#253; gul&#225;&#353;, houskov&#253; knedl&#237;k</li><li>B&#367;&#269;ek teriyaki, wasabi ka&#353;e</li></ul></article>
+        <article class="day" data-d="5"><h3>P&#225;tek <span class="now">dnes</span></h3><p class="soup">Cibula&#269;ka</p><ul><li>Bor&#367;vkov&#233; knedl&#237;ky</li><li>Kat&#367;v &#353;leh</li></ul></article>
       </div>
       <div class="always">
-        <div><span>Sma&#382;en&#225; vep&#345;ov&#225; j&#225;tra, bramborov&#253; sal&#225;t</span><b>189 K&#269;</b></div>
-        <div><span>Burger s trhan&#253;m hus&#237;m masem</span><b>239 K&#269;</b></div>
-        <div><span>Hov&#283;z&#237; medailonky z Teres Major</span><b>279 K&#269;</b></div>
+        <div><span>Sma&#382;en&#225; vep&#345;ov&#225; j&#225;tra, bramborov&#253; sal&#225;t</span></div>
+        <div><span>Burger s trhan&#253;m hus&#237;m masem</span></div>
+        <div><span>Hov&#283;z&#237; medailonky z Teres Major</span></div>
       </div>
-      <p class="fine">Cel&#253; t&#253;den se tu d&#225; p&#345;epsat za p&#225;r minut, dne&#353;n&#237; den se zv&#253;razn&#237; s&#225;m. K menu: voda s citrusem 0,3 l za 19 K&#269;, Plze&#328; 0,3 l za 42 K&#269;, k&#225;va za 29 K&#269;.</p>
+      <p class="fine">Cel&#253; t&#253;den se tu d&#225; p&#345;epsat za p&#225;r minut a dne&#353;n&#237; den se zv&#253;razn&#237; s&#225;m. K menu to&#269;&#237;me Plze&#328;, vodu s citrusem i k&#225;vu.</p>
     </div>
 
     <div class="panel" id="p-carte" role="tabpanel" aria-labelledby="tab-carte" hidden>
@@ -451,9 +479,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div data-io>
       <p class="kicker rv">Na &#269;epu</p>
       <h2 id="pivoH" style="margin-bottom:22px"><span class="mask"><span>Vyberte si,</span></span><span class="mask"><span>nato&#269;&#237;me.</span></span></h2>
-      <p class="rv d1" style="color:#cfc5b8;margin:0 0 28px;max-width:460px">P&#283;t piv z &#269;epu, k tomu pivn&#237; speci&#225;l dle nab&#237;dky. Klikn&#283;te na pivo a pod&#237;vejte se, co v&#225;m p&#345;istane na stole.</p>
+      <p class="rv d1" style="color:#cfc5b8;margin:0 0 28px;max-width:460px">P&#283;t piv z &#269;epu a k tomu pivn&#237; speci&#225;l podle nab&#237;dky. Klikn&#283;te na pivo a uvid&#237;te, co v&#225;m p&#345;istane na stole.</p>
       <div class="taps rv d2" id="taps"></div>
-      <p class="lemo rv d3"><b>Dom&#225;c&#237; limon&#225;dy 0,4 l za 89 K&#269;:</b> mango, maracuja, z&#225;zvor, malina, jahoda, bezinka, okurka. &#268;epovan&#225; limon&#225;da od 42 K&#269;.</p>
+      <p class="lemo rv d3"><b>Dom&#225;c&#237; limon&#225;dy:</b> mango, maracuja, z&#225;zvor, malina, jahoda, bezinka, okurka. A k tomu &#269;epovan&#225; limon&#225;da dle nab&#237;dky.</p>
     </div>
     <div class="glass-wrap">
       <div class="glass">
@@ -480,7 +508,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <rect x="40" y="24" width="160" height="318" fill="url(#shine)" clip-path="url(#gclip)"/>
         </svg>
       </div>
-      <div class="glass-cap" aria-live="polite"><b id="capName">Pilsner Urquell</b><span id="capTxt">0,3 l 58 K&#269; &#183; 0,47 l 68 K&#269;</span></div>
+      <div class="glass-cap" aria-live="polite"><b id="capName">Pilsner Urquell</b><span id="capTxt">plze&#328;sk&#253; le&#382;&#225;k</span></div>
     </div>
   </div>
 </section>
@@ -517,7 +545,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <ul class="ev-perks rv d3">
         <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>Ozvu&#269;en&#237;, mikrofony i hudba na m&#237;st&#283;</li>
-        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>Prkna pro v&#237;ce osob od 699 K&#269;</li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>Prkna a&#382; pro 6 lid&#237;, &#382;ebra, k&#345;&#237;dla i tatar&#225;k</li>
         <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>Parkov&#225;n&#237; zdarma u obchodn&#237;ho centra</li>
       </ul>
     </div>
@@ -631,7 +659,7 @@ var close = function(d){return (d===5||d===6)?23*60:22*60};
   else { tx.innerHTML = T.m<660 ? 'Zav\u0159eno \u00b7 otev\u00edr\u00e1me v 11:00' : 'Zav\u0159eno \u00b7 z\u00edtra od 11:00'; }
   var row=$('#hours tr[data-d="'+T.d+'"]'); if(row) row.classList.add('today');
   var day=$('.day[data-d="'+T.d+'"]');
-  if(day){ day.classList.add('today'); var h=$('#heroToday'); var li=$$('li',day); if(h&&li[0]) h.textContent = li[0].firstChild.textContent.trim()+' \u00b7 149 K\u010d'; }
+  if(day){ day.classList.add('today'); var h=$('#heroToday'); var li=$$('li',day); if(h&&li[0]) h.textContent = li[0].firstChild.textContent.trim(); }
   else { var h2=$('#heroToday'); if(h2) h2.textContent='poledn\u00ed menu Po\u2013P\u00e1 11\u201315 h'; }
 })();
 
@@ -680,7 +708,7 @@ var plus='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-widt
 $('#entries').innerHTML = carte.map(function(c,ix){
   var n=('0'+(ix+1)).slice(-2);
   return '<div class="entry"><button class="entry-head" aria-expanded="false" aria-controls="eb'+ix+'"><span class="entry-n">'+n+'</span><span><h3>'+esc(c.t)+'</h3><span class="chips">'+c.chips.map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join('')+'</span></span><figure class="ph entry-ph'+(c.img?'':' rust')+'">'+(c.img?'<img src="'+c.img+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</figure><span class="plus">'+plus+'</span></button>'+
-  '<div class="entry-body" id="eb'+ix+'"><div><div class="entry-inner"><p>'+esc(c.p)+'</p><ul class="items">'+c.i.map(function(it){return '<li><span>'+esc(it[0])+'<small>'+esc(it[1])+'</small></span><b>'+it[2].toLocaleString('cs-CZ')+' K\u010d</b></li>'}).join('')+'</ul></div></div></div></div>';
+  '<div class="entry-body" id="eb'+ix+'"><div><div class="entry-inner"><p>'+esc(c.p)+'</p><ul class="items">'+c.i.map(function(it){return '<li><span>'+esc(it[0])+'<small>'+esc(it[1])+'</small></span></li>'}).join('')+'</ul></div></div></div></div>';
 }).join('');
 $$('.entry-head').forEach(function(b){ b.addEventListener('click',function(){ var e=b.parentNode, o=!e.classList.contains('open'); e.classList.toggle('open',o); b.setAttribute('aria-expanded',o); }); });
 
@@ -700,16 +728,16 @@ if(document.fonts) document.fonts.ready.then(function(){movePill($('[role=tab][a
 
 /* --- beer tap --- */
 var beers=[
- {n:'Pilsner Urquell',s:'le\u017e\u00e1k \u00b7 Plze\u0148',c:['#f4bb3a','#c98418'],p:[58,68],f:.86},
- {n:'Radegast 12',s:'ryze ho\u0159k\u00e1 dvan\u00e1ctka',c:['#eeb032','#bd7414'],p:[52,62],f:.84},
- {n:'Hauskrecht 11',s:'jeden\u00e1ctka',c:['#f2c04a','#cc8c22'],p:[48,58],f:.85},
- {n:'Velkopopovick\u00fd Kozel 11',s:'sv\u011btl\u00e1 jeden\u00e1ctka',c:['#f6c650','#d29226'],p:[45,55],f:.86},
- {n:'\u0158ezan\u00fd Kozel',s:'sv\u011btl\u00e9 + tmav\u00e9',c:['#d89a35','#3b1e0e'],p:[48,58],f:.84},
- {n:'Birell',s:'nealko \u00b7 0,5 l',c:['#f0c35a','#cf9a3a'],p:[59],f:.8}
+ {n:'Pilsner Urquell',s:'plze\u0148sk\u00fd le\u017e\u00e1k',d:'12\u00b0',c:['#f4bb3a','#c98418'],f:.86},
+ {n:'Radegast 12',s:'ryze ho\u0159k\u00e1 dvan\u00e1ctka',d:'12\u00b0',c:['#eeb032','#bd7414'],f:.84},
+ {n:'Hauskrecht 11',s:'sv\u011btl\u00e1 jeden\u00e1ctka',d:'11\u00b0',c:['#f2c04a','#cc8c22'],f:.85},
+ {n:'Velkopopovick\u00fd Kozel 11',s:'sv\u011btl\u00e1 jeden\u00e1ctka',d:'11\u00b0',c:['#f6c650','#d29226'],f:.86},
+ {n:'\u0158ezan\u00fd Kozel',s:'sv\u011btl\u00fd a tmav\u00fd v jednom',d:'mix',c:['#d89a35','#3b1e0e'],f:.84},
+ {n:'Birell',s:'nealko z \u010depu',d:'0,0',c:['#f0c35a','#cf9a3a'],f:.8}
 ];
 var tapsEl=$('#taps');
 tapsEl.innerHTML=beers.map(function(b,i){
-  var pr = b.p.length>1 ? '<b>'+b.p[0]+' K\u010d</b><small>0,3 l \u00b7 0,47 l za '+b.p[1]+'</small>' : '<b>'+b.p[0]+' K\u010d</b><small>0,5 l</small>';
+  var pr='<b>'+b.d+'</b>';
   return '<button class="tapbtn" aria-pressed="'+(i===0)+'" data-i="'+i+'"><span class="sw" style="background:linear-gradient('+b.c[0]+','+b.c[1]+')"></span><span><b>'+esc(b.n)+'</b><small>'+esc(b.s)+'</small></span><span class="pr">'+pr+'</span></button>';
 }).join('');
 var liq=$('#liquid'), foam=$('#foam'), g1=$('#b1'), g2=$('#b2');
@@ -718,7 +746,7 @@ function pour(i,instant){
   $$('.tapbtn').forEach(function(x){x.setAttribute('aria-pressed', x.getAttribute('data-i')==i)});
   g1.setAttribute('stop-color',b.c[0]); g2.setAttribute('stop-color',b.c[1]);
   $('#capName').textContent=b.n;
-  $('#capTxt').textContent = b.p.length>1 ? '0,3 l '+b.p[0]+' K\u010d \u00b7 0,47 l '+b.p[1]+' K\u010d' : '0,5 l '+b.p[0]+' K\u010d';
+  $('#capTxt').textContent = b.s;
   if(instant||reduce){ liq.style.transform='translateY('+top+'px)'; foam.style.transform='translateY('+top+'px)'; return; }
   liq.style.transition='transform 350ms ease-in'; foam.style.transition='transform 350ms ease-in';
   liq.style.transform='translateY(350px)'; foam.style.transform='translateY(350px)';
@@ -790,7 +818,41 @@ var bg=$('#burger'), nav=$('#nav');
 bg.onclick=function(){ var o=nav.classList.toggle('on'); bg.setAttribute('aria-expanded',o); };
 $$('a',nav).forEach(function(a){ a.onclick=function(){ nav.classList.remove('on'); bg.setAttribute('aria-expanded','false'); }; });
 
-var seen=[]; $$('[data-io]').forEach(function(el){ var t=el.classList.contains('clip')?el.parentNode:el; if(seen.indexOf(t)<0){ seen.push(t); watch(t); } });
+var seen=[]; /* --- marquee --- */
+var words=[['Burgery',1],['Steaky',0],['BBQ \u017eebra',1],['Prkna pro partu',0],['Pilsner Urquell',1],['Radegast 12',0],['Kozel',1],['Hauskrecht',0],['Dom\u00e1c\u00ed limon\u00e1dy',1],['Poledn\u00ed menu',0]];
+var mh=words.map(function(w){return '<span'+(w[1]?' class="f"':'')+'>'+w[0]+'</span><i>\u2736</i>'}).join('');
+$('#marq').innerHTML=mh+mh;
+
+/* --- pointer tilt (desktop only) --- */
+if(!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches){
+  [['.stack',6],['.glass',10]].forEach(function(cfg){
+    var el=$(cfg[0]); if(!el) return; var host=el.parentNode, raf=0;
+    host.addEventListener('pointermove',function(e){
+      var r=host.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      cancelAnimationFrame(raf); raf=requestAnimationFrame(function(){
+        el.style.transform='perspective(1000px) rotateY('+(x*cfg[1])+'deg) rotateX('+(-y*cfg[1])+'deg)';
+        if(cfg[0]==='.stack') $$('figure,.tag',el).forEach(function(f,i){ var d=[8,22,30,36][i]||10; f.style.translate=(x*d)+'px '+(y*d)+'px'; });
+      });
+    });
+    host.addEventListener('pointerleave',function(){ el.style.transform=''; $$('figure,.tag',el).forEach(function(f){f.style.translate=''}); });
+  });
+}
+
+/* --- preloader --- */
+var pre=$('#pre');
+if(reduce || sessionStorageGet()){ pre.remove(); }
+else {
+  document.documentElement.classList.add('js-pre');
+  var t0=performance.now(), D=1100;
+  (function tick(t){ var k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3);
+    $('#preC').textContent=('00'+Math.round(e*100)).slice(-3); $('#preI').style.transform='scaleX('+e+')';
+    if(k<1) requestAnimationFrame(tick); else { pre.classList.add('done'); setTimeout(function(){pre.remove()},1100); sessionStorageSet(); }
+  })(t0);
+}
+function sessionStorageGet(){ try{return sessionStorage.getItem('kvk-pre')}catch(e){return null} }
+function sessionStorageSet(){ try{sessionStorage.setItem('kvk-pre','1')}catch(e){} }
+
+$$('[data-io]').forEach(function(el){ var t=el.classList.contains('clip')?el.parentNode:el; if(seen.indexOf(t)<0){ seen.push(t); watch(t); } });
 })();
 </script>
 </body>
