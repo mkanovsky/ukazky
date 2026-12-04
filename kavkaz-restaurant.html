@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kavkaz restaurant & pub &#183; Brno-Bohunice &#183; n&#225;vrh webu</title>
+<meta name="description" content="Burgery, steaky, prkna pro partu a p&#283;t piv na &#269;epu. Restaurace Kavkaz ve 2. pat&#345;e OC Kavkaz v Brn&#283;-Bohunic&#237;ch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15120f;        /* kamen / ocel */
+  --ink-2:#1f1a16;
+  --ink-3:#2a241f;
+  --bone:#f1ebe1;       /* text na tmavem */
+  --mute:#a99f93;
+  --spruce:#dcc29a;     /* smrkove drevo */
+  --rust:#c0592e;       /* korodovany plech */
+  --rust-d:#8f3d1c;
+  --gold:#e8ab2f;       /* pivo */
+  --line:rgba(241,235,225,.12);
+  --wrap:1240px;
+  --pad:clamp(20px,4vw,48px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --head:"Archivo",system-ui,sans-serif;
+  --body:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* demo strip */
+.demo{background:var(--gold);color:#1a1206;font-size:13.5px;font-weight:600;text-align:center;padding:7px 14px;line-height:1.35}
+.demo a{font-weight:700}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(21,18,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
+.logo-mark{width:44px;height:44px;border-radius:10px;background:#000;display:grid;place-items:center;overflow:hidden;flex:none}
+.logo-mark img{width:40px;height:40px;object-fit:contain}
+.logo b{font-family:var(--head);font-stretch:125%;font-weight:850;letter-spacing:.02em;font-size:19px;display:block;line-height:1}
+.logo small{display:block;color:var(--mute);font-size:12px;letter-spacing:.04em;margin-top:3px}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;position:relative;padding:4px 0;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform 300ms var(--ease)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.status{display:none;align-items:center;gap:8px;font-size:14px;color:var(--mute);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#6b6259;flex:none}
+.status.open .dot{background:#5fd07a;box-shadow:0 0 0 4px rgba(95,208,122,.18)}
+.status.open b{color:var(--bone)}
+@media(min-width:1250px){.status{display:flex}}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15.5px;text-decoration:none;white-space:nowrap;transition:background-color 250ms ease,color 250ms ease,box-shadow 250ms ease}
+.btn-gold{background:var(--gold);color:#1a1206}
+.btn-gold:hover{background:#f4bd48}
+.btn-ghost{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1.5px rgba(241,235,225,.35)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--bone)}
+.btn .ar{display:inline-block;transition:transform 250ms var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;margin-left:auto}
+.burger span{display:block;width:22px;height:2px;background:var(--bone);margin:5px auto;transition:transform 250ms var(--ease),opacity 200ms}
+@media(max-width:900px){
+  .nav{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--ink);padding:8px var(--pad) 24px;border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity 250ms,transform 250ms var(--ease),visibility 250ms}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
+  .nav.on{opacity:1;transform:none;visibility:visible}
+  .burger{display:block}
+  .hdr .btn-gold{display:none}
+}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* reveal system */
+.mask{display:block;overflow:hidden;padding-bottom:.06em}
+.mask>span{display:block;transform:translateY(105%);transition:transform 900ms var(--ease)}
+.in .mask>span{transform:none}
+.in .mask:nth-child(2)>span{transition-delay:90ms}
+.in .mask:nth-child(3)>span{transition-delay:180ms}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 700ms ease,transform 700ms var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:120ms}.rv.d2{transition-delay:240ms}.rv.d3{transition-delay:360ms}
+.clip{clip-path:inset(100% 0 0 0 round 18px);transition:clip-path 1000ms var(--ease)}
+.clip.in{clip-path:inset(0 0 0 0 round 18px)}
+.clip img{transform:scale(1.12);transition:transform 1400ms var(--ease)}
+.clip.in img{transform:scale(1)}
+
+/* photo frames */
+figure.ph{margin:0;position:relative;overflow:hidden;border-radius:18px;background:
+  repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 22px),
+  linear-gradient(160deg,#b88a56,#7b5532)}
+figure.ph.stone{background:radial-gradient(circle at 30% 30%,#5d5751,#2f2b27)}
+figure.ph.rust{background:radial-gradient(circle at 70% 20%,#c76a3d,#5a2611)}
+figure.ph img{width:100%;height:100%;object-fit:cover}
+
+/* hero */
+.hero{position:relative;height:clamp(560px,76vh,760px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;height:100%;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.hero h1{font-family:var(--head);font-stretch:112%;font-weight:850;font-size:clamp(38px,4.3vw,66px);line-height:.95;letter-spacing:-.025em;margin:0 0 24px}
+.hero h1 .mask>span{white-space:nowrap}@media(max-width:600px){.hero h1 .mask>span{white-space:normal}}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{font-size:clamp(17px,1.5vw,20px);color:#d8cfc3;max-width:520px;margin:0 0 30px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .where{margin-top:28px;font-size:14.5px;color:var(--mute);display:flex;gap:18px;flex-wrap:wrap}
+.hero .where span{display:flex;gap:8px;align-items:center}
+.stack{position:relative;height:clamp(420px,58vh,580px)}
+.stack figure{position:absolute;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.stack .s1{inset:0 12% 22% 0}
+.stack .s2{width:52%;height:46%;right:0;bottom:0;border:6px solid var(--ink)}
+.stack .s3{width:34%;height:30%;right:4%;top:6%;border:6px solid var(--ink)}
+.stack .tag{position:absolute;left:18px;bottom:calc(22% + 18px);background:rgba(21,18,15,.86);backdrop-filter:blur(8px);border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.35}
+.stack .tag b{display:block;font-family:var(--head);font-stretch:110%;font-size:16px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 30%,rgba(192,89,46,.22),transparent 70%),radial-gradient(40% 60% at 10% 90%,rgba(232,171,47,.08),transparent 70%)}
+@media(max-width:900px){
+  .hero{height:auto}
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px;gap:36px}
+  .stack{height:380px}
+}
+
+/* sections */
+section{position:relative}
+.sec{padding:clamp(80px,11vw,150px) 0}
+.kicker{font-size:14px;font-weight:700;color:var(--gold);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:2px;background:currentColor}
+h2{font-family:var(--head);font-stretch:112%;font-weight:830;font-size:clamp(36px,5vw,72px);line-height:.98;letter-spacing:-.02em;margin:0}
+.sec-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.sec-head p{color:#cfc5b8;margin:0;max-width:460px}
+@media(max-width:900px){.sec-head{grid-template-columns:1fr;gap:18px}}
+
+/* stats reels */
+.stats{border-bottom:1px solid var(--line);padding:56px 0}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat{border-left:1px solid var(--line);padding-left:22px}
+.num{font-family:var(--head);font-stretch:110%;font-weight:800;font-size:clamp(44px,5.2vw,72px);line-height:1;display:flex;align-items:flex-end;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.num .sfx{color:var(--gold);font-size:.55em;margin-left:6px;margin-bottom:.12em}
+.reel{display:inline-block;height:1em;overflow:hidden;width:.62em;text-align:center}
+.reel span{display:block;transition:transform 1600ms var(--ease)}
+.reel span i{display:block;height:1em;font-style:normal;line-height:1}
+.sep{display:inline-block;width:.28em;text-align:center}
+.stat p{margin:12px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
+.stat p b{color:var(--bone)}
+@media(max-width:900px){.stats .grid{grid-template-columns:repeat(2,1fr);row-gap:40px}}
+
+/* menu switch */
+.switch{display:inline-flex;background:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:5px;position:relative;margin-bottom:40px}
+.switch button{position:relative;z-index:1;background:none;border:0;border-radius:999px;padding:12px 24px;font-weight:700;font-size:15.5px;transition:color 300ms}
+.switch button[aria-selected="true"]{color:#1a1206}
+.switch .pill{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--gold);transition:transform 500ms var(--ease),width 500ms var(--ease)}
+.panel[hidden]{display:none}
+.panel{animation:pin 600ms var(--ease)}
+@keyframes pin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* lunch */
+.lunch-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:24px;color:var(--mute);font-size:15px}
+.lunch-top b{color:var(--bone)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.day{background:var(--ink-2);border:1px solid var(--line);border-radius:18px;padding:22px 20px;transition:border-color 300ms,background-color 300ms}
+.day h3{font-family:var(--head);font-stretch:110%;font-size:20px;margin:0 0 2px;display:flex;justify-content:space-between;align-items:baseline}
+.day h3 small{font-family:var(--body);font-weight:600;font-size:13px;color:var(--mute)}
+.day .soup{font-size:14px;color:var(--mute);margin:0 0 14px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.day ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.day li{display:grid;grid-template-columns:1fr auto;gap:10px;font-size:15px;line-height:1.35}
+.day li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.day.today{background:linear-gradient(180deg,rgba(232,171,47,.14),rgba(232,171,47,.03));border-color:rgba(232,171,47,.6)}
+.day .now{display:none;font-family:var(--body);font-size:12px;font-weight:700;background:var(--gold);color:#1a1206;border-radius:999px;padding:2px 9px}
+.day.today .now{display:inline-block}
+.always{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.always div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.always b{white-space:nowrap}
+.fine{font-size:13.5px;color:var(--mute);margin-top:16px}
+@media(max-width:1100px){.days{grid-template-columns:repeat(2,1fr)}.always{grid-template-columns:1fr}}
+@media(max-width:620px){.days{grid-template-columns:1fr}}
+
+/* carte entries */
+.entries{border-top:1px solid var(--line)}
+.entry{border-bottom:1px solid var(--line)}
+.entry-head{display:grid;grid-template-columns:90px 1fr 220px 52px;gap:28px;align-items:center;padding:30px 0;width:100%;background:none;border:0;text-align:left}
+.entry-n{font-family:var(--head);font-stretch:125%;font-weight:800;font-size:44px;color:rgba(241,235,225,.18);line-height:1;transition:color 350ms}
+.entry h3{font-family:var(--head);font-stretch:112%;font-weight:800;font-size:clamp(26px,3vw,40px);line-height:1;margin:0 0 10px;letter-spacing:-.01em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:#d6ccbf}
+.entry-ph{height:120px;border-radius:14px}
+.entry-ph img{transition:transform 700ms var(--ease)}
+.entry-head:hover .entry-ph img{transform:scale(1.05)}
+.entry-head:hover .entry-n,.entry.open .entry-n{color:var(--gold)}
+.plus{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(241,235,225,.3);display:grid;place-items:center;transition:transform 400ms var(--ease),background-color 250ms,border-color 250ms}
+.plus svg{width:18px;height:18px}
+.entry.open .plus{transform:rotate(45deg);background:var(--gold);border-color:var(--gold);color:#1a1206}
+.entry-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows 550ms var(--ease)}
+.entry.open .entry-body{grid-template-rows:1fr}
+.entry-body>div{overflow:hidden}
+.entry-inner{padding:0 0 34px 118px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;opacity:0;transition:opacity 400ms ease 100ms}
+.entry.open .entry-inner{opacity:1}
+.entry-inner p{margin:0;color:#cfc5b8}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15.5px;line-height:1.4}
+.items li:last-child{border-bottom:0}
+.items small{color:var(--mute);display:block;font-size:13px}
+.items b{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:900px){
+  .entry-head{grid-template-columns:54px 1fr 44px;gap:16px;padding:24px 0}
+  .entry-ph{display:none}
+  .entry-n{font-size:30px}
+  .plus{width:44px;height:44px}
+  .entry-inner{padding:0 0 28px 0;grid-template-columns:1fr;gap:16px}
+}
+
+/* tap */
+.tap-sec{background:linear-gradient(180deg,var(--ink) 0,var(--ink-2) 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.taps{display:grid;gap:10px}
+.tapbtn{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--ink-3);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-align:left;transition:border-color 250ms,background-color 250ms,transform 250ms var(--ease)}
+.tapbtn:hover{border-color:rgba(241,235,225,.35)}
+.tapbtn[aria-pressed="true"]{border-color:var(--gold);background:linear-gradient(90deg,rgba(232,171,47,.16),rgba(232,171,47,.02))}
+.tapbtn .sw{width:14px;height:34px;border-radius:4px}
+.tapbtn b{font-family:var(--head);font-stretch:110%;font-size:19px;display:block;line-height:1.15}
+.tapbtn small{color:var(--mute);font-size:13.5px}
+.tapbtn .pr{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);text-align:right;line-height:1.3;white-space:nowrap}.tapbtn .pr b{display:block;color:var(--bone);font-size:18px}
+.tapbtn .pr small{display:block}
+.glass-wrap{position:relative;display:grid;place-items:center;min-height:520px}
+.glass-wrap::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(232,171,47,.22),transparent 65%);filter:blur(10px)}
+.glass{position:relative;width:min(300px,70vw)}
+.glass svg{width:100%;height:auto;overflow:visible}
+#liquid,#foam{transition:transform 1400ms var(--ease)}
+#bubbles circle{animation:rise 2.6s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:0}15%{opacity:.8}to{transform:translateY(-300px);opacity:0}}
+.glass-cap{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.glass-cap b{font-family:var(--head);font-stretch:115%;font-size:26px;display:block}
+.glass-cap span{color:var(--mute);font-size:14px}
+.lemo{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);color:#cfc5b8;font-size:15.5px}
+.lemo b{color:var(--bone)}
+@media(max-width:900px){.tap{grid-template-columns:1fr}.glass-wrap{min-height:440px;order:-1}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:14px}
+.gal button{border:0;padding:0;background:none;border-radius:18px;position:relative}
+.gal figure{height:100%}
+.gal img{transition:transform 700ms var(--ease),opacity 500ms ease}
+.gal button:hover img{transform:scale(1.04)}
+.gal .cap{position:absolute;left:14px;bottom:14px;background:rgba(21,18,15,.8);backdrop-filter:blur(6px);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity 300ms,transform 300ms var(--ease)}
+.gal button:hover .cap,.gal button:focus-visible .cap{opacity:1;transform:none}
+.g1{grid-column:span 7;grid-row:span 3}.g2{grid-column:span 5;grid-row:span 2}.g3{grid-column:span 5;grid-row:span 1}
+.g4{grid-column:span 4;grid-row:span 2}.g5{grid-column:span 4;grid-row:span 2}.g6{grid-column:span 4;grid-row:span 2}
+.materials{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:800px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}.gal button{grid-column:span 1!important;grid-row:span 1!important}.gal .g1{grid-column:span 2!important;grid-row:span 2!important}.gal .cap{opacity:1;transform:none}}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,8,6,.94);display:none;align-items:center;justify-content:center;padding:60px 70px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:12px;animation:pin 400ms var(--ease)}
+.lb button{position:absolute;background:rgba(241,235,225,.1);border:0;border-radius:50%;width:52px;height:52px;font-size:24px;line-height:1}
+.lb .x{top:18px;right:18px}.lb .pv{left:14px;top:50%;margin-top:-26px}.lb .nx{right:14px;top:50%;margin-top:-26px}
+.lb .cnt{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+
+/* events */
+.events{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:start}
+.ev-list{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
+.ev-list label{cursor:pointer}
+.ev-list input{position:absolute;opacity:0;pointer-events:none}
+.ev-list span{display:inline-block;border:1.5px solid rgba(241,235,225,.25);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;transition:background-color 250ms,border-color 250ms,color 250ms}
+.ev-list input:checked+span{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.ev-list input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+.ev-perks{list-style:none;padding:0;margin:0;display:grid;gap:12px;color:#cfc5b8}
+.ev-perks li{display:flex;gap:12px}
+.ev-perks svg{flex:none;width:20px;height:20px;margin-top:3px;color:var(--gold)}
+.form{background:var(--ink-2);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px)}
+.form h3{font-family:var(--head);font-stretch:112%;font-size:26px;margin:0 0 6px}
+.form>p{margin:0 0 22px;color:var(--mute);font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld span{font-size:13.5px;font-weight:600;color:#d6ccbf}
+.fld input,.fld textarea{width:100%;background:var(--ink);border:1px solid rgba(241,235,225,.2);border-radius:12px;padding:13px 14px;color:var(--bone);font:inherit;font-size:16px;transition:border-color 200ms}
+.fld input:focus,.fld textarea:focus{border-color:var(--gold);outline:none}
+.fld textarea{min-height:96px;resize:vertical}
+.ppl{display:flex;align-items:center;gap:14px;background:var(--ink);border:1px solid rgba(241,235,225,.2);border-radius:12px;padding:6px}
+.ppl button{width:40px;height:40px;border-radius:9px;border:0;background:var(--ink-3);font-size:20px}
+.ppl output{flex:1;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.form .btn{width:100%;justify-content:center;margin-top:6px}
+.form .alt{text-align:center;font-size:14px;color:var(--mute);margin:14px 0 0}
+@media(max-width:900px){.events{grid-template-columns:1fr}}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+
+/* reviews */
+.rev{border-top:1px solid var(--line)}
+.rev-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
+.scores{display:grid;gap:14px;margin-top:30px}
+.score{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.score b{font-family:var(--head);font-stretch:110%;font-size:32px;line-height:1}
+.score span{color:var(--mute);font-size:14.5px;line-height:1.4}
+.score span strong{color:var(--bone)}
+.slider{position:relative;min-height:330px;display:flex;flex-direction:column}
+.slides{position:relative;flex:1;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transform:translateX(40px);transition:opacity 600ms ease,transform 700ms var(--ease);pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide.out{opacity:0;transform:translateX(-40px)}
+.slide blockquote{margin:0;font-family:var(--head);font-stretch:100%;font-weight:600;font-size:clamp(23px,2.5vw,34px);line-height:1.22;letter-spacing:-.01em}
+.slide blockquote::before{content:"\201E";color:var(--gold)}
+.slide blockquote::after{content:"\201C";color:var(--gold)}
+.slide .who{margin-top:26px;display:flex;align-items:center;gap:12px;color:var(--mute);font-size:15px}
+.slide .who b{color:var(--bone)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--ink-3);display:grid;place-items:center;font-weight:700;color:var(--spruce)}
+.ctrl{display:flex;align-items:center;gap:14px;margin-top:30px}
+.ctrl button{width:52px;height:52px;border-radius:50%;background:none;border:1.5px solid rgba(241,235,225,.3);display:grid;place-items:center;transition:background-color 250ms,border-color 250ms,color 250ms}
+.ctrl button:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.ctrl svg{width:18px;height:18px}
+.count{font-family:var(--head);font-stretch:110%;font-weight:700;font-variant-numeric:tabular-nums;font-size:18px;margin-left:8px}
+.count span{color:var(--mute)}
+.bar{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden;border-radius:2px}
+.bar i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transition:transform 600ms var(--ease)}
+@media(max-width:900px){.rev-grid{grid-template-columns:1fr}.slider{min-height:360px}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px)}
+.hours{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0 26px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today td{color:var(--gold);font-weight:700}
+.hours tr.today td:first-child::after{content:" \00B7  dnes";font-weight:600;font-size:13px}
+.cinfo{display:grid;gap:14px;font-size:16px}
+.cinfo a{text-decoration:none;font-weight:600}
+.cinfo a:hover{color:var(--gold)}
+.cinfo div{display:flex;gap:14px}
+.cinfo svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--gold)}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.map{border-radius:22px;overflow:hidden;min-height:460px;background:var(--ink-2);border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:460px;border:0;filter:grayscale(.6) contrast(1.05)}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.big{font-family:var(--head);font-stretch:125%;font-weight:900;font-size:clamp(60px,15vw,220px);line-height:.85;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(241,235,225,.16);text-align:center;margin:0 0 30px;user-select:none;overflow:hidden;white-space:nowrap}
+
+.callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;gap:10px}
+.callbar a{flex:1;justify-content:center}
+@media(max-width:900px){.callbar{display:flex}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important;animation-iteration-count:1!important}
+  .mask>span,.rv,.clip,.clip img{transform:none!important;opacity:1!important;clip-path:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="demo" role="note">Uk&#225;zkov&#253; n&#225;vrh nov&#233;ho webu od Maty&#225;&#353;e Ka&#328;ovsk&#233;ho (tel. <a href="tel:+420770127840">770 127 840</a>). Nejde o ofici&#225;ln&#237; str&#225;nky firmy.</div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Kavkaz restaurant &amp; pub, nahoru">
+      <span class="logo-mark"><img src="https://www.kavkazrestaurant.cz/img/logo.svg" alt="" onerror="this.remove()"></span>
+      <span><b>KAVKAZ</b><small>restaurant &amp; pub &#183; Bohunice</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Hlavn&#237;">
+      <a href="#menu">J&#237;dlo</a>
+      <a href="#pivo">Pivo</a>
+      <a href="#interier">Interi&#233;r</a>
+      <a href="#oslavy">Oslavy</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="status" id="status"><span class="dot"></span><span id="statusTxt">Otev&#237;rac&#237; doba</span></div>
+    <a class="btn btn-gold" href="tel:+420727881158">Rezervace <span class="ar">&#8594;</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="hero-txt" data-io>
+      <h1 id="h1">
+        <span class="mask"><span>D&#345;evo, k&#225;men,</span></span>
+        <span class="mask"><span>ocel. A k tomu</span></span>
+        <span class="mask"><span><em>poctiv&#253; tal&#237;&#345;.</em></span></span>
+      </h1>
+      <p class="lead rv d1">Burgery, steaky, &#382;ebra a prkna pro celou partu. P&#283;t piv na &#269;epu, dom&#225;c&#237; limon&#225;dy a ka&#382;d&#253; v&#353;edn&#237; den poledn&#237; menu od 149 K&#269;.</p>
+      <div class="ctas rv d2">
+        <a class="btn btn-gold" href="#menu">Dne&#353;n&#237; menu <span class="ar">&#8594;</span></a>
+        <a class="btn btn-ghost" href="tel:+420727881158">727 881 158</a>
+      </div>
+      <div class="where rv d3">
+        <span>&#128205; &#352;vermova 9, 2. patro OC Kavkaz</span>
+        <span>&#128651; zast&#225;vka &#352;vermova</span>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <figure class="ph s1 clip" data-io><img src="https://www.kavkazrestaurant.cz/img/uvodkanew.jpg" alt="" onerror="this.remove()"></figure>
+      <figure class="ph rust s3 clip" data-io style="transition-delay:200ms"><img src="https://www.kavkazrestaurant.cz/img/carousel4/new05.jpg" alt="" onerror="this.remove()"></figure>
+      <figure class="ph stone s2 clip" data-io style="transition-delay:350ms"><img src="https://www.kavkazrestaurant.cz/img/carousel4/new03.jpg" alt="" onerror="this.remove()"></figure>
+      <div class="tag rv d3" data-io><b>Dnes va&#345;&#237;me</b><span id="heroToday">poledn&#237; menu Po&#8211;P&#225; 11&#8211;15 h</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Kavkaz v &#269;&#237;slech">
+  <div class="wrap grid" data-io id="stats">
+    <div class="stat"><div class="num" data-num="4,8"></div><p><b>&#9733; na Slevomatu</b> z 415 ov&#283;&#345;en&#253;ch hodnocen&#237;</p></div>
+    <div class="stat"><div class="num" data-num="1242"></div><p><b>hodnocen&#237; na Googlu</b> (4,3 &#9733;)</p></div>
+    <div class="stat"><div class="num" data-num="5"><span class="sfx">+1</span></div><p><b>piv na &#269;epu</b> a k tomu nealko Birell</p></div>
+    <div class="stat"><div class="num" data-num="1200"><span class="sfx">g</span></div><p><b>masov&#233; prkno</b> pro cel&#253; st&#367;l</p></div>
+  </div>
+</section>
+
+<section class="sec" id="menu" aria-labelledby="menuH">
+  <div class="wrap">
+    <div class="sec-head" data-io>
+      <div>
+        <p class="kicker rv">J&#237;dlo</p>
+        <h2 id="menuH"><span class="mask"><span>Poledn&#237; rychlovka,</span></span><span class="mask"><span>nebo ve&#269;er u prkna.</span></span></h2>
+      </div>
+      <p class="rv d1">L&#237;stek bez stovek polo&#382;ek, zato s velk&#253;mi porcemi. V poledne vyb&#237;r&#225;te ze dvou j&#237;del dne, pol&#233;vka je v cen&#283;.</p>
+    </div>
+
+    <div class="switch rv" data-io role="tablist" aria-label="Typ nab&#237;dky">
+      <span class="pill" id="pill"></span>
+      <button role="tab" id="tab-lunch" aria-controls="p-lunch" aria-selected="true">Poledn&#237; menu</button>
+      <button role="tab" id="tab-carte" aria-controls="p-carte" aria-selected="false" tabindex="-1">St&#225;l&#253; l&#237;stek</button>
+    </div>
+
+    <div class="panel" id="p-lunch" role="tabpanel" aria-labelledby="tab-lunch">
+      <div class="lunch-top"><span>T&#253;den <b>30. 11. &#8211; 4. 12.</b> &#183; v&#253;dej <b>Po&#8211;P&#225; 11:00&#8211;15:00</b></span><span>Pol&#233;vka 0,2 l v cen&#283; menu</span></div>
+      <div class="days" id="days">
+        <article class="day" data-d="1"><h3>Pond&#283;l&#237; <span class="now">dnes</span></h3><p class="soup">Hov&#283;z&#237; v&#253;var s nudlemi a zeleninou</p><ul><li>&#268;o&#269;ka na kyselo, s&#225;zen&#233; vejce<b>149 K&#269;</b></li><li>Steak z vep&#345;ov&#233; krkovice<b>159 K&#269;</b></li></ul></article>
+        <article class="day" data-d="2"><h3>&#218;ter&#253; <span class="now">dnes</span></h3><p class="soup">Zel&#328;a&#269;ka s klob&#225;sou</p><ul><li>&#352;pen&#225;tov&#233; lasagne<b>149 K&#269;</b></li><li>Kr&#367;t&#237; steak, kuku&#345;i&#269;n&#225; polenta<b>159 K&#269;</b></li></ul></article>
+        <article class="day" data-d="3"><h3>St&#345;eda <span class="now">dnes</span></h3><p class="soup">&#268;o&#269;kov&#225;</p><ul><li>Ku&#345;ec&#237; j&#225;tra na cibulce, du&#353;en&#225; r&#253;&#382;e<b>149 K&#269;</b></li><li>Sma&#382;en&#253; cheddar<b>159 K&#269;</b></li></ul></article>
+        <article class="day" data-d="4"><h3>&#268;tvrtek <span class="now">dnes</span></h3><p class="soup">&#268;o&#269;kov&#225;</p><ul><li>Seged&#237;nsk&#253; gul&#225;&#353;, houskov&#253; knedl&#237;k<b>149 K&#269;</b></li><li>B&#367;&#269;ek teriyaki, wasabi ka&#353;e<b>159 K&#269;</b></li></ul></article>
+        <article class="day" data-d="5"><h3>P&#225;tek <span class="now">dnes</span></h3><p class="soup">Cibula&#269;ka</p><ul><li>Bor&#367;vkov&#233; knedl&#237;ky<b>149 K&#269;</b></li><li>Kat&#367;v &#353;leh<b>159 K&#269;</b></li></ul></article>
+      </div>
+      <div class="always">
+        <div><span>Sma&#382;en&#225; vep&#345;ov&#225; j&#225;tra, bramborov&#253; sal&#225;t</span><b>189 K&#269;</b></div>
+        <div><span>Burger s trhan&#253;m hus&#237;m masem</span><b>239 K&#269;</b></div>
+        <div><span>Hov&#283;z&#237; medailonky z Teres Major</span><b>279 K&#269;</b></div>
+      </div>
+      <p class="fine">Cel&#253; t&#253;den se tu d&#225; p&#345;epsat za p&#225;r minut, dne&#353;n&#237; den se zv&#253;razn&#237; s&#225;m. K menu: voda s citrusem 0,3 l za 19 K&#269;, Plze&#328; 0,3 l za 42 K&#269;, k&#225;va za 29 K&#269;.</p>
+    </div>
+
+    <div class="panel" id="p-carte" role="tabpanel" aria-labelledby="tab-carte" hidden>
+      <div class="entries" id="entries"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tap-sec" id="pivo" aria-labelledby="pivoH">
+  <div class="wrap tap">
+    <div data-io>
+      <p class="kicker rv">Na &#269;epu</p>
+      <h2 id="pivoH" style="margin-bottom:22px"><span class="mask"><span>Vyberte si,</span></span><span class="mask"><span>nato&#269;&#237;me.</span></span></h2>
+      <p class="rv d1" style="color:#cfc5b8;margin:0 0 28px;max-width:460px">P&#283;t piv z &#269;epu, k tomu pivn&#237; speci&#225;l dle nab&#237;dky. Klikn&#283;te na pivo a pod&#237;vejte se, co v&#225;m p&#345;istane na stole.</p>
+      <div class="taps rv d2" id="taps"></div>
+      <p class="lemo rv d3"><b>Dom&#225;c&#237; limon&#225;dy 0,4 l za 89 K&#269;:</b> mango, maracuja, z&#225;zvor, malina, jahoda, bezinka, okurka. &#268;epovan&#225; limon&#225;da od 42 K&#269;.</p>
+    </div>
+    <div class="glass-wrap">
+      <div class="glass">
+        <svg viewBox="0 0 240 360" role="img" aria-labelledby="glassT">
+          <title id="glassT">Sklenice piva</title>
+          <defs>
+            <clipPath id="gclip"><path d="M30 20 L210 20 L192 330 Q190 345 175 345 L65 345 Q50 345 48 330 Z"/></clipPath>
+            <linearGradient id="beer" x1="0" y1="0" x2="0" y2="1"><stop id="b1" offset="0" stop-color="#f2b739"/><stop id="b2" offset="1" stop-color="#c9801a"/></linearGradient>
+            <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".2" stop-color="#fff" stop-opacity=".22"/><stop offset=".32" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <g clip-path="url(#gclip)">
+            <rect x="0" y="0" width="240" height="360" fill="rgba(255,255,255,.04)"/>
+            <g id="liquid" style="transform:translateY(330px)">
+              <rect x="0" y="0" width="240" height="400" fill="url(#beer)"/>
+              <g id="bubbles" fill="rgba(255,255,255,.55)">
+                <circle cx="80" cy="320" r="2.2" style="animation-delay:0s"/><circle cx="118" cy="330" r="1.6" style="animation-delay:.7s"/><circle cx="150" cy="315" r="2" style="animation-delay:1.3s"/><circle cx="100" cy="340" r="1.4" style="animation-delay:1.9s"/><circle cx="168" cy="335" r="1.8" style="animation-delay:.4s"/>
+              </g>
+            </g>
+            <g id="foam" style="transform:translateY(330px)">
+              <path d="M0 -26 Q20 -40 40 -28 Q60 -44 85 -30 Q110 -46 135 -30 Q160 -44 185 -28 Q210 -40 240 -26 L240 8 L0 8 Z" fill="#fbf6ea"/>
+            </g>
+          </g>
+          <path d="M30 20 L210 20 L192 330 Q190 345 175 345 L65 345 Q50 345 48 330 Z" fill="none" stroke="rgba(241,235,225,.55)" stroke-width="3"/>
+          <rect x="40" y="24" width="160" height="318" fill="url(#shine)" clip-path="url(#gclip)"/>
+        </svg>
+      </div>
+      <div class="glass-cap" aria-live="polite"><b id="capName">Pilsner Urquell</b><span id="capTxt">0,3 l 58 K&#269; &#183; 0,47 l 68 K&#269;</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="interier" aria-labelledby="intH">
+  <div class="wrap">
+    <div class="sec-head" data-io>
+      <div>
+        <p class="kicker rv">Interi&#233;r</p>
+        <h2 id="intH"><span class="mask"><span>Sed&#237; se tu</span></span><span class="mask"><span>jako v horsk&#233; chat&#283;.</span></span></h2>
+      </div>
+      <div class="rv d1">
+        <p>Masivn&#237; smrk, l&#225;man&#253; k&#225;men, k&#367;&#382;e, ov&#269;&#237; ko&#382;e&#353;iny a rezav&#253; plech. Uprost&#345;ed s&#237;dli&#353;t&#283;, a p&#345;esto klid. V l&#233;t&#283; je otev&#345;en&#225; venkovn&#237; zahr&#225;dka.</p>
+        <div class="materials"><span class="chip">smrkov&#233; d&#345;evo</span><span class="chip">l&#225;man&#253; k&#225;men</span><span class="chip">ov&#269;&#237; ko&#382;e&#353;iny</span><span class="chip">rezav&#253; plech</span><span class="chip">zahr&#225;dka</span></div>
+      </div>
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="sec" id="oslavy" aria-labelledby="oslH" style="padding-top:0">
+  <div class="wrap events">
+    <div data-io>
+      <p class="kicker rv">Oslavy a akce</p>
+      <h2 id="oslH"><span class="mask"><span>Narozeniny,</span></span><span class="mask"><span>promoce, svatba?</span></span></h2>
+      <p class="rv d1" style="color:#cfc5b8;margin:22px 0 0;max-width:470px">P&#345;iprav&#237;me j&#237;dlo, pit&#237; i prostor. Vyberte, co slav&#237;te, a rovnou n&#225;m po&#353;lete popt&#225;vku.</p>
+      <div class="ev-list rv d2" id="evList" role="group" aria-label="Typ akce">
+        <label><input type="checkbox" value="narozeninov&#225; oslava" checked><span>Narozeniny</span></label>
+        <label><input type="checkbox" value="promoce"><span>Promoce</span></label>
+        <label><input type="checkbox" value="rodinn&#233; setk&#225;n&#237;"><span>Rodinn&#233; setk&#225;n&#237;</span></label>
+        <label><input type="checkbox" value="svatba"><span>Svatba</span></label>
+        <label><input type="checkbox" value="firemn&#237; ve&#269;&#237;rek"><span>Firemn&#237; ve&#269;&#237;rek</span></label>
+        <label><input type="checkbox" value="smute&#269;n&#237; hostina"><span>Smute&#269;n&#237; hostina</span></label>
+      </div>
+      <ul class="ev-perks rv d3">
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>Ozvu&#269;en&#237;, mikrofony i hudba na m&#237;st&#283;</li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>Prkna pro v&#237;ce osob od 699 K&#269;</li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10l4 4 8-8"/></svg>Parkov&#225;n&#237; zdarma u obchodn&#237;ho centra</li>
+      </ul>
+    </div>
+    <form class="form rv d1" data-io id="evForm" novalidate>
+      <h3>Poptat akci</h3>
+      <p>Otev&#345;e se v&#225;m e-mail s vypln&#283;nou zpr&#225;vou, sta&#269;&#237; ho odeslat.</p>
+      <div class="row">
+        <label class="fld"><span>Jm&#233;no</span><input name="name" autocomplete="name" required></label>
+        <label class="fld"><span>Telefon</span><input name="tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <div class="row">
+        <label class="fld"><span>Datum</span><input name="date" type="date"></label>
+        <div class="fld"><span id="pplL">Po&#269;et host&#367;</span><div class="ppl" role="group" aria-labelledby="pplL"><button type="button" data-p="-1" aria-label="M&#233;n&#283; host&#367;">&#8722;</button><output id="ppl">12</output><button type="button" data-p="1" aria-label="V&#237;ce host&#367;">+</button></div></div>
+      </div>
+      <label class="fld"><span>Pozn&#225;mka</span><textarea name="note" placeholder="Nap&#345;. dort vlastn&#237;, pot&#345;ebujeme projektor&#8230;"></textarea></label>
+      <button class="btn btn-gold" type="submit">Odeslat popt&#225;vku <span class="ar">&#8594;</span></button>
+      <p class="alt">nebo rovnou volejte <a href="tel:+420727881158">727 881 158</a></p>
+    </form>
+  </div>
+</section>
+
+<section class="sec rev" aria-labelledby="revH">
+  <div class="wrap rev-grid">
+    <div data-io>
+      <p class="kicker rv">Recenze</p>
+      <h2 id="revH"><span class="mask"><span>Co &#345;&#237;kaj&#237;</span></span><span class="mask"><span>&#353;tamgasti.</span></span></h2>
+      <div class="scores rv d1">
+        <div class="score"><b>4,8 &#9733;</b><span><strong>Slevomat</strong><br>415 ov&#283;&#345;en&#253;ch hodnocen&#237;</span></div>
+        <div class="score"><b>4,3 &#9733;</b><span><strong>Google</strong><br>1 242 hodnocen&#237;</span></div>
+      </div>
+    </div>
+    <div class="slider rv d2" data-io aria-roledescription="carousel" aria-label="Recenze host&#367;">
+      <div class="slides" id="slides" aria-live="polite"></div>
+      <div class="ctrl">
+        <button id="prev" aria-label="P&#345;edchoz&#237; recenze"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4l-6 6 6 6"/></svg></button>
+        <button id="next" aria-label="Dal&#353;&#237; recenze"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4l6 6-6 6"/></svg></button>
+        <span class="count" id="count">01 <span>/ 08</span></span>
+        <span class="bar"><i id="barI"></i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kontakt" aria-labelledby="konH" style="padding-top:0">
+  <div class="wrap contact">
+    <div data-io>
+      <p class="kicker rv">Kontakt</p>
+      <h2 id="konH" style="margin-bottom:26px"><span class="mask"><span>Najdete n&#225;s</span></span><span class="mask"><span>ve 2. pat&#345;e.</span></span></h2>
+      <table class="hours rv d1" aria-label="Otev&#237;rac&#237; doba">
+        <tbody id="hours">
+          <tr data-d="1"><td>Pond&#283;l&#237;</td><td>11:00 &#8211; 22:00</td></tr>
+          <tr data-d="2"><td>&#218;ter&#253;</td><td>11:00 &#8211; 22:00</td></tr>
+          <tr data-d="3"><td>St&#345;eda</td><td>11:00 &#8211; 22:00</td></tr>
+          <tr data-d="4"><td>&#268;tvrtek</td><td>11:00 &#8211; 22:00</td></tr>
+          <tr data-d="5"><td>P&#225;tek</td><td>11:00 &#8211; 23:00</td></tr>
+          <tr data-d="6"><td>Sobota</td><td>11:00 &#8211; 23:00</td></tr>
+          <tr data-d="0"><td>Ned&#283;le</td><td>11:00 &#8211; 22:00</td></tr>
+        </tbody>
+      </table>
+      <div class="cinfo rv d2">
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 18s6-5.2 6-10a6 6 0 10-12 0c0 4.8 6 10 6 10z"/><circle cx="10" cy="8" r="2"/></svg><span>&#352;vermova 654/9, 625 00 Brno-Bohunice<br><span style="color:var(--mute)">2. patro, obchodn&#237; centrum Kavkaz</span></span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h3l2 4-2 1.5a10 10 0 004.5 4.5L13 11l4 2v3a1 1 0 01-1 1A14 14 0 013 4a1 1 0 011-1z"/></svg><a href="tel:+420727881158">+420 727 881 158</a></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3 5l7 6 7-6"/></svg><a href="mailto:info@kavkazrestaurant.cz">info@kavkazrestaurant.cz</a></div>
+      </div>
+      <div class="facts rv d3"><span class="chip">Parkov&#225;n&#237; zdarma</span><span class="chip">Wi-Fi zdarma</span><span class="chip">Platba kartou</span><span class="chip">Zahr&#225;dka</span><span class="chip">Tram &#352;vermova</span></div>
+    </div>
+    <div class="map clip" data-io>
+      <iframe title="Mapa: Kavkaz restaurant &amp; pub" loading="lazy" src="https://maps.google.com/maps?q=Kavkaz%20restaurant%20%26%20pub%2C%20%C5%A0vermova%20654%2F9%2C%20Brno&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="big" aria-hidden="true">KAVKAZ</p>
+  <div class="wrap">
+    <span>&#169; Kavkaz restaurant &amp; pub &#183; &#352;vermova 9, Brno-Bohunice</span>
+    <span>N&#225;vrh webu: Maty&#225;&#353; Ka&#328;ovsk&#253; &#183; <a href="tel:+420770127840">770 127 840</a></span>
+  </div>
+</footer>
+
+<div class="callbar"><a class="btn btn-gold" href="tel:+420727881158">Zavolat</a><a class="btn btn-ghost" style="background:var(--ink)" href="#menu">Dne&#353;n&#237; menu</a></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotogalerie">
+  <button class="x" aria-label="Zav&#345;&#237;t">&#215;</button>
+  <button class="pv" aria-label="P&#345;edchoz&#237; fotka">&#8249;</button>
+  <img id="lbImg" alt="">
+  <button class="nx" aria-label="Dal&#353;&#237; fotka">&#8250;</button>
+  <span class="cnt" id="lbCnt"></span>
+</div>
+
+<script>
+(function(){
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function(s,c){return (c||document).querySelector(s)};
+var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+/* --- time in Prague --- */
+function prague(){
+  var p = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  var o={}; p.forEach(function(x){o[x.type]=x.value});
+  var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];
+  return {d:wd, m:(+o.hour%24)*60 + +o.minute};
+}
+var T = prague();
+var close = function(d){return (d===5||d===6)?23*60:22*60};
+(function status(){
+  var el=$('#status'), tx=$('#statusTxt'), open = T.m>=660 && T.m<close(T.d);
+  if(open){el.classList.add('open'); tx.innerHTML='<b>Te\u010f otev\u0159eno</b> \u00b7 do '+(close(T.d)/60)+':00';}
+  else { tx.innerHTML = T.m<660 ? 'Zav\u0159eno \u00b7 otev\u00edr\u00e1me v 11:00' : 'Zav\u0159eno \u00b7 z\u00edtra od 11:00'; }
+  var row=$('#hours tr[data-d="'+T.d+'"]'); if(row) row.classList.add('today');
+  var day=$('.day[data-d="'+T.d+'"]');
+  if(day){ day.classList.add('today'); var h=$('#heroToday'); var li=$$('li',day); if(h&&li[0]) h.textContent = li[0].firstChild.textContent.trim()+' \u00b7 149 K\u010d'; }
+  else { var h2=$('#heroToday'); if(h2) h2.textContent='poledn\u00ed menu Po\u2013P\u00e1 11\u201315 h'; }
+})();
+
+/* --- reveal on scroll --- */
+var io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); $$('.rv,.clip',e.target).forEach(function(x){x.classList.add('in')}); if(e.target.id==='stats') runReels(); io.unobserve(e.target);} });
+},{threshold:.18, rootMargin:'0px 0px -6% 0px'}) : null;
+function watch(el){ if(io) io.observe(el); else { el.classList.add('in'); $$('.rv,.clip',el).forEach(function(x){x.classList.add('in')}); if(el.id==='stats') runReels(); } }
+
+/* --- digit reels --- */
+$$('.num').forEach(function(n){
+  var v=n.getAttribute('data-num'), sfx=n.innerHTML, h='';
+  for(var i=0;i<v.length;i++){
+    var c=v[i];
+    if(/\d/.test(c)){ var s=''; for(var k=0;k<=9;k++) s+='<i>'+k+'</i>'; h+='<span class="reel" data-t="'+c+'"><span>'+s+'</span></span>'; }
+    else h+='<span class="sep">'+c+'</span>';
+    if(v.length===4 && i===0 && /^\d+$/.test(v)) h+='<span class="sep" style="width:.18em"></span>';
+  }
+  n.innerHTML=h+sfx; n.setAttribute('aria-label', v.replace(/^(\d)(\d{3})$/,'$1 $2'));
+});
+var reelsDone=false;
+function runReels(){
+  if(reelsDone) return; reelsDone=true;
+  $$('.reel').forEach(function(r,i){ var s=r.firstChild; s.style.transitionDelay=(i*70)+'ms'; s.style.transform='translateY(-'+(+r.getAttribute('data-t'))+'em)'; });
+}
+
+/* --- carte data (real prices from kavkazrestaurant.cz) --- */
+var IMG='https://www.kavkazrestaurant.cz/img/carousel4/';
+var carte=[
+ {t:'Burgery',chips:['150 g maso','hranolky v cen\u011b','dip'],img:IMG+'new05.jpg',p:'T\u0159i burgery, v\u0161echny za stejnou cenu a v\u0161echny s hranolky a dipem. Smash, slaninov\u00fd, nebo s trhan\u00fdm vep\u0159ov\u00fdm.',
+  i:[['Kavkaz Smash Burger','hranolky, cheddar dip',299],['Kavkaz Bacon Burger','hranolky, slaninov\u00fd dip',299],['Pulled Pork Burger','hranolky, BBQ dip',299]]},
+ {t:'Steaky a maso',chips:['farma B\u00fdk\u00e1rna','om\u00e1\u010dka dle v\u00fdb\u011bru'],img:'https://www.kavkazrestaurant.cz/img/carousel4/new01.jpg',p:'Od ku\u0159ec\u00edho steaku po hov\u011bz\u00ed rump z farmy B\u00fdk\u00e1rna. K vep\u0159ov\u00e9mu si vyberete pep\u0159ovou, nebo houbovou om\u00e1\u010dku.',
+  i:[['Ku\u0159ec\u00ed steak','grilovan\u00e1 zelenina \u00b7 200 g',289],['Steak z vep\u0159ov\u00e9 krkovice','hranolky, om\u00e1\u010dka \u00b7 250 g',279],['Vep\u0159ov\u00e1 panenka','ope\u010den\u00e9 grenaille, om\u00e1\u010dka \u00b7 200 g',299],['Hov\u011bz\u00ed Rump Steak','farma B\u00fdk\u00e1rna \u00b7 250 g',359]]},
+ {t:'Speciality',chips:['550 g \u017eebra','BBQ','pe\u010den\u00e1 k\u0159\u00eddla'],img:IMG+'new03.jpg',p:'Po\u0159\u00e1dn\u00e9 porce na sd\u00edlen\u00ed i na jednoho hladov\u00e9ho. \u017debra a k\u0159\u00eddla pe\u010deme v na\u0161\u00ed marin\u00e1d\u011b.',
+  i:[['BBQ pe\u010den\u00e1 \u017eebra','feferony, k\u0159en, ho\u0159\u010dice, chl\u00e9b \u00b7 550 g',319],['Pe\u010den\u00e1 ku\u0159ec\u00ed k\u0159\u00eddla','nakl\u00e1dan\u00e1 zelenina, bagetka \u00b7 550 g',269],['Trhan\u00e9 vep\u0159ov\u00e9 s BBQ','hranolky, jalape\u00f1os, cheddar \u00b7 200 g',279]]},
+ {t:'Prkna pro partu',chips:['a\u017e 1 200 g','na oslavy','sd\u00edlen\u00ed'],img:'',p:'Na st\u016fl uprost\u0159ed a ka\u017ed\u00fd si bere. Ide\u00e1ln\u00ed na narozeniny, sraz spolu\u017e\u00e1k\u016f nebo z\u00e1pas.',
+  i:[['Kavkazsk\u00e9 masov\u00e9 prkno','\u017eebra, k\u0159\u00eddla, panenka, grenaille, zelenina \u00b7 1 200 g',1199],['Kavkazsk\u00e9 brambor\u00e1kov\u00e9 prkno','zeleninov\u00e1 obloha, coleslaw \u00b7 900 g',949],['Mix ku\u0159ec\u00edch a vep\u0159ov\u00fdch \u0159\u00edze\u010dk\u016f','nakl\u00e1dan\u00e1 zelenina, chl\u00e9b \u00b7 600 g',699],['Hov\u011bz\u00ed tatar\u00e1k','18 topinek \u00b7 300 g',699]]},
+ {t:'P\u0159edkrmy a quesadilly',chips:['tatar\u00e1ky','k pivu'],img:'',p:'N\u011bco mal\u00e9ho k pivu, nebo rovnou plnohodnotn\u00e1 quesadilla s dvoj\u00ed om\u00e1\u010dkou.',
+  i:[['Hov\u011bz\u00ed tatar\u00e1k, topinky','100 g',249],['Tvar\u016f\u017ekov\u00fd tatar\u00e1k, chilli, bagetka','100 g',189],['Grilovan\u00e1 mozzarella v parmsk\u00e9 \u0161unce','sal\u00e1tek, bagetka \u00b7 70 g',169],['Nakl\u00e1dan\u00fd hermel\u00edn','feferonka, chl\u00e9b \u00b7 100 g',149],['Quesadilla (ku\u0159ec\u00ed / trhan\u00e9 vep\u0159ov\u00e9 / s\u00fdrov\u00e1)','200 g',249],['Pra\u017een\u00e9 mandle Valencia','80 g',99]]},
+ {t:'T\u011bstoviny, sal\u00e1ty a \u0159\u00edzky',chips:['leh\u010d\u00ed j\u00eddla','\u010desk\u00e1 klasika'],img:IMG+'new06.jpg',p:'Noky se \u0161pen\u00e1tem, Caesar, brambor\u00e1ky pln\u011bn\u00e9 masem nebo hermel\u00ednem a \u0159\u00edzky, jak maj\u00ed b\u00fdt.',
+  i:[['Noky s grilovan\u00fdm ku\u0159etem','smetanov\u00fd \u0161pen\u00e1t, parmaz\u00e1n \u00b7 350 g',259],['Caesar sal\u00e1t s ku\u0159ec\u00edm masem','parmaz\u00e1n, krutony \u00b7 300 g',259],['Brambor\u00e1k pln\u011bn\u00fd ku\u0159etem / krkovi\u010dkou / hermel\u00ednem','coleslaw',239],['Ku\u0159ec\u00ed Cordon Bleu','200 g',219],['Ku\u0159ec\u00ed prsn\u00ed \u0159\u00edzek','200 g',199],['Sma\u017een\u00fd s\u00fdr','150 g',189]]},
+ {t:'Pro d\u011bti a sladk\u00e9',chips:['d\u011btsk\u00e1 j\u00eddla','dom\u00e1c\u00ed brownies'],img:'https://www.kavkazrestaurant.cz/img/jidlo/zmrzlina.png',p:'D\u011btsk\u00e9 porce s hranolky, nebo va\u0159en\u00fdmi brambory. Na z\u00e1v\u011br dom\u00e1c\u00ed brownies, nebo poh\u00e1r.',
+  i:[['D\u011btsk\u00fd sma\u017een\u00fd s\u00fdr / ku\u0159ec\u00ed \u0159\u00edzek','brambory nebo hranolky, ke\u010dup',189],['Dom\u00e1c\u00ed brownies','zmrzlina, \u0161leha\u010dka',119],['Zmrzlinov\u00fd poh\u00e1r','3 kope\u010dky, topping, \u0161leha\u010dka',149],['Hov\u011bz\u00ed v\u00fdvar','maso, nudle, zelenina \u00b7 0,3 l',89]]}
+];
+var plus='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v14M3 10h14"/></svg>';
+$('#entries').innerHTML = carte.map(function(c,ix){
+  var n=('0'+(ix+1)).slice(-2);
+  return '<div class="entry"><button class="entry-head" aria-expanded="false" aria-controls="eb'+ix+'"><span class="entry-n">'+n+'</span><span><h3>'+esc(c.t)+'</h3><span class="chips">'+c.chips.map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join('')+'</span></span><figure class="ph entry-ph'+(c.img?'':' rust')+'">'+(c.img?'<img src="'+c.img+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</figure><span class="plus">'+plus+'</span></button>'+
+  '<div class="entry-body" id="eb'+ix+'"><div><div class="entry-inner"><p>'+esc(c.p)+'</p><ul class="items">'+c.i.map(function(it){return '<li><span>'+esc(it[0])+'<small>'+esc(it[1])+'</small></span><b>'+it[2].toLocaleString('cs-CZ')+' K\u010d</b></li>'}).join('')+'</ul></div></div></div></div>';
+}).join('');
+$$('.entry-head').forEach(function(b){ b.addEventListener('click',function(){ var e=b.parentNode, o=!e.classList.contains('open'); e.classList.toggle('open',o); b.setAttribute('aria-expanded',o); }); });
+
+/* --- tabs --- */
+var tabs=$$('[role=tab]'), pill=$('#pill');
+function movePill(t){ pill.style.width=t.offsetWidth+'px'; pill.style.transform='translateX('+(t.offsetLeft-5)+'px)'; }
+function sel(t){
+  tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; $('#'+x.getAttribute('aria-controls')).hidden=!on; });
+  movePill(t);
+}
+tabs.forEach(function(t,i){
+  t.addEventListener('click',function(){sel(t)});
+  t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; sel(n); n.focus(); } });
+});
+requestAnimationFrame(function(){movePill(tabs[0])}); addEventListener('resize',function(){movePill($('[role=tab][aria-selected=true]'))});
+if(document.fonts) document.fonts.ready.then(function(){movePill($('[role=tab][aria-selected=true]'))});
+
+/* --- beer tap --- */
+var beers=[
+ {n:'Pilsner Urquell',s:'le\u017e\u00e1k \u00b7 Plze\u0148',c:['#f4bb3a','#c98418'],p:[58,68],f:.86},
+ {n:'Radegast 12',s:'ryze ho\u0159k\u00e1 dvan\u00e1ctka',c:['#eeb032','#bd7414'],p:[52,62],f:.84},
+ {n:'Hauskrecht 11',s:'jeden\u00e1ctka',c:['#f2c04a','#cc8c22'],p:[48,58],f:.85},
+ {n:'Velkopopovick\u00fd Kozel 11',s:'sv\u011btl\u00e1 jeden\u00e1ctka',c:['#f6c650','#d29226'],p:[45,55],f:.86},
+ {n:'\u0158ezan\u00fd Kozel',s:'sv\u011btl\u00e9 + tmav\u00e9',c:['#d89a35','#3b1e0e'],p:[48,58],f:.84},
+ {n:'Birell',s:'nealko \u00b7 0,5 l',c:['#f0c35a','#cf9a3a'],p:[59],f:.8}
+];
+var tapsEl=$('#taps');
+tapsEl.innerHTML=beers.map(function(b,i){
+  var pr = b.p.length>1 ? '<b>'+b.p[0]+' K\u010d</b><small>0,3 l \u00b7 0,47 l za '+b.p[1]+'</small>' : '<b>'+b.p[0]+' K\u010d</b><small>0,5 l</small>';
+  return '<button class="tapbtn" aria-pressed="'+(i===0)+'" data-i="'+i+'"><span class="sw" style="background:linear-gradient('+b.c[0]+','+b.c[1]+')"></span><span><b>'+esc(b.n)+'</b><small>'+esc(b.s)+'</small></span><span class="pr">'+pr+'</span></button>';
+}).join('');
+var liq=$('#liquid'), foam=$('#foam'), g1=$('#b1'), g2=$('#b2');
+function pour(i,instant){
+  var b=beers[i], top=20+ (1-b.f)*325 + 18;
+  $$('.tapbtn').forEach(function(x){x.setAttribute('aria-pressed', x.getAttribute('data-i')==i)});
+  g1.setAttribute('stop-color',b.c[0]); g2.setAttribute('stop-color',b.c[1]);
+  $('#capName').textContent=b.n;
+  $('#capTxt').textContent = b.p.length>1 ? '0,3 l '+b.p[0]+' K\u010d \u00b7 0,47 l '+b.p[1]+' K\u010d' : '0,5 l '+b.p[0]+' K\u010d';
+  if(instant||reduce){ liq.style.transform='translateY('+top+'px)'; foam.style.transform='translateY('+top+'px)'; return; }
+  liq.style.transition='transform 350ms ease-in'; foam.style.transition='transform 350ms ease-in';
+  liq.style.transform='translateY(350px)'; foam.style.transform='translateY(350px)';
+  setTimeout(function(){ liq.style.transition=''; foam.style.transition=''; liq.style.transform='translateY('+top+'px)'; foam.style.transform='translateY('+top+'px)'; },380);
+}
+tapsEl.addEventListener('click',function(e){ var b=e.target.closest('.tapbtn'); if(b) pour(+b.getAttribute('data-i')); });
+var tapIO = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ if(es[0].isIntersecting){ pour(0); tapIO.disconnect(); } },{threshold:.4}) : null;
+if(tapIO && !reduce) tapIO.observe($('.glass')); else pour(0,true);
+
+/* --- gallery --- */
+var G='https://www.kavkazrestaurant.cz/galerie/';
+var gal=[['1_26080','Hlavn\u00ed s\u00e1l'],['1_18303','Okna do zelen\u011b'],['1_74970','Kamenn\u00e1 st\u011bna'],['1_93282','Venkovn\u00ed zahr\u00e1dka'],['1_67435','Stoly u oken'],['1_48580','D\u0159evo a ko\u017ee\u0161iny']];
+var gEl=$('#gal');
+gEl.innerHTML=gal.map(function(g,i){
+  var bg=['','stone','rust','','stone',''][i];
+  return '<button class="g'+(i+1)+' clip" data-io data-full="'+G+g[0]+'.jpg" aria-label="Zv\u011bt\u0161it fotku: '+esc(g[1])+'" style="transition-delay:'+(i*90)+'ms"><figure class="ph '+bg+'"><img src="'+G+g[0]+'.jpg" alt="'+esc(g[1])+', restaurace Kavkaz" loading="lazy" onerror="this.remove()"></figure><span class="cap">'+esc(g[1])+'</span></button>';
+}).join('');
+var lb=$('#lb'), lbImg=$('#lbImg'), cur=0, lastFocus=null, items=$$('#gal button');
+function show(i){ cur=(i+items.length)%items.length; var b=items[cur]; lbImg.src=b.getAttribute('data-full'); lbImg.alt=b.querySelector('img')?b.querySelector('img').alt:''; $('#lbCnt').textContent=('0'+(cur+1)).slice(-2)+' / '+('0'+items.length).slice(-2); }
+function openLb(i){ lastFocus=document.activeElement; show(i); lb.classList.add('on'); $('.x',lb).focus(); document.body.style.overflow='hidden'; }
+function closeLb(){ lb.classList.remove('on'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+items.forEach(function(b,i){ b.addEventListener('click',function(){openLb(i)}); });
+$('.x',lb).onclick=closeLb; $('.pv',lb).onclick=function(){show(cur-1)}; $('.nx',lb).onclick=function(){show(cur+1)};
+lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
+document.addEventListener('keydown',function(e){ if(!lb.classList.contains('on')) return; if(e.key==='Escape') closeLb(); if(e.key==='ArrowRight') show(cur+1); if(e.key==='ArrowLeft') show(cur-1); });
+var sx=null; lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){ if(sx===null) return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>45) show(cur+(dx<0?1:-1)); sx=null; });
+
+/* --- reviews (real Google reviews, shortened) --- */
+var revs=[
+ ['Super restaurace a vynikaj\u00edc\u00ed j\u00eddlo. Velmi p\u0159\u00edjemn\u00e1 a ochotn\u00e1 obsluha. Lze jen doporu\u010dit.','komaka komaka'],
+ ['J\u00eddlo v\u00fdborn\u00e9, velik\u00e9 porce, kr\u00e1sn\u00e1 atmosf\u00e9ra.','Dana Varva\u0159ovsk\u00e1'],
+ ['J\u00eddeln\u00ed l\u00edstek nem\u00e1 stovky polo\u017eek, tak\u017ee nedojde k rozhodovac\u00ed paral\u00fdze. J\u00eddlo nejen, \u017ee vypadalo kr\u00e1sn\u011b, ale bylo v\u00fdborn\u00e9.','Luky Mac\u00e1k'],
+ ['V\u00fdborn\u00e9, kvalitn\u00ed a \u010derstv\u00e9 j\u00eddlo. Na \u010depu Radegast 12, Plze\u0148, Hauskrecht, Kozel. V\u0161e vyzkou\u0161eno a palec nahoru.','Vladimir Konecny'],
+ ['P\u0159\u00edjemn\u00e1 a ochotn\u00e1 obsluha \u010dlov\u011bka pot\u011b\u0161\u00ed hned p\u0159i vstupu, \u010dlov\u011bk se tu c\u00edt\u00ed opravdu dob\u0159e.','Petr Sedl\u00e1\u010dek'],
+ ['Restaurace je sou\u010d\u00e1st\u00ed n\u00e1kupn\u00edho st\u0159ediska na s\u00eddli\u0161ti, ale p\u0159esto je zde klid, disponuj\u00ed i venkovn\u00ed zahr\u00e1dkou.','Lubor Kol\u00e1\u0159\u00edk'],
+ ['Vynikaj\u00edc\u00ed dvojit\u00fd burger s extra porc\u00ed cheddaru, na tom jsem si opravdu moc pochutnala.','Ga Kor'],
+ ['Po\u0159\u00e1d dr\u017e\u00ed tu stejnou skv\u011blou \u00farove\u0148\u2026 v\u00fdborn\u00fd pive\u010dko, fajn atmosf\u00e9ra a skv\u011bl\u00e1 obsluha!','Markus']
+];
+var sEl=$('#slides');
+sEl.innerHTML=revs.map(function(r,i){ return '<div class="slide'+(i===0?' on':'')+'" role="group" aria-roledescription="slide" aria-label="'+(i+1)+' z '+revs.length+'"'+(i?' aria-hidden="true"':'')+'><blockquote>'+esc(r[0])+'</blockquote><div class="who"><span class="av">'+esc(r[1][0])+'</span><span><b>'+esc(r[1])+'</b> \u00b7 5 \u2605 na Googlu</span></div></div>'; }).join('');
+var sl=$$('.slide'), si=0;
+function go(n){
+  var o=sl[si]; si=(n+sl.length)%sl.length; var nw=sl[si];
+  if(o!==nw){ o.classList.remove('on'); o.classList.add('out'); o.setAttribute('aria-hidden','true'); setTimeout(function(){o.classList.remove('out')},700); }
+  nw.classList.add('on'); nw.removeAttribute('aria-hidden');
+  $('#count').innerHTML=('0'+(si+1)).slice(-2)+' <span>/ '+('0'+sl.length).slice(-2)+'</span>';
+  $('#barI').style.transform='scaleX('+((si+1)/sl.length)+')';
+}
+$('#barI').style.transform='scaleX('+(1/sl.length)+')';
+$('#prev').onclick=function(){go(si-1)}; $('#next').onclick=function(){go(si+1)};
+var rx=null; sEl.addEventListener('touchstart',function(e){rx=e.touches[0].clientX},{passive:true});
+sEl.addEventListener('touchend',function(e){ if(rx===null) return; var dx=e.changedTouches[0].clientX-rx; if(Math.abs(dx)>45) go(si+(dx<0?1:-1)); rx=null; });
+
+/* --- event form --- */
+var ppl=12, pplO=$('#ppl');
+$$('.ppl button').forEach(function(b){ b.onclick=function(){ ppl=Math.max(2,Math.min(150,ppl+ +b.getAttribute('data-p'))); pplO.textContent=ppl; }; });
+$('#evForm').addEventListener('submit',function(e){
+  e.preventDefault(); var f=e.target;
+  var kinds=$$('#evList input:checked').map(function(x){return x.value});
+  if(!f.name.value.trim()){ f.name.focus(); f.name.setAttribute('aria-invalid','true'); return; }
+  var d=f.date.value ? f.date.value.split('-').reverse().join('. ') : 'zat\u00edm nev\u00edme';
+  var body='Dobr\u00fd den,\n\nm\u00e1me z\u00e1jem o akci v restauraci Kavkaz.\n\nTyp akce: '+(kinds.join(', ')||'neuvedeno')+'\nDatum: '+d+'\nPo\u010det host\u016f: '+ppl+'\n'+(f.note.value.trim()?'Pozn\u00e1mka: '+f.note.value.trim()+'\n':'')+'\n'+f.name.value.trim()+(f.tel.value.trim()?'\ntel. '+f.tel.value.trim():'');
+  location.href='mailto:info@kavkazrestaurant.cz?subject='+encodeURIComponent('Popt\u00e1vka akce: '+(kinds[0]||'oslava')+', '+ppl+' osob')+'&body='+encodeURIComponent(body);
+});
+
+/* --- mobile nav --- */
+var bg=$('#burger'), nav=$('#nav');
+bg.onclick=function(){ var o=nav.classList.toggle('on'); bg.setAttribute('aria-expanded',o); };
+$$('a',nav).forEach(function(a){ a.onclick=function(){ nav.classList.remove('on'); bg.setAttribute('aria-expanded','false'); }; });
+
+var seen=[]; $$('[data-io]').forEach(function(el){ var t=el.classList.contains('clip')?el.parentNode:el; if(seen.indexOf(t)<0){ seen.push(t); watch(t); } });
+})();
+</script>
+</body>
+</html>
