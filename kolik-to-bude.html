@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>Kolik to bude</title>
+<meta name="claude:search" content="Prodejní stránka cenové kalkulačky pro weby řemeslníků. Návštěvník si vybere obor, vyzkouší živou kalkulačku, uvidí cenu a připraví si objednávku. Žlutý vzhled jako skládací metr.">
+<meta name="description" content="Cenová kalkulačka na váš web. Zákazník zjistí orientační cenu a vám přijde hotová poptávka.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1a17);--ink:light-dark(#161616,#f6f3ea);--soft:light-dark(#f1f0ec,#292722);--z:#ffd100;--r:light-dark(#c4161c,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0 0 18px;text-wrap:balance}h1{font-size:clamp(36px,5.4vw,56px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:21px;line-height:1.2;margin:0 0 6px}p{margin:0 0 14px;max-width:62ch}
+.b{padding:clamp(40px,6vw,84px) max(5vw,16px)}.w{max-width:1180px;margin:auto}a{color:inherit}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,56px)}
+.bt{display:inline-flex;align-items:center;min-height:50px;padding:10px 22px;border-radius:9px;background:#161616;color:#fff;font-weight:700;text-decoration:none;border:0;font-size:17px;font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1667d9;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.hero{background:var(--z);color:#161616;padding-top:20px}.nav{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;margin-bottom:clamp(28px,5vw,60px);font-weight:600}.nav b{font-size:23px;font-weight:800;margin-right:auto}.nav a{padding:10px 0;text-underline-offset:4px}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:clamp(28px,5vw,70px);align-items:center}@media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr)}}
+.hero p{font-size:19px}.tabs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}.tabs button{font:600 16px Barlow,sans-serif;color:#161616;min-height:44px;background:none;border:0;border-bottom:3px solid transparent;padding:4px 0;cursor:pointer}.tabs [aria-pressed=true]{border-color:#161616;font-weight:800}
+.hero .vz{font-size:14px;margin:10px 0 0}
+.metr{height:54px;background:repeating-linear-gradient(90deg,#161616 0 2px,transparent 2px 60px) 0 0/100% 30px repeat-x,repeating-linear-gradient(90deg,#161616 0 1px,transparent 1px 12px) 0 0/100% 16px repeat-x,#ffd100;border-bottom:3px solid #161616}
+</style>
+<header class="b hero" id="nahoru"><div class="w"><nav class="nav"><b>Kolik to bude?</b><a href="#jak">Jak to funguje</a><a href="#cena">Cena</a><a href="#cena">Napsat</a></nav>
+<div class="hg"><div><h1>Zákazník zjistí cenu dřív, než vám zavolá</h1><p>Dám na váš web kalkulačku s vašimi cenami. Zákazník si naklikne, co potřebuje, a hned vidí, kolik to zhruba bude. Vám pak přijde poptávka, ve které už je všechno podstatné.</p><a class="bt" href="#cena">Chci kalkulačku na web</a></div>
+<div><div class="tabs" id="tabs" aria-label="Obor ukázky"></div><div id="demo"></div><p class="vz">Živá ukázka. Ceny v ní jsou vymyšlené, ve vaší budou vaše.</p></div></div></div></header>
+<div class="metr" aria-hidden="true"></div>
+<style>.tel{display:grid;gap:10px;margin-top:18px}.tel p{margin:0;padding:11px 15px;border-radius:14px 14px 14px 3px;background:var(--soft);width:fit-content;max-width:88%}.tel p.ja{border-radius:14px 14px 3px 14px;background:#ffd100;color:#161616;justify-self:end}.sms{margin-top:18px;background:var(--soft);border-radius:14px;padding:20px;white-space:pre-line}</style>
+<section class="b"><div class="w"><h2>Jeden hovor, nebo jedna hotová zpráva</h2><div class="g"><div><h3>Bez kalkulačky</h3><div class="tel"><p>Dobrý den, kolik stojí vymalovat byt?</p><p class="ja">To záleží. Jak je velký?</p><p>No, asi tak normální…</p><p class="ja">A je potřeba škrábat?</p><p>To nevím. Já se zatím jen ptám.</p></div></div>
+<div><h3>S kalkulačkou</h3><div class="sms" id="vzkaz"></div></div></div>
+<p style="margin-top:30px">Podle <a href="https://www.finmag.cz/tema/pruzkum">průzkumu portálu NejŘemeslníci.cz</a> odmítá kvůli kapacitě zakázky skoro každý druhý řemeslník. Když nestíháte, vyplatí se mluvit hlavně s lidmi, kteří vaši cenu už znají.</p></div></section>
+<style>.kr{counter-reset:k}.kr>div{border-top:3px solid var(--ink);padding-top:16px}</style>
+<section class="b" id="jak" style="background:var(--soft)"><div class="w"><h2>Vy dodáte ceny, zbytek udělám já</h2><div class="g kr"><div><h3>Krátký e-mail</h3><p>Napíšete mi, co děláte a jak to počítáte: za metr, za kus, co je příplatek a pod kolik nejedete.</p></div><div><h3>Ukázka ke schválení</h3><p>Pošlu vám kalkulačku ve vašich barvách. Zkusíte si pár skutečných zakázek a doladíme čísla.</p></div><div><h3>Vložení na web</h3><p>Vložím ji na váš web. Když web nemáte, dostanete samostatnou stránku, na kterou stačí dát odkaz.</p></div></div></div></section>
+<style>.cen{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px)}@media(max-width:780px){.cen{grid-template-columns:minmax(0,1fr)}}.vel{font-size:clamp(50px,8vw,84px);font-weight:800;line-height:1;margin:0 0 6px}.cen ul{padding-left:20px;margin:18px 0}.cen li{margin:7px 0}.obj{color-scheme:light;background:#fff;color:#161616;border-radius:14px;padding:clamp(18px,3vw,30px);display:grid;gap:13px;align-content:start}.obj label{font-weight:600;font-size:15px}.obj input{display:block;width:100%;font:16px Barlow,sans-serif;padding:11px;margin-top:4px;border:1.5px solid #777;border-radius:8px;background:#fff;color:#161616}.obj p{margin:0;font-size:15px;overflow-wrap:anywhere}.obj .t{display:flex;flex-wrap:wrap;gap:8px}</style>
+<section class="b" id="cena" style="background:#ffd100;color:#161616"><div class="w cen"><div><h2>Zaplatíte jednou, až kalkulačka běží</h2><p class="vel">4 900 Kč</p><p><strong>Prvních pět zákazníků ji má za 2 900 Kč.</strong> Na oplátku chci upřímnou recenzi a svolení ukázat ji jako referenci.</p><ul><li>až 4 služby, každá s vlastním výpočtem a příplatky</li><li>vaše barvy a texty, funguje na mobilu</li><li>poptávky vám chodí do SMS nebo do e-mailu</li><li>jedna úprava cen do měsíce v ceně</li><li>zákazníkovi vždy píše, že jde o orientační cenu</li></ul><p>Nechcete se o ceny starat? Průběžné úpravy dělám za 290 Kč měsíčně. Není to podmínka.</p></div>
+<form class="obj" id="obj"><h3>Nezávazně se ozvěte</h3><label>Co děláte<input id="o-obor" placeholder="třeba obklady a dlažby"></label><label>Váš web (pokud ho máte)<input id="o-web" inputmode="url"></label><label>Jméno<input id="o-jmeno" autocomplete="name"></label><div class="t"><button class="bt">Připravit e-mail</button><button class="bt" type="button" id="kop" style="background:#eceae4;color:#161616">Zkopírovat text</button></div><p id="stav" role="status">Nebo rovnou napište na <a href="mailto:matesjdeproto@gmail.com">matesjdeproto@gmail.com</a>.</p></form></div></section>
+<style>details{border-top:2px solid var(--ink);padding:15px 0}details:last-of-type{border-bottom:2px solid var(--ink)}summary{font-weight:700;font-size:19px;cursor:pointer;min-height:30px}details p{margin:10px 0 0}</style>
+<section class="b"><div class="w"><h2>Na co se řemeslníci ptají</h2>
+<details open><summary>Každá zakázka je jiná. Jak to může sedět?</summary><p>Na korunu nemůže, a proto kalkulačka ukazuje rozpětí a píše, že přesnou cenu potvrdíte po prohlídce. Zákazníkovi stačí vědět, jestli je to za pět tisíc, nebo za padesát.</p></details>
+<details><summary>Neuvidí moje ceny konkurence?</summary><p>Uvidí rozpětí, stejně jako když vám zavolá a zeptá se. Sazby za metr kalkulačka na stránce nevypisuje. Kdo rozumí programování, najde je ale v kódu stránky.</p></details>
+<details><summary>Neodradí cena zákazníky?</summary><p>Některé ano, hlavně ty, kteří čekali výrazně míň. Těm byste cenu stejně řekli, jen až po hovoru nebo po cestě na prohlídku.</p></details>
+<details><summary>Bude to fungovat na mém webu?</summary><p>Ve většině případů ano, vkládá se jako kousek kódu. Ověřím to předem. Když to nepůjde, dostanete samostatnou stránku s odkazem.</p></details>
+<details><summary>Co s údaji zákazníků?</summary><p>Kalkulačka je sama nikam neukládá. Zákazník vám je pošle svou SMS nebo svým e-mailem.</p></details></div></section>
+<footer class="b" style="background:#161616;color:#fff;padding-block:36px"><div class="w" style="display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between"><b style="font-size:22px">Kolik to bude?</b><span>Matyáš Kaňovský, Brno</span><a href="mailto:matesjdeproto@gmail.com">matesjdeproto@gmail.com</a><a href="#nahoru">Nahoru</a></div></footer>
+<script>/* Kolik to bude: cenová kalkulačka na web. KTB(prvek, nastaveni) */
+function KTB(host, c) {
+  const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => '&#' + m.charCodeAt(0) + ';');
+  const num = v => Number(v) || 0;
+  const kc = n => Math.round(n).toLocaleString('cs-CZ').replace(/\s/g, '\u00a0') + '\u00a0Kč';
+  const barva = /^#[0-9a-f]{6}$/i.test(c.barva) ? c.barva : '#ffd100';
+  const rgb = [1, 3, 5].map(i => parseInt(barva.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  const lum = .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
+  const na = lum > .179 ? '#111' : '#fff';
+  const tel = String(c.tel || '').replace(/[^\d+]/g, '');
+  const st = { s: 0, q: 0, v: 0, x: {} };
+  const reset = i => { st.s = i; st.q = num(c.sluzby[i].vychozi); st.v = 0; st.x = {}; };
+  reset(0);
+  const cena = () => {
+    const s = c.sluzby[st.s];
+    let j = num(s.cena) + num(s.volby?.[st.v]?.[1]), f = 0;
+    (s.extra || []).forEach((e, i) => { if (st.x[i]) e[2] === 'j' ? j += num(e[1]) : f += num(e[1]); });
+    const z = Math.max(st.q * j + f, num(c.minimum)), r = Math.min(Math.max(num(c.rozptyl), 0), 90) / 100;
+    const k = z < 5000 ? 100 : 500;
+    return [Math.max(Math.floor(z * (1 - r) / k) * k, Math.min(num(c.minimum), z)), Math.ceil(z * (1 + r) / k) * k];
+  };
+  const castka = () => { const [a, b] = cena(); return a === b ? kc(a) : kc(a).replace(/\u00a0Kč$/, '') + ' až ' + kc(b); };
+  const $ = s => root.querySelector(s);
+  const souhrn = () => {
+    const s = c.sluzby[st.s], x = (s.extra || []).filter((e, i) => st.x[i]).map(e => e[0]);
+    return ['Poptávka z webové kalkulačky', s.nazev + ': ' + st.q + ' ' + s.jednotka,
+      s.volby?.length ? s.volbaOtazka + ' ' + s.volby[st.v][0] : '', x.length ? 'Navíc: ' + x.join(', ') : '',
+      'Orientační cena: ' + castka().replace(/\u00a0/g, ' '), '', 'Jméno: ' + $('#jm').value.trim(), 'Telefon: ' + $('#te').value.trim(),
+      $('#po').value.trim() ? 'Poznámka: ' + $('#po').value.trim() : ''].filter((r, i) => r || i === 5).join('\n');
+  };
+  const platne = () => {
+    const ok = $('#jm').value.trim() && $('#te').value.replace(/\D/g, '').length >= 9;
+    $('#msg').textContent = ok ? '' : 'Doplňte prosím jméno a telefon (aspoň 9 číslic).';
+    return ok;
+  };
+  const prepocet = () => { $('#cena').textContent = castka(); $('#mn').textContent = st.q.toLocaleString('cs-CZ') + ' ' + c.sluzby[st.s].jednotka; };
+  function kresli() {
+    const s = c.sluzby[st.s], cil = c.endpoint ? '<button class="hl" id="odeslat">Odeslat poptávku</button>' :
+      (tel ? '<button class="hl" id="sms">Poslat jako SMS</button>' : '') + (c.mail ? '<button id="mail">Poslat e-mailem</button>' : '');
+    root.innerHTML = `<style>
+:host{display:block;font-family:inherit}[hidden]{display:none!important}*{box-sizing:border-box;min-width:0}
+.k{color-scheme:light;background:#fff;color:#161616;border-radius:14px;padding:clamp(16px,4vw,26px);font-size:16px;line-height:1.4;box-shadow:0 1px 0 #0003,0 14px 34px #0002;text-align:left}
+h3{margin:0 0 14px;font-size:21px;line-height:1.2}.sl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+button{font:inherit;font-weight:600;color:#161616;background:#f1f0ec;border:2px solid transparent;border-radius:9px;min-height:44px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#161616;color:#fff}button.hl{background:${barva};color:${na};border-color:${lum > .75 ? '#161616' : barva}}
+:focus-visible{outline:3px solid #1667d9;outline-offset:2px}
+.r{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600}.r b{font-size:22px;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:4px 0 14px;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:26px;border:1.5px solid #161616;border-radius:4px;background:repeating-linear-gradient(90deg,#161616 0 1.5px,transparent 1.5px 5%) 0 0/100% 9px no-repeat,${barva}}
+input[type=range]::-moz-range-track{height:24px;border:1.5px solid #161616;border-radius:4px;background:repeating-linear-gradient(90deg,#161616 0 1.5px,transparent 1.5px 5%) 0 0/100% 9px no-repeat,${barva}}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:40px;margin-top:-8.5px;background:#fff;border:3px solid #161616;border-radius:6px}
+input[type=range]::-moz-range-thumb{width:14px;height:34px;background:#fff;border:3px solid #161616;border-radius:6px}
+p{margin:0 0 8px;font-weight:600}label.x{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}label.x input{width:22px;height:22px;accent-color:#161616;flex:none}
+.c{margin:16px 0;padding:14px 0;border-block:2px solid #161616}.c strong{display:block;font-size:clamp(25px,6.5vw,34px);line-height:1.15}.c small{display:block;margin-top:5px;font-size:14px;color:#555}
+.f{display:grid;gap:10px}.f label{font-size:14px;font-weight:600}.f input,.f textarea{display:block;width:100%;margin-top:4px;font:16px/1.4 inherit;font-family:inherit;color:#161616;background:#fff;border:1.5px solid #777;border-radius:8px;padding:10px}
+.t{display:flex;flex-wrap:wrap;gap:8px}.t button{flex:1 1 170px}#msg{font-size:14px;min-height:20px;margin:0}
+</style><div class="k"><h3>${esc(c.nadpis || 'Spočítejte si orientační cenu')}</h3>
+${c.sluzby.length > 1 ? `<div class="sl">${c.sluzby.map((x, i) => `<button data-s="${i}" aria-pressed="${i === st.s}">${esc(x.nazev)}</button>`).join('')}</div>` : ''}
+<div class="r"><label for="q">${esc(s.otazka)}</label><b id="mn"></b></div>
+<input type="range" id="q" min="${num(s.min)}" max="${num(s.max)}" step="${num(s.krok) || 1}" value="${st.q}">
+${s.volby?.length ? `<p>${esc(s.volbaOtazka)}</p><div class="sl">${s.volby.map((v, i) => `<button data-v="${i}" aria-pressed="${i === st.v}">${esc(v[0])}</button>`).join('')}</div>` : ''}
+${(s.extra || []).map((e, i) => `<label class="x"><input type="checkbox" data-x="${i}"${st.x[i] ? ' checked' : ''}><span>${esc(e[0])}</span></label>`).join('')}
+<div class="c"><span>Orientační cena</span><strong id="cena" aria-live="polite"></strong><small>${esc(c.poznamka || 'Přesnou cenu potvrdíme po prohlídce.')}</small></div>
+<button class="hl" id="dal" style="width:100%">Cena mi sedí, chci se domluvit</button>
+<div class="f" id="form" hidden><label>Jméno<input id="jm" autocomplete="name"></label><label>Telefon<input id="te" type="tel" autocomplete="tel"></label>
+<label>Poznámka (nepovinné)<textarea id="po" rows="2"></textarea></label><div class="t">${cil}<button id="kop">Zkopírovat poptávku</button></div><p id="msg" role="status"></p></div></div>`;
+    prepocet();
+    $('#q').oninput = e => { st.q = +e.target.value; prepocet(); };
+    root.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { reset(+b.dataset.s); kresli(); $(`[data-s="${st.s}"]`).focus(); });
+    root.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { st.v = +b.dataset.v; root.querySelectorAll('[data-v]').forEach(o => o.setAttribute('aria-pressed', o === b)); prepocet(); });
+    root.querySelectorAll('[data-x]').forEach(b => b.onchange = () => { st.x[b.dataset.x] = b.checked; prepocet(); });
+    $('#dal').onclick = () => { $('#form').hidden = false; $('#dal').hidden = true; $('#jm').focus(); };
+    const jdi = u => { const a = document.createElement('a'); a.href = u; root.append(a); a.click(); a.remove(); };
+    const on = (id, f) => { if ($(id)) $(id).onclick = () => { if (c.ukazka && id !== '#kop') $('#msg').textContent = 'Tohle je ukázka. Na vašem webu teď poptávka odejde vám.'; else if (platne()) f(); }; };
+    on('#sms', () => { jdi('sms:' + tel + '?&body=' + encodeURIComponent(souhrn())); $('#msg').textContent = 'Otevřela se vám zpráva? Stačí ji odeslat. Jinak volejte ' + c.tel + '.'; });
+    on('#mail', () => { jdi('mailto:' + encodeURIComponent(c.mail).replace('%40', '@') + '?subject=' + encodeURIComponent('Poptávka z webu') + '&body=' + encodeURIComponent(souhrn())); $('#msg').textContent = 'Otevřel se vám e-mail? Stačí ho odeslat. Jinak pište na ' + c.mail + '.'; });
+    on('#kop', () => navigator.clipboard.writeText(souhrn()).then(() => $('#msg').textContent = 'Zkopírováno.', () => $('#msg').textContent = 'Kopírování se nepovedlo.'));
+    on('#odeslat', async () => {
+      const b = $('#odeslat'); b.disabled = true; $('#msg').textContent = 'Odesílám…';
+      try {
+        const r = await fetch(c.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...(c.klic ? { access_key: c.klic } : {}), subject: 'Poptávka z webu', jmeno: $('#jm').value, telefon: $('#te').value, message: souhrn() }) });
+        if (!r.ok) throw 0; $('#msg').textContent = 'Odesláno, ozveme se vám.';
+      } catch { b.disabled = false; $('#msg').textContent = 'Odeslání se nepovedlo.' + (c.tel ? ' Zavolejte prosím na ' + c.tel + '.' : ''); }
+    });
+  }
+  kresli();
+}
+
+const S=(nazev,otazka,jednotka,min,max,vychozi,krok,cena,volbaOtazka,volby,extra)=>({nazev,otazka,jednotka,min,max,vychozi,krok,cena,volbaOtazka,volby,extra});
+const OBORY={
+ 'Malíř':{barva:'#ffd100',minimum:2500,rozptyl:12,sluzby:[
+  S('Malování','Kolik m² stěn a stropů?','m²',20,400,160,10,55,'Jaká barva?',[['Bílá',0],['Barevná',20]],[['Oškrábat starou malbu',35,'j'],['Zakrýt nábytek a podlahy',900,'p'],['Závěrečný úklid',1200,'p']]),
+  S('Nátěr dveří','Kolik dveří?','ks',1,20,5,1,1100,'Jaký stav?',[['Dobrý',0],['Oprýskaný',400]],[['Natřít i zárubně',600,'j']])]},
+ 'Podlahář':{barva:'#c96f2e',minimum:4000,rozptyl:12,sluzby:[
+  S('Pokládka podlahy','Kolik m² podlahy?','m²',10,200,45,5,290,'Jaká podlaha?',[['Laminát',0],['Vinyl',60],['Dřevo',260]],[['Odstranit starou krytinu',90,'j'],['Vyrovnat podklad',240,'j'],['Lišty včetně montáže',110,'j']]),
+  S('Broušení parket','Kolik m² parket?','m²',10,150,30,5,420,'Jaký povrch?',[['Lak',0],['Olej',80]],[['Vytmelit spáry',70,'j']])]},
+ 'Zahradník':{barva:'#2f7d3b',minimum:1200,rozptyl:15,sluzby:[
+  S('Sekání trávy','Jak velká zahrada?','m²',100,3000,600,50,3,'Jak vysoká tráva?',[['Do 15 cm',0],['Přerostlá',3]],[['Odvoz trávy',700,'p'],['Dosekat okraje',400,'p']]),
+  S('Stříhání plotu','Jak dlouhý živý plot?','m',5,150,30,5,120,'Jak vysoký?',[['Do 2 m',0],['Nad 2 m',90]],[['Odvoz větví',900,'p']])]},
+ 'Úklid':{barva:'#1769aa',minimum:1200,rozptyl:10,sluzby:[
+  S('Úklid bytu','Jak velký byt?','m²',20,250,70,5,32,'Jaký úklid?',[['Běžný',0],['Generální',33],['Po malování',48]],[['Umýt okna',1200,'p'],['Vyčistit troubu a lednici',600,'p']]),
+  S('Čištění sedačky','Kolik míst k sezení?','míst',1,12,4,1,390,'Jaký materiál?',[['Látka',0],['Kůže',120]],[])]},
+ 'Detailing aut':{barva:'#d3202b',minimum:900,rozptyl:10,sluzby:[
+  S('Čištění interiéru','Kolik sedadel?','sedadel',2,9,5,1,420,'Jak je auto znečištěné?',[['Běžně',0],['Silně',180]],[['Zvířecí chlupy',600,'p'],['Dezinfekce ozonem',500,'p']]),
+  S('Leštění laku','Kolik dílů karoserie?','dílů',1,13,13,1,480,'Kolik kroků?',[['Jeden krok',0],['Dva kroky',350]],[['Keramická ochrana',300,'j']])]}};
+
+{const $=i=>document.getElementById(i),jm=Object.keys(OBORY);
+const ukaz=o=>{$('tabs').innerHTML=jm.map(j=>`<button data-o="${j}" aria-pressed="${j===o}">${j}</button>`).join('');const h=document.createElement('div');$('demo').replaceChildren(h);KTB(h,{...OBORY[o],tel:'555 010 203',mail:'ukazka@example.cz',ukazka:true})};
+$('tabs').onclick=e=>{const o=e.target.dataset.o;if(o){ukaz(o);document.querySelector(`[data-o="${o}"]`).focus()}};ukaz(jm[0]);
+$('vzkaz').textContent='Poptávka z webové kalkulačky\nMalování: 160 m²\nJaká barva? Bílá\nNavíc: Oškrábat starou malbu, Závěrečný úklid\nOrientační cena: 13 500 až 17 500 Kč\n\nJméno: Jana Vzorová\nTelefon: 555 010 203\nPoznámka: Ideálně v únoru, byt bude prázdný.';
+const text=()=>['Dobrý den, mám zájem o kalkulačku na web.',$('o-obor').value&&'Dělám: '+$('o-obor').value,$('o-web').value&&'Web: '+$('o-web').value,$('o-jmeno').value].filter(Boolean).join('\n');
+$('obj').onsubmit=e=>{e.preventDefault();const a=document.createElement('a');a.href='mailto:matesjdeproto@gmail.com?subject='+encodeURIComponent('Kalkulačka na web')+'&body='+encodeURIComponent(text());a.click();$('stav').textContent='Otevřel se e-mail? Stačí ho odeslat. Jinak pište na matesjdeproto@gmail.com.'};
+$('kop').onclick=()=>navigator.clipboard.writeText(text()).then(()=>$('stav').textContent='Zkopírováno. Pošlete to na matesjdeproto@gmail.com.',()=>$('stav').textContent='Kopírování se nepovedlo. Pište na matesjdeproto@gmail.com.')}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),ids=['o-obor','o-web','o-jmeno'];addEventListener('input',()=>h?.snapshot(()=>ids.map(i=>$(i).value)),true);h?.ready?.(d=>Array.isArray(d)&&d.forEach((v,i)=>{if(v&&!$(ids[i]).value)$(ids[i]).value=v}))</script>
+</body></html>
